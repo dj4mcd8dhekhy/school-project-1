@@ -3,5 +3,5 @@
 
 
 
-## mån, 23 september, 12.50
+## Tisdag, 23 september, 12.50
 - Vi satte igång med att bryta ner projektet till issues i grupp. Vi gjorde ett flödesschema. Vi hade ingen standup.
