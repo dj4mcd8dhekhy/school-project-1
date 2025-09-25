@@ -8,8 +8,8 @@ body {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-template-areas:
-    'header header header header'
-    'movies movies movies movies';
+    "header header header header"
+    "movies movies movies movies";
   background-color: #111;
   font-size: 3rem;
   color: white;
@@ -18,10 +18,26 @@ body {
 }
 
 h1 {
-  grid-area: 'header';
+  grid-area: "header";
 }
 
 button {
   background-color: blue;
   color: white;
+}
+
+/*Tablet*/
+@media screen and (min-width: 640px) {
+  body {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+/*Desktop*/
+@media screen and (min-width: 1024px) {
+  body {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+  }
 }
