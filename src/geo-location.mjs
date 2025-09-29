@@ -13,6 +13,10 @@ const swedenCities = {
 
 }
 
+export function getCityCoords(city) {
+    return swedenCities[city] || null;
+  }
+
 export class GeoLocation {
   constructor() {
     this.latitude = null;
@@ -26,7 +30,7 @@ export class GeoLocation {
         (pos) => {
           this.latitude = pos.coords.latitude.toFixed(2);
           this.longitude = pos.coords.longitude.toFixed(2);
-          console.log(`Latitude: ${lat}, Longitude: ${lon}`);
+          console.log(`Latitude: ${this.latitude}, Longitude: ${this.longitude}`);
           success(this.latitude, this.longitude);
         },
         (err) => {
@@ -38,10 +42,6 @@ export class GeoLocation {
     else {
       error("Geolocation fungerar inte i din webbläsare.");
     }
-  }
-
-  getCityCoords(city) {
-    return swedenCities[city] || null;
   }
 
 }
