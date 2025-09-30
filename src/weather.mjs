@@ -106,7 +106,7 @@ class Weather {
      * Retrieves data from SMHI's OpenData API using `fetch()`.
      */
     async set_weatherData() {
-        const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3?parameters=predominant_precipitation_type_at_surface,symbol_code`;
+        const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code`;
 
         try {
             const response = await fetch(url);
