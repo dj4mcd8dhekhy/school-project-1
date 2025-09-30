@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -14,14 +14,28 @@
 
       <section class="weather-container">
         <h2>Location</h2>
+        <img src="" alt="Weather icon" class="weather-icon" />
+        <p>Temperature</p>
+        <p>Weather information</p>
+        <p>Geolocation</p>
         <span class="weather-icon">🌤️</span>
         <p class="temperature">Temperature</p>
         <p class="weather-description">Weather information</p>
         <p class="location-name">Geolocation</p>
         <div class="geolocation-fallback">Dropdown menu for locations</div>
-        <div>Moods</div>
-      </section>
+       </section>
 
+     <!-- Mood Section -->
+      <section class="mood-container">
+        <h1>Välj ditt humör</h1>
+        <div id="emoji-container">
+          <div class="emoji" data-mood="HAPPY">😂</div>
+          <div class="emoji" data-mood="SAD">😢</div>
+          <div class="emoji" data-mood="SCARED">😱</div>
+          <div class="emoji" data-mood="COOL">😎</div>
+          <div class="emoji" data-mood="CONFUSED">🤔</div>
+        </div>
+      </section>
       <section class="movies-container">
         <div class="movie-card">
           <h2 class="movie-title">Movie Title</h2>
