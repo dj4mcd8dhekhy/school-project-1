@@ -5,18 +5,28 @@
 }
 
 body {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1.5rem;
   background-color: #000000;
   font-size: 3rem;
   color: rgb(255, 255, 255);
-  text-align: center;
   margin: 3rem;
+}
+main {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  justify-items: center;
+}
+
+.header-section,
+.weather-container,
+.mood-container,
+.movies-container,
+#get-movies-btn {
+  grid-column: 1 / -1;
 }
 
 h1 {
-  grid-column: 1 / -1;
+  font-size: 3rem;
 }
 
 .movies-container {
@@ -33,25 +43,35 @@ h1 {
 }
 
 .mood-container {
-  grid-column: 1 / -1;
+  text-align: center;
   h2 {
-    font-size: 5em;
+    font-size: 3rem;
   }
 }
 
 #emoji-container {
-  /*display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-  gap: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
   justify-content: center;
-  justify-items: center;
-  */
-  margin: 0 auto;
+  gap: 1rem;
 }
 
 .emoji {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
   font-size: 4rem;
   cursor: pointer;
+  flex: 0 0 calc(33.3% - 2rem);
+}
+
+.emoji:nth-child(4),
+.emoji:nth-child(5) {
+  flex: 0 0 calc(50% - 2rem);
 }
 
 .emoji:hover {
@@ -72,20 +92,33 @@ button {
 button:hover {
   transform: scale(1.2);
 }
-
-/*Tablet
+/*Tablet*/
 @media screen and (min-width: 640px) {
-  body {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
+  main {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  h1 {
+    font-size: 5rem;
+  }
+  #emoji-container {
+    flex-wrap: nowrap;
+  }
+  .emoji {
+    flex: 1 1 20%;
+  }
+
+  .emoji:nth-child(4),
+  .emoji:nth-child(5) {
+    flex: 0 0 calc((100% - 4rem) / 5);
   }
 }
-*/
-/*Desktop
+
+/*Desktop*/
 @media screen and (min-width: 1024px) {
-  body {
-    display: grid;
+  main {
     grid-template-columns: repeat(12, 1fr);
   }
+  h1 {
+    font-size: 7rem;
+  }
 }
-*/
