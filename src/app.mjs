@@ -105,16 +105,14 @@ emojis.forEach((emoji) => {
     console.log("Selected mood:", selectedMood);
     const genres = mood.getGenresFromMood(selectedMood);
     console.log("Genres for mood:", genres);
-  }
- );
-}
+  })});
 
 
-/* Dummy test-data
-const weather = new Weather();
+// Dummy test-data
+// const weather = new Weather();
 
-const symbolNumber = 2;
+// const symbolNumber = 2;
 
-const icon = weather.getWeatherIcon(symbolNumber);
-weather.updateUI(18, icon, "Partly cloudy");
-*/
+// const icon = weather.getWeatherIcon(symbolNumber);
+// weather.updateUI(18, icon, "Partly cloudy");
+

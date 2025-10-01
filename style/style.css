@@ -41,3 +41,8 @@ button {
     grid-template-columns: repeat(12, 1fr);
   }
 }
+
+/* Hide movie cards when no info */
+.movie-card:has(span:empty) {
+  display: none;
+}
