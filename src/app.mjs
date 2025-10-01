@@ -116,3 +116,29 @@ emojis.forEach((emoji) => {
 // const icon = weather.getWeatherIcon(symbolNumber);
 // weather.updateUI(18, icon, "Partly cloudy");
 
+
+/* Clear previous movies before rendering new ones */
+function newMovies() {
+  resetMovieCardInfo();
+  /* Code for getting new movies and filling moviecards with content */
+}
+
+/** Clears movie card info by replacing with a dash (-).
+ *  
+ *  This is to prevent a card from being hidden by CSS,
+ *  which is the case when the page has loaded and no script to
+ *  fetch movie data has been run yet.
+ * 
+ *  First it goes through all ´span´ elements, and then the posters/images.
+ */
+function resetMovieCardInfo() {
+  const movieCardInfoElements = document.querySelectorAll(".movie-card span:not(:empty)");
+  movieCardInfoElements.forEach(element => {
+    element.textContent = "-";
+  });
+
+  const moviePosterElements = document.querySelectorAll(".movie-poster");
+  moviePosterElements.forEach(element => {
+    element.src = "";
+  });
+}
