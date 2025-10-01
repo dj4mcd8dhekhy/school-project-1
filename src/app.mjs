@@ -2,56 +2,74 @@ import {GeoLocation, getCityCoords} from "./geo-location.mjs";
 import Weather from "./weather.mjs";
 import Movie from "./movie.mjs";
 
+
+
+
+
+/* Start weather fallback logic */
+
 const citySelect = document.getElementById("citySelect");
 const manualLatInput = document.getElementById("manualLat");
 const manualLonInput = document.getElementById("manualLon");
 const setManualBtn = document.getElementById("setManual");
 const locationDisplay = document.querySelector(".location-name");
-
 const geo = new GeoLocation();
 
-// Clear old cached location for testing
+/* Clear old cached location for testing */
 localStorage.removeItem("cachedLat");
 localStorage.removeItem("cachedLon");
-fallbackLogic();
 
-// Function to display location
+/* Function to display location */
 function displayLocation(lat, lon) {
-  locationDisplay.textContent = `Latitude: ${lat}, Longitude: ${lon}`;
+  lat = Number(lat);
+  lon = Number(lon);
+  locationDisplay.textContent = `Latitude: ${Number(lat).toFixed(4)}, Longitude: ${Number(lon).toFixed(4)}`;
 }
 
-// Save to localStorage
+/* Save to localStorage */
 function cacheLocation(lat, lon) {
-  localStorage.setItem("cachedLat", lat);
-  localStorage.setItem("cachedLon", lon);
+  localStorage.setItem("cachedLat", String(lat));
+  localStorage.setItem("cachedLon", String(lon));
 }
 
-// Try geolocation first
+/* Try geolocation first */
 function fallbackLogic() {
-  // Check if cached location exists
-  const cachedLat = localStorage.getItem("cachedLat");
-  const cachedLon = localStorage.getItem("cachedLon");
+  /* Check if cached location exists */
+  const cachedLat = parseFloat(localStorage.getItem("cachedLat"));
+  const cachedLon = parseFloat(localStorage.getItem("cachedLon"));
 
   if (cachedLat && cachedLon) {
     displayLocation(cachedLat, cachedLon);
     return;
   }
 
-  // Try Geolocation API
+  /* Try Geolocation API */
   geo.getGeoLocation(
     (lat, lon) => {
       displayLocation(lat, lon);
       cacheLocation(lat, lon);
     },
     () => {
-      console.log("Geolocation misslyckades — försöker med dropdown/manuell input.");
+      console.log("Geolocation unsuccessful, please choose a city or use the manual input.");
+      locationDisplay.textContent = "Geolocation unsuccessful, please choose a city or use the manual input.";
       tryDropdownOrManual();
     }
   );
 }
 
-// Try dropdown first, then manual input
+/* --- Manual input overrides dropdown --- */
 function tryDropdownOrManual() {
+  const manualLat = manualLatInput.value;
+  const manualLon = manualLonInput.value;
+
+  /* Manual input takes priority */
+  if (manualLat && manualLon) {
+    displayLocation(manualLat, manualLon);
+    cacheLocation(manualLat, manualLon);
+    return;
+  }
+
+  /* If no manual input, check dropdown */
   const selectedCity = citySelect.value;
   if (selectedCity) {
     const coords = getCityCoords(selectedCity);
@@ -62,30 +80,17 @@ function tryDropdownOrManual() {
     }
   }
 
-    // If no city selected, try manual input
-    const manualLat = manualLatInput.value;
-    const manualLon = manualLonInput.value;
-    if (manualLat && manualLon) {
-        displayLocation(manualLat, manualLon);
-        cacheLocation(manualLat, manualLon);
-        return;
-  }
-
-  locationDisplay.textContent = "Ingen plats tillgänglig";
+  locationDisplay.textContent = "Please select a city or enter coordinates.";
 }
 
-// Event listener for dropdown
-citySelect.addEventListener("change", () => {
-  tryDropdownOrManual();
-});
+/* Event listeners */
+citySelect.addEventListener("change", tryDropdownOrManual);
+setManualBtn.addEventListener("click", tryDropdownOrManual);
 
-// Event listener for manual location button
-setManualBtn.addEventListener("click", () => {
-  tryDropdownOrManual();
-});
-
-// Run fallback logic on page load
+/* Run fallback logic on page load */
 fallbackLogic();
+
+/* End weather fallback logic */
 
 
 

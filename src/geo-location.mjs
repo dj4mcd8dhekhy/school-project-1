@@ -1,7 +1,7 @@
 
 const swedenCities = {
     Stockholm: { latitude: 59.3293, longitude: 18.0686 },
-    Göteborg: { latitude: 57.7089, longitude: 11.9746 },
+    Goteborg: { latitude: 57.7089, longitude: 11.9746 },
     Malmö: { latitude: 55.6050, longitude: 13.0038 },
     Uppsala: { latitude: 59.8586, longitude: 17.6389 },
     Västerås: { latitude: 59.6099, longitude: 16.5448 },
