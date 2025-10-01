@@ -22,8 +22,37 @@
         <p class="temperature">Temperature</p>
         <p class="weather-description">Weather information</p>
         <p class="location-name">Geolocation</p>
+
+        
+        <div class="geolocation-fallback">
+          <label for="citySelect">Select a city:</label>
+          <select id="citySelect">
+            <option value="">-- Select a city --</option>
+            <option value="Stockholm">Stockholm</option>
+            <option value="Goteborg">Göteborg</option>
+            <option value="Malmö">Malmö</option>
+            <option value="Uppsala">Uppsala</option>
+            <option value="Västerås">Västerås</option>
+            <option value="Örebro">Örebro</option>
+            <option value="Linköping">Linköping</option>
+            <option value="Helsingborg">Helsingborg</option>
+            <option value="Jönköping">Jönköping</option>
+            <option value="Norrköping">Norrköping</option>
+
+          </select>
+
+          <div>
+            <input type="number" id="manualLat" placeholder="Latitude">
+            <input type="number" id="manualLon" placeholder="Longitude">
+            <button id="setManual">Set manual location</button>
+          </div>
+        </div>
+        <div>Moods</div>
+      </section>
+
         <div class="geolocation-fallback">Dropdown menu for locations</div>
        </section>
+
 
      <!-- Mood Section -->
       <section class="mood-container">
