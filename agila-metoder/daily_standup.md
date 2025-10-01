@@ -19,3 +19,18 @@
 - Kim: Gjort färdigt geolocation, John och Love ska granska, påbörjar nästa uppgift
 - Love: Ska granska Kims kod och sedan jobba vidare med den.
 - Edison: Börja koda på sin uppgift.
+
+## Tisdag, 30 september, 09:00 
+- John: Skrivit `Weather` klassen. CSS/JS Create Display Cards for Movies härnäst.
+- Love: Håller på med samma uppgift (JS Fallback-logic for Geolocation).
+- Edison: Håller på med OMDB movie generatorn, har en bra. Problem med genre: Finns ingen parameter för genre.
+- Erik: Blev klar med sin uppgift (JS Update weather info in DOM). CSS Movies härnäst.
+- Kim: Blev klar med sina uppgifter (JS Geolocation och JS Mood). Ska göra CSS Movies tillsammans med Erik.
+
+
+## Onsdag, 30 september, 10.00 
+- John: Ändrat med displaycards och fortsätter med JS för den och lite smått med CSS.
+- Love: Är klar med fallback logic JS som väntar på review, ska fortsätta med CSS Weather.
+- Edison: Har reviewat och approvat Johns branch, har fixat med randomisering för filmerna. Ska fortsätta/bli klar OMDB API:n.
+- Erik: Programmerade med Kim för CSS movies och är nästan klara med den. Ska kika på nästa uppgifter och vad som ska göras näst. 
+- Kim: Programmerade med Erik för CSS movies och är nästan klara med den. Ordnar med issues som vi inte har listat i backlogen.
