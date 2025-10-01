@@ -111,6 +111,12 @@ button:hover {
   .emoji:nth-child(5) {
     flex: 0 0 calc((100% - 4rem) / 5);
   }
+
+  .movies-container {
+    display: flex;
+    flex-direction: row;
+    max-width: 100%;
+  }
 }
 
 /*Desktop*/
@@ -120,5 +126,8 @@ button:hover {
   }
   h1 {
     font-size: 7rem;
+  }
+  .movies-container {
+    gap: 6rem;
   }
 }
