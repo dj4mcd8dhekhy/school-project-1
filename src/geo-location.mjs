@@ -2,14 +2,14 @@
 const swedenCities = {
     Stockholm: { latitude: 59.3293, longitude: 18.0686 },
     Goteborg: { latitude: 57.7089, longitude: 11.9746 },
-    Malmö: { latitude: 55.6050, longitude: 13.0038 },
+    Malmo: { latitude: 55.6050, longitude: 13.0038 },
     Uppsala: { latitude: 59.8586, longitude: 17.6389 },
-    Västerås: { latitude: 59.6099, longitude: 16.5448 },
-    Örebro: { latitude: 59.2741, longitude: 15.2066 },
-    Linköping: { latitude: 58.4109, longitude: 15.6216 },
+    Vasteras: { latitude: 59.6099, longitude: 16.5448 },
+    Orebro: { latitude: 59.2741, longitude: 15.2066 },
+    Linkoping: { latitude: 58.4109, longitude: 15.6216 },
     Helsingborg: { latitude: 56.0465, longitude: 12.6945 },
-    Jönköping: { latitude: 57.7815, longitude: 14.1562 },
-    Norrköping: { latitude: 58.5877, longitude: 16.1924 }
+    Jonkoping: { latitude: 57.7815, longitude: 14.1562 },
+    Norrkoping: { latitude: 58.5877, longitude: 16.1924 }
 
 }
 
