@@ -15,7 +15,7 @@ const setManualBtn = document.getElementById("setManual");
 const locationDisplay = document.querySelector(".location-name");
 const geo = new GeoLocation();
 
-/* Clear old cached location for testing */
+/* Clear old cached location for testing remove when finished */
 localStorage.removeItem("cachedLat");
 localStorage.removeItem("cachedLon");
 
