@@ -5,40 +5,130 @@
 }
 
 body {
+  background-color: #000000;
+  font-size: 3rem;
+  color: rgb(255, 255, 255);
+  margin: 3rem;
+}
+main {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-areas:
-    "header header header header"
-    "movies movies movies movies";
-  background-color: #111;
-  font-size: 3rem;
-  color: white;
-  text-align: center;
-  margin: 3rem;
+  gap: 2rem;
+  justify-items: center;
+}
+
+.header-section,
+.weather-container,
+.mood-container,
+.movies-container,
+#get-movies-btn {
+  grid-column: 1 / -1;
 }
 
 h1 {
-  grid-area: "header";
+  font-size: 3rem;
 }
 
+.movies-container {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.movie-card {
+  width: 25rem;
+  background-color: gray;
+  border-radius: 0.75rem;
+  box-shadow: 0.25rem;
+  padding: 1rem;
+}
+
+.mood-container {
+  text-align: center;
+  h2 {
+    font-size: 3rem;
+  }
+}
+
+#emoji-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.emoji {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 4rem;
+  cursor: pointer;
+  flex: 0 0 calc(33.3% - 2rem);
+}
+
+.emoji:nth-child(4),
+.emoji:nth-child(5) {
+  flex: 0 0 calc(50% - 2rem);
+}
+
+.emoji:hover {
+  transform: scale(1.2);
+}
 button {
-  background-color: blue;
+  display: grid;
+  border: none;
   color: white;
+  background-color: gray;
+  width: 25rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-size: 3rem;
+  margin-top: 2rem;
 }
 
+button:hover {
+  transform: scale(1.2);
+}
 /*Tablet*/
 @media screen and (min-width: 640px) {
-  body {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
+  main {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  h1 {
+    font-size: 5rem;
+  }
+  #emoji-container {
+    flex-wrap: nowrap;
+  }
+  .emoji {
+    flex: 1 1 20%;
+  }
+
+  .emoji:nth-child(4),
+  .emoji:nth-child(5) {
+    flex: 0 0 calc((100% - 4rem) / 5);
+  }
+
+  .movies-container {
+    display: flex;
+    flex-direction: row;
+    max-width: 100%;
   }
 }
 
 /*Desktop*/
 @media screen and (min-width: 1024px) {
-  body {
-    display: grid;
+  main {
     grid-template-columns: repeat(12, 1fr);
+  }
+  h1 {
+    font-size: 7rem;
+  }
+  .movies-container {
+    gap: 6rem;
   }
 }
 
