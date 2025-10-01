@@ -1,5 +1,3 @@
-class Movie {
-
-}
+class Movie {}
 
 export default Movie;

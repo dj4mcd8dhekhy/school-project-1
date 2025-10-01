@@ -1,6 +1,8 @@
 import {GeoLocation, getCityCoords} from "./geo-location.mjs";
 import Weather from "./weather.mjs";
+import Mood from "./mood.mjs";
 import Movie from "./movie.mjs";
+
 
 
 
@@ -92,6 +94,20 @@ fallbackLogic();
 
 /* End weather fallback logic */
 
+
+
+// Getting the user's mood and finding out corresponding movie genres
+const mood = new Mood();
+const emojis = document.querySelectorAll(".emoji");
+emojis.forEach((emoji) => {
+  emoji.addEventListener("click", (event) => {
+    const selectedMood = event.target.getAttribute("data-mood");
+    console.log("Selected mood:", selectedMood);
+    const genres = mood.getGenresFromMood(selectedMood);
+    console.log("Genres for mood:", genres);
+  }
+ );
+}
 
 
 /* Dummy test-data
