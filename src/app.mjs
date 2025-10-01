@@ -120,7 +120,13 @@ emojis.forEach((emoji) => {
 /* Clear previous movies before rendering new ones */
 function newMovies() {
   resetMovieCardInfo();
-  /* Code for getting new movies and filling moviecards with content */
+  
+  const movieInfoObjectsArray = fetchMovieData(); // Placeholder
+
+  // Placeholder - If movie data was successfully fetched
+  if (movieInfoObjectsArray) {
+    populateMovieCards(movieInfoObjectsArray);
+  }
 }
 
 /** Clears movie card info by replacing with a dash (-).
@@ -140,5 +146,45 @@ function resetMovieCardInfo() {
   const moviePosterElements = document.querySelectorAll(".movie-poster");
   moviePosterElements.forEach(element => {
     element.src = "";
+  });
+}
+
+/** 
+ * Placeholder data structure. Replace with references to actual movie data.
+ * 
+ * @param {Array} movieInfoObjectsArray - Array with 2 objects
+ * 
+ * @property {Object} movieInfoObject - Object containing info for a movie
+ * 
+ * @property {string} movieInfoObject.title
+ * @property {string} movieInfoObject.src - URL-path to picture
+ * @property {string} movieInfoObject.year
+ * @property {string} movieInfoObject.rating
+ * @property {string} movieInfoObject.genre
+ *   */
+function populateMovieCards(movieInfoObjectsArray) {
+  
+  /** Get each pair of info element */
+  const titleElements = document.querySelectorAll(".movie-title");
+  const posterElements = document.querySelectorAll(".movie-poster");
+  const yearElements = document.querySelectorAll(".movie-year");
+  const ratingElements = document.querySelectorAll(".movie-rating");
+  const genreElements = document.querySelectorAll(".movie-genre");
+
+  /** Go through each pair of elements and set their content */
+  titleElements.forEach((element, index) => {
+    element.textContent = movieInfoObjectsArray[index].title;
+  });
+  posterElements.forEach(element => {
+    element.src = movieInfoObjectsArray[index].src;
+  });
+  yearElements.forEach(element => {
+    element.textContent = movieInfoObjectsArray[index].year;
+  });
+  ratingElements.forEach(element => {
+    element.textContent = movieInfoObjectsArray[index].rating;
+  });
+  genreElements.forEach(element => {
+    element.textContent = movieInfoObjectsArray[index].genre;
   });
 }
