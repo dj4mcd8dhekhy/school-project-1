@@ -39,25 +39,15 @@ class MovieData {
                 console.log("No available search queries remaining.");
                 return Promise.resolve(); // Skip fetching
             }
-        });
+        }).then(async () => {
+            if (this.#filmIdList.length > 0) {
+                return this.#fetchMovieDataFromArray();
+            }
+        })
     }
 
     async waitForData() {
         await this.#dataReady;
-    }
-
-    async #initializeFilmData(imdbId) {
-        const apiUrl = `https://www.omdbapi.com/?i=${imdbId}&apikey=${this.#apiKey}`;
-        const apiResponse = await fetch(apiUrl)
-            .then((data) => data.json())
-            .catch((error) => {
-                console.error("Error fetching movie data:", error);
-                return null;
-            });
-
-        console.log("Generated URL: ", apiUrl);
-
-        return apiResponse;
     }
 
     async #generateRandomSearchQuery(query, {type = "movie", page } = {}) {
@@ -126,6 +116,44 @@ class MovieData {
         console.log("Film ID list: ", this.#filmIdList);
     }
 
+    async #fetchMovieDataFromArray() {
+        // TODO: retrieve cached movie data here
+        // if cachedFilmData exists, return it
+
+        // loop through #filmIdList and fetch the data for each movie
+        for (const filmId of this.#filmIdList) {
+            // for each filmId, initialize the movie data by fetching the data from the API.
+            const fetchedMovieData = await this.#initializeFilmData(filmId);
+            // Store the fetched movie data in the #movieData object. With the selected properties included in the Film class
+            this.#movieData[filmId] = {
+                title: fetchedMovieData.Title,
+                year: fetchedMovieData.Year,
+                runtime: fetchedMovieData.Runtime,
+                genre: fetchedMovieData.Genre,
+                poster: fetchedMovieData.Poster,
+                plot: fetchedMovieData.Plot,
+                imdbRating: fetchedMovieData.imdbRating
+            };
+        }
+        // TODO: Add the #movieData object to the cache here
+        // DEBUG: To see the movie data in the browser console, uncomment the following line:
+        console.log("Movie data fetched: ", this.#movieData);
+    }
+
+    async #initializeFilmData(imdbId) {
+        const apiUrl = `https://www.omdbapi.com/?i=${imdbId}&apikey=${this.#apiKey}`;
+        const apiResponse = await fetch(apiUrl)
+            .then((data) => data.json())
+            .catch((error) => {
+                console.error("Error fetching movie data:", error);
+                return null;
+            });
+
+        console.log("Generated URL: ", apiUrl);
+
+        return apiResponse;
+    }
+
     #mostCommonMovieSearchQueryWords = [
         "all", "action", "adventure", "animation", "biography", "comedy", "crime",
         "documentary", "drama", "family", "fantasy", "film-noir", "history",
@@ -139,12 +167,12 @@ class MovieData {
         "famous", "award", "oscar", "trending", "blockbuster", "underrated",
         "cult", /*"indie",*/ "foreign", "english", "hollywood", "viking",
         "animated", "live-action", "remake", "sequel", "prequel", "series",
-        "year", "decade", "80s", "90s", "2000s", "modern", "future",
+        "year", "decade", "60s", "70s", "80s", "90s", "2000s", "modern", "future",
         "medieval", "ancient", "historical", "post-apocalyptic", "dystopian",
         "sci-fi", "space", "time travel", "war", "world war", "cold war",
         "high school", "college", "summer", "christmas", "halloween",
         "based on book", "true story", "biopic", "adaptation", "remake",
-        "reboot", "franchise", "trilogy", "series", "spin-off",
+        "reboot", "franchise", "trilogy", "series", "spin-off", "retro",
         "independent", "low budget", "blockbuster", "box office", "soundtrack",
         "score", "cinematography", "director", "actor", "actress", "cast",
         "love", "romantic", "friendship", "betrayal", "revenge", "murder",
