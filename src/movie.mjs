@@ -50,13 +50,27 @@ class MovieData {
         await this.#dataReady;
     }
 
+    getRandomizedMovie(genre) {
+        // Store the object values of #movieData in filteredMovies.
+        let filteredMovies = Object.values(this.#movieData);
+
+        // Filter the movies based on the genre, if genre is provided.
+        if (genre) {
+            filteredMovies = filteredMovies.filter(movie => movie.genre && movie.genre.toLowerCase().includes(genre.toLowerCase()));
+        }
+        // DEBUG: To see the filtered movies in the browser console, uncomment the following line:
+        console.log("Filtered movies: ", filteredMovies);
+        // Return a random movie from the filtered list.
+        return filteredMovies[Math.floor(Math.random() * filteredMovies.length)];
+    }
+
     async #generateRandomSearchQuery(query, {type = "movie", page } = {}) {
         // if no query is provided, pick a random word from the most common movie search query words.
         if(!query) {
             query = this.#mostCommonMovieSearchQueryWords[this.#getRandomSearchQueryIndex()];
 
             // TODO: Caching logic to retrieve cached search queries here
-            const retrievedQueries = this.#retrieveFromCache(this.#QUERIED_SEARCH_CACHE_KEY);
+            const retrievedQueries = this.#retrieveFromCache(this.#QUERIED_SEARCH_CACHE_KEY, this.#CACHE_TTL_MS);
             if (retrievedQueries)
                 this.#usedSearchQueries = retrievedQueries;
 
