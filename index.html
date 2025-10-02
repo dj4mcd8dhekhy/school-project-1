@@ -12,18 +12,7 @@
         <h1>Mockbuster</h1>
       </section>
 
-      <section class="weather-container">
-        <h2>Location</h2>
-        <img src="" alt="Weather icon" class="weather-icon" />
-        <p>Temperature</p>
-        <p>Weather information</p>
-        <p>Geolocation</p>
-        <span class="weather-icon">🌤️</span>
-        <p class="temperature">Temperature</p>
-        <p class="weather-description">Weather information</p>
-        <p class="location-name">Geolocation</p>
-
-        
+      <section class="geolocation-container">
         <div class="geolocation-fallback">
           <label for="citySelect">Select a city:</label>
           <select id="citySelect">
@@ -38,21 +27,28 @@
             <option value="Helsingborg">Helsingborg</option>
             <option value="Jonkoping">Jönköping</option>
             <option value="Norrkoping">Norrköping</option>
-
           </select>
 
           <div>
-            <input type="number" id="manualLat" placeholder="Latitude">
-            <input type="number" id="manualLon" placeholder="Longitude">
+            <input type="number" id="manualLat" placeholder="Latitude" />
+            <input type="number" id="manualLon" placeholder="Longitude" />
             <button id="setManual">Set manual location</button>
           </div>
         </div>
-        <div>Moods</div>
+        <h2>Location</h2>
+        <p class="location-name">Geolocation</p>
       </section>
 
-        <div class="geolocation-fallback">Dropdown menu for locations</div>
+      <section class="weather-container">
+        <img src="" alt="Weather icon" class="weather-icon" />
+        <p>Temperature</p>
+        <p>Weather information</p>
+        <span class="weather-icon">🌤️</span>
+        <p class="temperature">Temperature</p>
+        <p class="weather-description">Weather information</p>
       </section>
-     <!-- Mood Section -->
+
+      <!-- Mood Section -->
       <section class="mood-container">
         <h2>Välj ditt humör</h2>
         <div id="emoji-container">
