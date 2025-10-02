@@ -1,12 +1,7 @@
-import {GeoLocation, getCityCoords} from "./geo-location.mjs";
+import { GeoLocation, getCityCoords } from "./geo-location.mjs";
 import Weather from "./weather.mjs";
 import Mood from "./mood.mjs";
 import Movie from "./movie.mjs";
-
-
-
-
-
 
 /* Start weather fallback logic */
 
@@ -25,7 +20,9 @@ localStorage.removeItem("cachedLon");
 function displayLocation(lat, lon) {
   lat = Number(lat);
   lon = Number(lon);
-  locationDisplay.textContent = `Latitude: ${Number(lat).toFixed(4)}, Longitude: ${Number(lon).toFixed(4)}`;
+  locationDisplay.textContent = `Latitude: ${Number(lat).toFixed(
+    4
+  )}, Longitude: ${Number(lon).toFixed(4)}`;
 }
 
 /* Save to localStorage */
@@ -52,8 +49,11 @@ function fallbackLogic() {
       cacheLocation(lat, lon);
     },
     () => {
-      console.log("Geolocation unsuccessful, please choose a city or use the manual input.");
-      locationDisplay.textContent = "Geolocation unsuccessful, please choose a city or use the manual input.";
+      console.log(
+        "Geolocation unsuccessful, please choose a city or use the manual input."
+      );
+      locationDisplay.textContent =
+        "Geolocation unsuccessful, please choose a city or use the manual input.";
       tryDropdownOrManual();
     }
   );
@@ -94,8 +94,6 @@ fallbackLogic();
 
 /* End weather fallback logic */
 
-
-
 // Getting the user's mood and finding out corresponding movie genres
 const mood = new Mood();
 const emojis = document.querySelectorAll(".emoji");
@@ -105,10 +103,8 @@ emojis.forEach((emoji) => {
     console.log("Selected mood:", selectedMood);
     const genres = mood.getGenresFromMood(selectedMood);
     console.log("Genres for mood:", genres);
-  }
- );
-}
-
+  });
+});
 
 /* Dummy test-data
 const weather = new Weather();
