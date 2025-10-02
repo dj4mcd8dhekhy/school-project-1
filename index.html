@@ -41,15 +41,22 @@
 
       <section class="weather-container">
         <img src="" alt="Weather icon" class="weather-icon" />
-        <p>Temperature</p>
-        <p>Weather information</p>
         <span class="weather-icon">🌤️</span>
         <p class="temperature">Temperature</p>
         <p class="weather-description">Weather information</p>
       </section>
 
+      <!-- Good weather - When the user should go outside -->
+
+      <section class="weather-fallback hidden">
+        <!-- Placeholder -->
+        <p>Go outside!</p>
+      </section>
+
+      <!-- Bad weather - User chooses mood and gets movie suggestions -->
+
       <!-- Mood Section -->
-      <section class="mood-container">
+      <section class="mood-container hidden">
         <h2>Välj ditt humör</h2>
         <div id="emoji-container">
           <button class="emoji" data-mood="HAPPY">😂</button>

@@ -94,6 +94,32 @@ fallbackLogic();
 
 /* End weather fallback logic */
 
+/* Actionsuggestion based on weather */
+
+const weather = new Weather({ longitude: 18.0038, latitude: 59.605 });
+
+// Getting the weather and checking if it's bad or not
+let isWeatherBad = false;
+setTimeout(() => {
+  isWeatherBad = weather.isWeatherBad();
+  console.log("Bad weather", isWeatherBad);
+
+  // Based on weatherresult show moods or good weather suggesstion
+
+  if (isWeatherBad) {
+    // Bad weather suggestion
+    // Moods
+    const weatherContainerElement = document.querySelector(".mood-container");
+    weatherContainerElement.classList.remove("hidden");
+  } else {
+    // Good weather suggestion
+    const weatherFallbackElement = document.querySelector(".weather-fallback");
+    weatherFallbackElement.classList.remove("hidden");
+  }
+}, 500);
+
+/* End actionsuggestion based on weather */
+
 // Getting the user's mood and finding out corresponding movie genres
 const mood = new Mood();
 const emojis = document.querySelectorAll(".emoji");
