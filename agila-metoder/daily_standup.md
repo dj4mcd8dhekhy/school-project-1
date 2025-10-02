@@ -28,9 +28,16 @@
 - Kim: Blev klar med sina uppgifter (JS Geolocation och JS Mood). Ska göra CSS Movies tillsammans med Erik.
 
 
-## Onsdag, 30 september, 10.00 
+## Onsdag, 1 oktober, 10.00 
 - John: Ändrat med displaycards och fortsätter med JS för den och lite smått med CSS.
 - Love: Är klar med fallback logic JS som väntar på review, ska fortsätta med CSS Weather.
 - Edison: Har reviewat och approvat Johns branch, har fixat med randomisering för filmerna. Ska fortsätta/bli klar OMDB API:n.
 - Erik: Programmerade med Kim för CSS movies och är nästan klara med den. Ska kika på nästa uppgifter och vad som ska göras näst. 
 - Kim: Programmerade med Erik för CSS movies och är nästan klara med den. Ordnar med issues som vi inte har listat i backlogen.
+
+## Onsdag, 2 oktober, 9.00 
+- Love: Kunde inte vara med. Ska jobba på med sina Issues.
+- Kim: Gjorde nya Issues, gick på Issuen "New movie button" men behöver vänta på andra (en branch behöver mergas).
+- Edison: Har hållt på med film klassen.
+- Erik: Jobbade med Kim, satt med API:et och kollade igenom det, jobbade med John om ikonerna. Har ingen Issue just nu.
+- John: Gjorde klart sin Issue, jobbade med Erik. Har ingen Issue just nu.
