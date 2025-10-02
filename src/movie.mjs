@@ -22,11 +22,11 @@ class MovieData {
     #movieData = {};              // Object to store the movie data fetched from the API.
     #dataReady;             // Flag a promise to indicate that the data is ready. (for async/await)
 
-    constructor() {
-        //this.#MOVIE_CACHE_KEY = "moviesData";               // Will be used to store the movie data in the cache.
-        //this.#QUERIED_MOVIE_CACHE_KEY = "usedQueries";      // Will be used to store the queried movie IDs in the cache.
-        //this.#CACHE_TTL_MS = 12 * 60 * 60 * 1000;           // 12-hour caching time.
+    #MOVIE_CACHE_KEY = "moviesData";               // Will be used to store the movie data in the cache.
+    #QUERIED_SEARCH_CACHE_KEY = "usedQueries";      // Will be used to store the queried movie IDs in the cache.
+    #CACHE_TTL_MS = 12 * 60 * 60 * 1000;           // 12-hour caching time.
 
+    constructor() {
         this.fetchMovies();
     }
 
@@ -56,6 +56,9 @@ class MovieData {
             query = this.#mostCommonMovieSearchQueryWords[this.#getRandomSearchQueryIndex()];
 
             // TODO: Caching logic to retrieve cached search queries here
+            const retrievedQueries = this.#retrieveFromCache(this.#QUERIED_SEARCH_CACHE_KEY);
+            if (retrievedQueries)
+                this.#usedSearchQueries = retrievedQueries;
 
             // Check if the query has been used before. If so, generate a new query.
             if (this.#usedSearchQueries.includes(query)) {
@@ -75,8 +78,10 @@ class MovieData {
             else {
                 // if the query hasn't been used before, add it to the #usedSearchQueries array.
                 this.#usedSearchQueries.push(query);
+                // DEBUG: To see the used search queries in the browser console, uncomment the following line:
                 console.log("Used search queries: ", this.#usedSearchQueries);
                 // TODO: Cache the used search queries here
+                this.#addToCache(this.#usedSearchQueries, this.#QUERIED_SEARCH_CACHE_KEY);
             }
 
             // generate a search query URL
@@ -118,7 +123,13 @@ class MovieData {
 
     async #fetchMovieDataFromArray() {
         // TODO: retrieve cached movie data here
-        // if cachedFilmData exists, return it
+        const cachedFilmData = this.#retrieveFromCache(this.#MOVIE_CACHE_KEY, this.#CACHE_TTL_MS);
+        // if cachedFilmData exists, set the #movieData object with the cached data.
+        if (cachedFilmData) {
+            // DEBUG: To see the cached movie data in the browser console, uncomment the following line:
+            console.log("Cached movie data found.");
+            this.#movieData = cachedFilmData;
+        }
 
         // loop through #filmIdList and fetch the data for each movie
         for (const filmId of this.#filmIdList) {
@@ -136,6 +147,7 @@ class MovieData {
             };
         }
         // TODO: Add the #movieData object to the cache here
+        this.#addToCache(this.#movieData, this.#MOVIE_CACHE_KEY);
         // DEBUG: To see the movie data in the browser console, uncomment the following line:
         console.log("Movie data fetched: ", this.#movieData);
     }
@@ -152,6 +164,33 @@ class MovieData {
         console.log("Generated URL: ", apiUrl);
 
         return apiResponse;
+    }
+
+    // We'll be using dynamic caching functions to be used for both used queries and film data.
+    #addToCache(data, cacheKey) {
+        try {
+            localStorage.setItem(cacheKey, JSON.stringify( {
+                data: data,
+                timestamp: Date.now()
+            }));
+        } catch (error) {
+            console.error("Error adding data to cache:", error);
+        }
+    }
+
+    #retrieveFromCache(cacheKey, cacheTtlMs) {
+        try {
+            const cachedData = localStorage.getItem(cacheKey);
+            if (!cachedData) return null;
+
+            const parsed = JSON.parse(cachedData);
+            const isExpired = Date.now() - parsed.timestamp > cacheTtlMs;
+
+            return isExpired ? null : parsed.data;
+        } catch (error) {
+            console.error("Error retrieving data from cache:", error);
+            return null;
+        }
     }
 
     #mostCommonMovieSearchQueryWords = [
