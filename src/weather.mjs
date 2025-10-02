@@ -74,7 +74,7 @@ class Weather {
   updateUI(temperature, icon, symbolNumber) {
     this.temperatureElement.textContent = `${temperature}°C`;
     this.weatherIconElement.textContent = icon;
-    this.descriptionElement.textContent = `Symbol: ${symbolNumber}`;
+    this.descriptionElement.textContent = "";
   }
 
   getWeatherIcon(symbolNumber) {
