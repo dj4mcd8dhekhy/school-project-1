@@ -21,6 +21,138 @@ class MovieData {
     #filmIdList = [];           // array of film IDs fetched from the API.
     #movieData = {};              // Object to store the movie data fetched from the API.
     #dataReady;             // Flag a promise to indicate that the data is ready. (for async/await)
+
+    constructor() {
+        //this.#MOVIE_CACHE_KEY = "moviesData";               // Will be used to store the movie data in the cache.
+        //this.#QUERIED_MOVIE_CACHE_KEY = "usedQueries";      // Will be used to store the queried movie IDs in the cache.
+        //this.#CACHE_TTL_MS = 12 * 60 * 60 * 1000;           // 12-hour caching time.
+
+        this.fetchMovies();
+    }
+
+    async fetchMovies() {
+        this.#dataReady = this.#generateRandomSearchQuery().then(async (searchUrl) => {
+            if (searchUrl) {
+                console.log("Querying OMDB API! ");
+                return this.#fetchRandomMoviesBySearchQuery(searchUrl);
+            } else {
+                console.log("No available search queries remaining.");
+                return Promise.resolve(); // Skip fetching
+            }
+        });
+    }
+
+    async waitForData() {
+        await this.#dataReady;
+    }
+
+    async #initializeFilmData(imdbId) {
+        const apiUrl = `https://www.omdbapi.com/?i=${imdbId}&apikey=${this.#apiKey}`;
+        const apiResponse = await fetch(apiUrl)
+            .then((data) => data.json())
+            .catch((error) => {
+                console.error("Error fetching movie data:", error);
+                return null;
+            });
+
+        console.log("Generated URL: ", apiUrl);
+
+        return apiResponse;
+    }
+
+    async #generateRandomSearchQuery(query, {type = "movie", page } = {}) {
+        // if no query is provided, pick a random word from the most common movie search query words.
+        if(!query) {
+            query = this.#mostCommonMovieSearchQueryWords[this.#getRandomSearchQueryIndex()];
+
+            // TODO: Caching logic to retrieve cached search queries here
+
+            // Check if the query has been used before. If so, generate a new query.
+            if (this.#usedSearchQueries.includes(query)) {
+                // If the query has been used before, first set a local variable that is the length of #mostCommonMovieSearchQueryWords.
+                const commonSearchQueryLength = this.#mostCommonMovieSearchQueryWords.length;
+                // Check if the #usedSearchQueries array length is less than #mostCommonMovieSearchQueryWords.length.
+                if (this.#usedSearchQueries.length < commonSearchQueryLength) {
+                    // if it is, then regenerate a new query until we find one that hasn't been used before.
+                    while (this.#usedSearchQueries.includes(query)) {
+                        query = this.#mostCommonMovieSearchQueryWords[this.#getRandomSearchQueryIndex()];
+                    }
+                } else {
+                    // if the #usedSearchQueries is equal or greater than #mostCommonFilmSearchQueryWords.length, return an empty string
+                    return null;
+                }
+            }
+            else {
+                // if the query hasn't been used before, add it to the #usedSearchQueries array.
+                this.#usedSearchQueries.push(query);
+                console.log("Used search queries: ", this.#usedSearchQueries);
+                // TODO: Cache the used search queries here
+            }
+
+            // generate a search query URL
+            const params = new URLSearchParams({s:query, apikey:this.#apiKey});
+
+            // add type and page parameters if provided
+            if (type) params.set("type", type);
+            if (page) params.set("page", page);
+
+            // generate the search URL
+            const searchUrl = `https://www.omdbapi.com/?${params.toString()}`;
+            // DEBUG: To see the generated URL in the browser console, uncomment the following line:
+            console.log("Search URL: ", searchUrl);
+
+            return searchUrl;   // the return value is passed to the #fetchRandomMoviesBySearchQuery function.
+        }
+    }
+
+    #getRandomSearchQueryIndex() {
+        return Math.floor(Math.random() * this.#mostCommonMovieSearchQueryWords.length);
+    }
+
+    async #fetchRandomMoviesBySearchQuery(searchUrl) {
+        // Fetch the data from the API to get a list of movies.
+        const apiRequest = await fetch(searchUrl)
+            .then((data) => data.json());
+
+        // store the search results
+        const searchResults = apiRequest.Search;
+
+        // add the imdbID from each of the search results
+        for (const movie of searchResults) {
+            this.#filmIdList.push(movie.imdbID);
+        }
+
+        // DEBUG: To see the list of film IDs in the browser console, uncomment the following line:
+        console.log("Film ID list: ", this.#filmIdList);
+    }
+
+    #mostCommonMovieSearchQueryWords = [
+        "all", "action", "adventure", "animation", "biography", "comedy", "crime",
+        "documentary", "drama", "family", "fantasy", "film-noir", "history",
+        "horror", "music", "musical", "mystery", "romance", "sci-fi",
+        "sport", "thriller", "war", "western",
+        "hero", "villain", "antihero", "detective", "killer", "monster",
+        "vampire", "zombie", "robot", "superhero", "alien", "ninja",
+        "samurai", "cop", "gangster", "spy", "soldier", "family",
+        "father", "mother", "daughter", "son", "friend", "lover",
+        "best", "top", "new", "latest", "popular", "classic", "old",
+        "famous", "award", "oscar", "trending", "blockbuster", "underrated",
+        "cult", /*"indie",*/ "foreign", "english", "hollywood", "viking",
+        "animated", "live-action", "remake", "sequel", "prequel", "series",
+        "year", "decade", "80s", "90s", "2000s", "modern", "future",
+        "medieval", "ancient", "historical", "post-apocalyptic", "dystopian",
+        "sci-fi", "space", "time travel", "war", "world war", "cold war",
+        "high school", "college", "summer", "christmas", "halloween",
+        "based on book", "true story", "biopic", "adaptation", "remake",
+        "reboot", "franchise", "trilogy", "series", "spin-off",
+        "independent", "low budget", "blockbuster", "box office", "soundtrack",
+        "score", "cinematography", "director", "actor", "actress", "cast",
+        "love", "romantic", "friendship", "betrayal", "revenge", "murder",
+        "crime", "heist", "escape", "survival", "adventure", "journey",
+        "quest", "battle", "fight", "chase", "mystery", "thriller",
+        "horror", "comedy", "satire", "parody", "spoof", "drama", "science",
+        "fiction", "documentary", "biography", "autobiography", "memoir", "dystopian"
+    ];
 }
 
 export default MovieData;
