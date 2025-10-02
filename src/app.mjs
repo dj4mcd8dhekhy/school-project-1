@@ -2,6 +2,7 @@ import { GeoLocation, getCityCoords } from "./geo-location.mjs";
 import Weather from "./weather.mjs";
 import Mood from "./mood.mjs";
 import Movie from "./movie.mjs";
+import MovieData from "./movie.mjs";
 
 /* Start weather fallback logic */
 
