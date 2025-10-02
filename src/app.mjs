@@ -11,6 +11,30 @@ const manualLonInput = document.getElementById("manualLon");
 const setManualBtn = document.getElementById("setManual");
 const locationDisplay = document.querySelector(".location-name");
 const geo = new GeoLocation();
+let weatherInstance; // Global variable for weather
+
+function fallbackCityCoords(cityName) {
+  const coords = getCityCoords(cityName);
+  if (coords) return { latitude: coords.latitude, longitude: coords.longitude };
+  return { latitude: 59.33, longitude: 18.07 }; // default fallback to Stockholm
+}
+
+// Try to get geolocation first
+geo.getGeoLocation(
+  (lat, lon) => {
+    console.log("GeoLocation succeeded");
+    displayLocation(lat, lon);
+    cacheLocation(lat, lon);
+    weatherInstance = new Weather({ latitude: lat, longitude: lon });
+  },
+  (errMsg) => {
+    console.warn(errMsg);
+    const coords = fallbackCityCoords("Stockholm");
+    displayLocation(coords.latitude, coords.longitude);
+    cacheLocation(coords.latitude, coords.longitude);
+    weatherInstance = new Weather(coords);
+  }
+);
 
 /* Clear old cached location for testing remove when finished */
 localStorage.removeItem("cachedLat");
@@ -39,6 +63,10 @@ function fallbackLogic() {
 
   if (cachedLat && cachedLon) {
     displayLocation(cachedLat, cachedLon);
+    weatherInstance = new Weather({
+      latitude: cachedLat,
+      longitude: cachedLon
+    });
     return;
   }
 
@@ -47,6 +75,7 @@ function fallbackLogic() {
     (lat, lon) => {
       displayLocation(lat, lon);
       cacheLocation(lat, lon);
+      weatherInstance = new Weather({ latitude: lat, longitude: lon });
     },
     () => {
       console.log(
@@ -68,6 +97,10 @@ function tryDropdownOrManual() {
   if (manualLat && manualLon) {
     displayLocation(manualLat, manualLon);
     cacheLocation(manualLat, manualLon);
+    weatherInstance = new Weather({
+      latitude: Number(manualLat),
+      longitude: Number(manualLon)
+    });
     return;
   }
 
@@ -78,6 +111,10 @@ function tryDropdownOrManual() {
     if (coords) {
       displayLocation(coords.latitude, coords.longitude);
       cacheLocation(coords.latitude, coords.longitude);
+      weatherInstance = new Weather({
+        latitude: coords.latitude,
+        longitude: coords.longitude
+      });
       return;
     }
   }

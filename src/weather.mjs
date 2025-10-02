@@ -86,10 +86,10 @@ class Weather {
    */
   constructor(geoLocationData) {
     this.#geoLocationData = geoLocationData;
-    this.set_weatherData();
     this.temperatureElement = document.querySelector(".temperature");
     this.weatherIconElement = document.querySelector(".weather-icon");
     this.descriptionElement = document.querySelector(".weather-description");
+    this.set_weatherData();
   }
 
   /**
@@ -105,32 +105,34 @@ class Weather {
    */
   async set_weatherData() {
     const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code`;
-
     try {
       const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error(`Error when fetching weather data: ${response.status}`);
-      }
+      if (!response.ok)
+        throw new Error(`Error fetching weather data: ${response.status}`);
 
       const result = await response.json();
-
-      // console.log(JSON.stringify(result)); // Temp - Log result of fetch to console
-
       this.#weatherData = result;
-
       this.#weatherType = [];
       this.#weatherSymbol = [];
 
-      /**
-       * Extract relevant weather information from fetched data and put into arrays
-       * to make instance of class usable as a data structure.
-       */
       result.timeSeries.forEach((element) => {
-        this.#weatherType.push(
-          element.data.predominant_precipitation_type_at_surface
-        );
-        this.#weatherSymbol.push(element.data.symbol_code);
+        if (element.data) {
+          this.#weatherType.push(
+            element.data.predominant_precipitation_type_at_surface
+          );
+          this.#weatherSymbol.push(element.data.symbol_code);
+        }
       });
+
+      // UI update using first timeSeries
+      if (result.timeSeries.length > 0 && result.timeSeries[0].data) {
+        const first = result.timeSeries[0].data;
+        const temp = first.predominant_precipitation_type_at_surface;
+        const symbol = first.symbol_code;
+        this.updateUI(temp, this.getWeatherIcon(symbol), symbol);
+      }
+
+      console.log("SMHI data loaded:", result);
     } catch (error) {
       console.error(error.message);
     }
