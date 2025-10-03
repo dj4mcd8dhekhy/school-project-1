@@ -3,6 +3,18 @@
     Add your own API key to the file. */
 import {OMDB_API_KEY} from "./api-keys.mjs";
 
+/** This class represents a movie. It has properties for the title, year, runtime, genre, poster, plot, and IMDB rating.
+ * MovieData is the "backend" part, Movie is the "frontend" part. Use this class for the output to the HTML page.
+ * @class Movie
+ * @author Edison Kardirsson
+ * @property {string} title - The title of the movie.
+ * @property {number} year - The year the movie was released.
+ * @property {string} runtime - The runtime of the movie in minutes.
+ * @property {string} genre - The genre of the movie.
+ * @property {string} poster - The URL to the poster image of the movie.
+ * @property {string} plot - A brief description of the movie.
+ * @property {number} imdbRating - The IMDB rating of the movie. This is a number between 0 and 10.
+ * @property {constructor} constructor - The constructor function for the Movie class. */
 class Movie {
     constructor(title, year, runtime, genre, poster, plot, imdbRating) {
         this.title = title;
@@ -15,6 +27,34 @@ class Movie {
     }
 }
 
+/** This class is responsible for fetching and managing movie data from the OMDB API.
+ *  It uses the OMDB API to fetch movie data based on a random search query.
+ *  It also provides methods to get a random movie and to wait for the data to be ready.
+ *  The class is designed to be used as a singleton to ensure that only one instance of the class is created.
+ *  The class uses caching to store the fetched movie data and the search queries used.
+ *  It also provides methods to add and retrieve data from the cache.
+ *  @class MovieData
+ *  @author Edison Kardirsson
+ *  @property {string} apiKey - The API key for the OMDB API will be stored here.
+ *  @property {string[]} usedSearchQueries - An array of the search queries already used.
+ *  @property {string[]} filmIdList - An array of the film IDs fetched from the API.
+ *  @property {Object} movieData - An object collection that stores the movie data fetched from the API.
+ *  @property {Promise<void>} dataReady - A promise that resolves when the data is ready.
+ *  @property {string} MOVIE_CACHE_KEY - The key used to store the movie data in the cache.
+ *  @property {string} QUERIED_SEARCH_CACHE_KEY - The key used to store the queried movie IDs in the cache.
+ *  @property {number} CACHE_TTL_MS - The time-to-live (TTL) in milliseconds for the cached data.
+ *  @property {string[]} mostCommonMovieSearchQueryWords - An array of the most common movie search query words.
+ *  @property {constructor} constructor - The constructor function for the MovieData class.
+ *  @property {method} fetchMovies - Base function that handles the internal logical flow and structure of the class.
+ *  @property {method} waitForData - A function to wait for the data to be ready.
+ *  @property {method} getRandomizedMovie - A function to return a random movie from the movieData object.
+ *  @property {method} #generateRandomSearchQuery - A function to generate a random search query.
+ *  @property {method} #getRandomSearchQueryIndex - A function to generate a random index for a word from the most common movie search query words.
+ *  @property {method} #fetchRandomMoviesBySearchQuery - A function to fetch movies based on a random search query.
+ *  @property {method} #fetchMovieDataFromArray - A function to fetch movie data from the API.
+ *  @property {method} #initializeFilmData - A function to initialize the movie data by fetching the movie data from the API.
+ *  @property {method} #addToCache - A function to add data to the cache.
+ *  @property {method} #retrieveFromCache - A function to retrieve data from the cache. */
 class MovieData {
     #apiKey = OMDB_API_KEY;     // API key for the OMDB API.
     #usedSearchQueries = [];    // Keep track of the search queries used.
@@ -26,17 +66,20 @@ class MovieData {
     #QUERIED_SEARCH_CACHE_KEY = "usedQueries";      // Will be used to store the queried movie IDs in the cache.
     #CACHE_TTL_MS = 12 * 60 * 60 * 1000;           // 12-hour caching time.
 
+    /** A parameterless constructor that initializes the MovieData class. It kicks off the process of fetching movies.*/
     constructor() {
         this.fetchMovies();
     }
 
+    /** The base function to handle the internal logical flow. It will generate a random search query, fetch the movies based on the search query, and then fetch the movie data.
+     * Call this method to fetch more movies.
+     * @public
+     * @returns {Promise<void>} - A promise that resolves when the movies are fetched.*/
     async fetchMovies() {
         this.#dataReady = this.#generateRandomSearchQuery().then(async (searchUrl) => {
             if (searchUrl) {
-                console.log("Querying OMDB API! ");
                 return this.#fetchRandomMoviesBySearchQuery(searchUrl);
             } else {
-                console.log("No available search queries remaining.");
                 return Promise.resolve(); // Skip fetching
             }
         }).then(async () => {
@@ -46,10 +89,18 @@ class MovieData {
         })
     }
 
+    /** Waits for the data to be ready.
+     * @public
+     * @returns {Promise<void>} - A promise that resolves when the data is ready.*/
     async waitForData() {
         await this.#dataReady;
     }
 
+    /** Returns a random movie from the #movieData object collection. It filters the movies based on the genre if provided.
+     *  Then it randomly selects a movie from the filtered list.
+     * @public
+     * @param {string} genre - The genre of the movie to return. If not provided, a random movie from the #movieData object will be returned.
+     * @returns {Movie|null} - A random movie object or null if no movie is found. */
     getRandomizedMovie(genre) {
         // Store the object values of #movieData in filteredMovies.
         let filteredMovies = Object.values(this.#movieData);
@@ -64,12 +115,20 @@ class MovieData {
         return filteredMovies[Math.floor(Math.random() * filteredMovies.length)] || null;
     }
 
+    /** Generates a random search query from the most common movie search query words. The search query is used to generate a search URL.
+     *  That will be used to fetch movies from the OMDB API.
+     * @private
+     * @param {string} query - The search query to use. If not provided, a random word from the most common movie search query words is used.
+     * @param {Object} options - Additional options for the search query.
+     * @param {string} options.type - The type of film to search for. Default is "movie".
+     * @param {number} options.page - The page number for the search results. If not provided, the default value will be 1 (first page).
+     * @returns {Promise<string>} - A promise that resolves to the generated search URL or null if no query is available. */
     async #generateRandomSearchQuery(query, {type = "movie", page } = {}) {
         // if no query is provided, pick a random word from the most common movie search query words.
         if(!query) {
             query = this.#mostCommonMovieSearchQueryWords[this.#getRandomSearchQueryIndex()];
 
-            // TODO: Caching logic to retrieve cached search queries here
+            // Caching logic to retrieve cached search queries
             const retrievedQueries = this.#retrieveFromCache(this.#QUERIED_SEARCH_CACHE_KEY, this.#CACHE_TTL_MS);
             if (retrievedQueries)
                 this.#usedSearchQueries = retrievedQueries;
@@ -94,7 +153,7 @@ class MovieData {
                 this.#usedSearchQueries.push(query);
                 // DEBUG: To see the used search queries in the browser console, uncomment the following line:
                 console.log("Used search queries: ", this.#usedSearchQueries);
-                // TODO: Cache the used search queries here
+                // Caching the used search queries here
                 this.#addToCache(this.#usedSearchQueries, this.#QUERIED_SEARCH_CACHE_KEY);
             }
 
@@ -114,10 +173,17 @@ class MovieData {
         }
     }
 
+    /** Generates a random index for a word from the most common movie search query words.
+     * @private
+     * @returns {number} - A random index for a word from the most common movie search query words. */
     #getRandomSearchQueryIndex() {
         return Math.floor(Math.random() * this.#mostCommonMovieSearchQueryWords.length);
     }
 
+    /** Fetches movies based on a random search query with a URL calling the OMDB API. It will store the movie IDs in #filmIdList.
+     * @private
+     * @param {string} searchUrl - The URL of the search query.
+     * @returns {Promise<void>} - A promise that resolves when the movies are fetched. */
     async #fetchRandomMoviesBySearchQuery(searchUrl) {
         // Fetch the data from the API to get a list of movies.
         const apiRequest = await fetch(searchUrl)
@@ -136,8 +202,12 @@ class MovieData {
         console.log("Film ID list: ", this.#filmIdList);
     }
 
+    /** This function will loop through the #filmIdList array and fetch the movie data for each film ID, by calling the #initializeFilmData function.
+     *  It will store the movie data in the #movieData object.
+     * @private
+     * @returns {Promise<void>} - A promise that resolves when the movie data is fetched. */
     async #fetchMovieDataFromArray() {
-        // TODO: retrieve cached movie data here
+        // Retrieve cached movie data
         const cachedFilmData = this.#retrieveFromCache(this.#MOVIE_CACHE_KEY, this.#CACHE_TTL_MS);
         // if cachedFilmData exists, set the #movieData object with the cached data.
         if (cachedFilmData) {
@@ -161,12 +231,16 @@ class MovieData {
                 imdbRating: fetchedMovieData.imdbRating
             };
         }
-        // TODO: Add the #movieData object to the cache here
+        // Add the #movieData object to the cache
         this.#addToCache(this.#movieData, this.#MOVIE_CACHE_KEY);
         // DEBUG: To see the movie data in the browser console, uncomment the following line:
         console.log("Movie data fetched: ", this.#movieData);
     }
 
+    /** Initializes the movie data by fetching the movie data from the API.
+     * @private
+     * @param {string} imdbId - The IMDB ID of the movie.
+     * @returns {Promise<Object>} - A promise that resolves to the movie data. */
     async #initializeFilmData(imdbId) {
         const apiUrl = `https://www.omdbapi.com/?i=${imdbId}&apikey=${this.#apiKey}`;
         const apiResponse = await fetch(apiUrl)
@@ -176,12 +250,16 @@ class MovieData {
                 return null;
             });
 
+        // DEBUG: To see the generated URL in the browser console, uncomment the following line:
         console.log("Generated URL: ", apiUrl);
 
         return apiResponse;
     }
 
-    // We'll be using dynamic caching functions to be used for both used queries and film data.
+    /** Adds data to the cache.
+     * @private
+     * @param {Object} data - The data to be stored in the cache.
+     * @param {string} cacheKey - The key used to store the data in the cache. */
     #addToCache(data, cacheKey) {
         try {
             localStorage.setItem(cacheKey, JSON.stringify( {
@@ -193,6 +271,11 @@ class MovieData {
         }
     }
 
+    /** Retrieves data from the cache.
+     * @private
+     * @param {string} cacheKey - The key used to store the data in the cache.
+     * @param {number} cacheTtlMs - The time-to-live (TTL) in milliseconds for the cached data.
+     * @returns {Object|null} - The cached data or null if not found or expired. */
     #retrieveFromCache(cacheKey, cacheTtlMs) {
         try {
             const cachedData = localStorage.getItem(cacheKey);
@@ -208,6 +291,8 @@ class MovieData {
         }
     }
 
+    /**
+     * List of most common movie search query words. This list is used to generate random search queries.*/
     #mostCommonMovieSearchQueryWords = [
         "all", "action", "adventure", "animation", "biography", "comedy", "crime",
         "documentary", "drama", "family", "fantasy", "film-noir", "history",
