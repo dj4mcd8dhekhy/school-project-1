@@ -61,7 +61,7 @@ class MovieData {
         // DEBUG: To see the filtered movies in the browser console, uncomment the following line:
         console.log("Filtered movies: ", filteredMovies);
         // Return a random movie from the filtered list.
-        return filteredMovies[Math.floor(Math.random() * filteredMovies.length)];
+        return filteredMovies[Math.floor(Math.random() * filteredMovies.length)] || null;
     }
 
     async #generateRandomSearchQuery(query, {type = "movie", page } = {}) {
@@ -103,7 +103,7 @@ class MovieData {
 
             // add type and page parameters if provided
             if (type) params.set("type", type);
-            if (page) params.set("page", page);
+            if (page) params.set("page", String(page));
 
             // generate the search URL
             const searchUrl = `https://www.omdbapi.com/?${params.toString()}`;
@@ -129,6 +129,7 @@ class MovieData {
         // add the imdbID from each of the search results
         for (const movie of searchResults) {
             this.#filmIdList.push(movie.imdbID);
+            console.log("Movie title: ", movie.Title, " IMDB ID: ", movie.imdbID);
         }
 
         // DEBUG: To see the list of film IDs in the browser console, uncomment the following line:
