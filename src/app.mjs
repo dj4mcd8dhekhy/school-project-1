@@ -95,6 +95,32 @@ fallbackLogic();
 
 /* End weather fallback logic */
 
+/* Actionsuggestion based on weather */
+
+const weather = new Weather({ longitude: 18.0038, latitude: 59.605 });
+
+// Getting the weather and checking if it's bad or not
+let isWeatherBad = false;
+setTimeout(() => {
+  isWeatherBad = weather.isWeatherBad();
+  console.log("Bad weather", isWeatherBad);
+
+  // Based on weatherresult show moods or good weather suggesstion
+
+  if (isWeatherBad) {
+    // Bad weather suggestion
+    // Moods
+    const weatherContainerElement = document.querySelector(".mood-container");
+    weatherContainerElement.classList.remove("hidden");
+  } else {
+    // Good weather suggestion
+    const weatherFallbackElement = document.querySelector(".weather-fallback");
+    weatherFallbackElement.classList.remove("hidden");
+  }
+}, 500);
+
+/* End actionsuggestion based on weather */
+
 // Getting the user's mood and finding out corresponding movie genres
 const mood = new Mood();
 const emojis = document.querySelectorAll(".emoji");
@@ -104,7 +130,7 @@ emojis.forEach((emoji) => {
     console.log("Selected mood:", selectedMood);
     const genres = mood.getGenresFromMood(selectedMood);
     console.log("Genres for mood:", genres);
-  });
+  })
 });
 
 
@@ -174,8 +200,84 @@ const FALLBACK_IMAGE = "https://placehold.co/400x600.png";
 /* Dummy test-data
 const weather = new Weather();
 
-const symbolNumber = 2;
+// Dummy test-data
+// const weather = new Weather();
 
-const icon = weather.getWeatherIcon(symbolNumber);
-weather.updateUI(18, icon, "Partly cloudy");
-*/
+// const symbolNumber = 2;
+
+// const icon = weather.getWeatherIcon(symbolNumber);
+// weather.updateUI(18, icon, "Partly cloudy");
+
+
+
+/* Clear previous movies before rendering new ones */
+function newMovies() {
+  resetMovieCardInfo();
+  
+  const movieInfoObjectsArray = fetchMovieData(); // Placeholder
+
+  // Placeholder - If movie data was successfully fetched
+  if (movieInfoObjectsArray) {
+    populateMovieCards(movieInfoObjectsArray);
+  }
+}
+
+/** Clears movie card info by replacing with a dash (-).
+ *  
+ *  This is to prevent a card from being hidden by CSS,
+ *  which is the case when the page has loaded and no script to
+ *  fetch movie data has been run yet.
+ * 
+ *  First it goes through all ´span´ elements, and then the posters/images.
+ */
+function resetMovieCardInfo() {
+  const movieCardInfoElements = document.querySelectorAll(".movie-card span:not(:empty)");
+  movieCardInfoElements.forEach(element => {
+    element.textContent = "-";
+  });
+
+  const moviePosterElements = document.querySelectorAll(".movie-poster");
+  moviePosterElements.forEach(element => {
+    element.src = "";
+  });
+}
+
+/** 
+ * Placeholder data structure. Replace with references to actual movie data.
+ * 
+ * @param {Array} movieInfoObjectsArray - Array with 2 objects
+ * 
+ * @property {Object} movieInfoObject - Object containing info for a movie
+ * 
+ * @property {string} movieInfoObject.title
+ * @property {string} movieInfoObject.src - URL-path to picture
+ * @property {string} movieInfoObject.year
+ * @property {string} movieInfoObject.rating
+ * @property {string} movieInfoObject.genre
+ *   */
+function populateMovieCards(movieInfoObjectsArray) {
+  
+  /** Get each pair of info element */
+  const titleElements = document.querySelectorAll(".movie-title");
+  const posterElements = document.querySelectorAll(".movie-poster");
+  const yearElements = document.querySelectorAll(".movie-year");
+  const ratingElements = document.querySelectorAll(".movie-rating");
+  const genreElements = document.querySelectorAll(".movie-genre");
+
+  /** Go through each pair of elements and set their content */
+  titleElements.forEach((element, index) => {
+    element.textContent = movieInfoObjectsArray[index].title;
+  });
+  posterElements.forEach(element => {
+    element.src = movieInfoObjectsArray[index].src;
+  });
+  yearElements.forEach(element => {
+    element.textContent = movieInfoObjectsArray[index].year;
+  });
+  ratingElements.forEach(element => {
+    element.textContent = movieInfoObjectsArray[index].rating;
+  });
+  genreElements.forEach(element => {
+    element.textContent = movieInfoObjectsArray[index].genre;
+  });
+}
