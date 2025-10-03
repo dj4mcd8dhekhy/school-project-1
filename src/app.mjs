@@ -103,14 +103,88 @@ emojis.forEach((emoji) => {
     console.log("Selected mood:", selectedMood);
     const genres = mood.getGenresFromMood(selectedMood);
     console.log("Genres for mood:", genres);
-  });
+  })
 });
 
-/* Dummy test-data
-const weather = new Weather();
 
-const symbolNumber = 2;
+// Dummy test-data
+// const weather = new Weather();
 
-const icon = weather.getWeatherIcon(symbolNumber);
-weather.updateUI(18, icon, "Partly cloudy");
-*/
+// const symbolNumber = 2;
+
+// const icon = weather.getWeatherIcon(symbolNumber);
+// weather.updateUI(18, icon, "Partly cloudy");
+
+
+
+/* Clear previous movies before rendering new ones */
+function newMovies() {
+  resetMovieCardInfo();
+  
+  const movieInfoObjectsArray = fetchMovieData(); // Placeholder
+
+  // Placeholder - If movie data was successfully fetched
+  if (movieInfoObjectsArray) {
+    populateMovieCards(movieInfoObjectsArray);
+  }
+}
+
+/** Clears movie card info by replacing with a dash (-).
+ *  
+ *  This is to prevent a card from being hidden by CSS,
+ *  which is the case when the page has loaded and no script to
+ *  fetch movie data has been run yet.
+ * 
+ *  First it goes through all ´span´ elements, and then the posters/images.
+ */
+function resetMovieCardInfo() {
+  const movieCardInfoElements = document.querySelectorAll(".movie-card span:not(:empty)");
+  movieCardInfoElements.forEach(element => {
+    element.textContent = "-";
+  });
+
+  const moviePosterElements = document.querySelectorAll(".movie-poster");
+  moviePosterElements.forEach(element => {
+    element.src = "";
+  });
+}
+
+/** 
+ * Placeholder data structure. Replace with references to actual movie data.
+ * 
+ * @param {Array} movieInfoObjectsArray - Array with 2 objects
+ * 
+ * @property {Object} movieInfoObject - Object containing info for a movie
+ * 
+ * @property {string} movieInfoObject.title
+ * @property {string} movieInfoObject.src - URL-path to picture
+ * @property {string} movieInfoObject.year
+ * @property {string} movieInfoObject.rating
+ * @property {string} movieInfoObject.genre
+ *   */
+function populateMovieCards(movieInfoObjectsArray) {
+  
+  /** Get each pair of info element */
+  const titleElements = document.querySelectorAll(".movie-title");
+  const posterElements = document.querySelectorAll(".movie-poster");
+  const yearElements = document.querySelectorAll(".movie-year");
+  const ratingElements = document.querySelectorAll(".movie-rating");
+  const genreElements = document.querySelectorAll(".movie-genre");
+
+  /** Go through each pair of elements and set their content */
+  titleElements.forEach((element, index) => {
+    element.textContent = movieInfoObjectsArray[index].title;
+  });
+  posterElements.forEach(element => {
+    element.src = movieInfoObjectsArray[index].src;
+  });
+  yearElements.forEach(element => {
+    element.textContent = movieInfoObjectsArray[index].year;
+  });
+  ratingElements.forEach(element => {
+    element.textContent = movieInfoObjectsArray[index].rating;
+  });
+  genreElements.forEach(element => {
+    element.textContent = movieInfoObjectsArray[index].genre;
+  });
+}
