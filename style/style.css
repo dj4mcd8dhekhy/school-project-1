@@ -131,3 +131,8 @@ button:hover {
     gap: 6rem;
   }
 }
+
+/* Hide movie cards when no info */
+.movie-card:has(span:empty) {
+  display: none;
+}
