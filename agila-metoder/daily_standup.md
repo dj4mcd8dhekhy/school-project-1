@@ -50,8 +50,6 @@
 - Erik: Jobbade med Kim, satt med API:et och kollade igenom det, jobbade med John om ikonerna. Har ingen Issue just nu.
 - John: Gjorde klart sin Issue, jobbade med Erik. Har ingen Issue just nu.
 
-## (Nästa möte PLACEHOLDER TA BORT DENNA PARENTES) \_\_\_dag, # oktober, #.00
-
 ## Fredag, 3 oktober, 08:30
 
 - Love: Har haft besök, så han fortsätter med sin issue "CSS weather" i helgen.
