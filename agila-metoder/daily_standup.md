@@ -41,3 +41,17 @@
 - Edison: Har hållt på med film klassen.
 - Erik: Jobbade med Kim, satt med API:et och kollade igenom det, jobbade med John om ikonerna. Har ingen Issue just nu.
 - John: Gjorde klart sin Issue, jobbade med Erik. Har ingen Issue just nu.
+
+## (Nästa möte PLACEHOLDER TA BORT DENNA PARENTES) ___dag, # oktober, #.00 
+- 
+- 
+- 
+- 
+- 
+
+## (Nästa möte PLACEHOLDER TA BORT DENNA PARENTES) ___dag, # oktober, #.00 
+- 
+- 
+- 
+- 
+- 
