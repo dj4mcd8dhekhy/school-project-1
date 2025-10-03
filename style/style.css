@@ -92,6 +92,7 @@ button {
 button:hover {
   transform: scale(1.2);
 }
+
 /*Tablet*/
 @media screen and (min-width: 640px) {
   main {
@@ -132,6 +133,10 @@ button:hover {
   }
 }
 
+/* Special rule */
+.hidden {
+  display: none;
+}
 /* Hide movie cards when no info */
 .movie-card:has(span:empty) {
   display: none;

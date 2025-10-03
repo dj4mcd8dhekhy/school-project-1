@@ -140,6 +140,11 @@ class Weather {
     return [this.#weatherData, this.#weatherType, this.#weatherSymbol];
   }
 
+  /** Return true if any hour's value is bad */
+  isWeatherBad() {
+    return this.#weatherSymbol.some((symbol) => symbol > 7);
+  }
+
   updateUI(temperature, icon, description) {
     this.temperatureElement.textContent = `${temperature}°C`;
     this.weatherIconElement.textContent = icon;
