@@ -50,6 +50,8 @@
 - Erik: Jobbade med Kim, satt med API:et och kollade igenom det, jobbade med John om ikonerna. Har ingen Issue just nu.
 - John: Gjorde klart sin Issue, jobbade med Erik. Har ingen Issue just nu.
 
+## (Nästa möte PLACEHOLDER TA BORT DENNA PARENTES) \_\_\_dag, # oktober, #.00
+
 ## Fredag, 3 oktober, 08:30
 
 - Love: Har haft besök, så han fortsätter med sin issue "CSS weather" i helgen.
@@ -58,3 +60,10 @@
 - Edison: Edison fortsätter jobba med SMHI-apin, men har stött på en bugg där search-queryn anropas 3 gånger när moviedata skapas i en instans, men räknar med att vara klar idag.
 - John: Har suttit med Kim, fixat issues och därefter jobbat på samma issue tillsammans med Kim. John har ingen issue att jobba på nu, men ska försöka hjälpa Edison då flera issues väntar på att OMDB-API issuen blir klar.
 - Erik: Har jobbat på issue "JS Connect location and weather 2 SP" och har lyckats fetcha temperatur och ikon korrekt, men behöver nu eventuellt använda en annan URL för att fetcha nederbörd.
+
+## (Nästa möte PLACEHOLDER TA BORT DENNA PARENTES) \_\_\_dag, # oktober, #.00
+
+-
+-
+-
+-
