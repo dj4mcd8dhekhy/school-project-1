@@ -26,6 +26,7 @@ class Weather {
     this.set_weatherData();
   }
 
+  /* Fetches weather data from SMHI API and populates weather arrays */
   async set_weatherData() {
     const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code,air_temperature`;
     try {
@@ -34,22 +35,23 @@ class Weather {
         throw new Error(`Error fetching weather data: ${response.status}`);
 
       const result = await response.json();
-      this.#weatherData = result; // <-- Lägg också tillbaka denna rad som du tog bort!
+      this.#weatherData = result;
       this.#weatherType = [];
       this.#weatherSymbol = [];
       this.#weatherTemperature = [];
 
-      // Loop through all timePoints to save precipitation and symbol numbers
+      /* Extract weather data from each time point */
       result.timeSeries.forEach((element) => {
         this.#weatherType.push(
           element.data.predominant_precipitation_type_at_surface ?? 0
         );
         this.#weatherSymbol.push(element.data.symbol_code ?? 0);
-        this.#weatherTemperature.push(element.data.air_temperature ?? 0);
+        this.#weatherTemperature.push(
+          Math.round(element.data.air_temperature ?? 0)
+        );
       });
-      console.log("Temperature array:", this.#weatherTemperature);
 
-      // Update UI with first time point
+      /* Update UI with first time point */
       const firstSymbol = this.#weatherSymbol[0] || 0;
       const firstTemp = Math.round(
         result.timeSeries[0].data.air_temperature ?? 0
@@ -67,12 +69,14 @@ class Weather {
     return [this.#weatherData, this.#weatherType, this.#weatherSymbol];
   }
 
+  /* Updates weather UI elements */
   updateUI(temperature, icon, symbolNumber) {
     this.temperatureElement.textContent = `${temperature}°C`;
     this.weatherIconElement.textContent = icon;
     this.descriptionElement.textContent = "";
   }
 
+  /* Maps SMHI weather symbol numbers to emoji icons */
   getWeatherIcon(symbolNumber) {
     const icons = {
       1: "☀️",
