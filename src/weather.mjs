@@ -51,7 +51,9 @@ class Weather {
 
       // Update UI with first time point
       const firstSymbol = this.#weatherSymbol[0] || 0;
-      const firstTemp = result.timeSeries[0].data.air_temperature ?? 0;
+      const firstTemp = Math.round(
+        result.timeSeries[0].data.air_temperature ?? 0
+      );
       const icon = this.getWeatherIcon(firstSymbol);
       this.updateUI(firstTemp, icon, firstSymbol);
 
