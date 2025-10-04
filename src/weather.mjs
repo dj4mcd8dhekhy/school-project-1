@@ -11,6 +11,7 @@ class Weather {
   #weatherData;
   #weatherType;
   #weatherSymbol;
+  #weatherTemperaure;
 
   constructor(geoLocationData) {
     this.#geoLocationData = geoLocationData;
