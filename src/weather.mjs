@@ -26,8 +26,7 @@ class Weather {
   }
 
   async set_weatherData() {
-    const url = `https://opendata-download-metfcst.smhi.se/api/category/pmp3g/version/2/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json`;
-
+    const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code,air_temperature`;
     try {
       const response = await fetch(url);
       if (!response.ok)
@@ -40,28 +39,19 @@ class Weather {
 
       // Loop through all timePoints to save precipitation and symbol numbers
       result.timeSeries.forEach((element) => {
-        if (element.parameters) {
-          // Find Wsymb2 value (symbol number)
-          const wsymb =
-            element.parameters.find((p) => p.name === "Wsymb2")?.values[0] ?? 0;
-          this.#weatherSymbol.push(wsymb);
-
-          // Optional: precipitation (r)
-          const precip =
-            element.parameters.find((p) => p.name === "r")?.values[0] ?? 0;
-          this.#weatherType.push(precip);
-        }
+        this.#weatherType.push(
+          element.data.predominant_precipitation_type_at_surface ?? 0
+        );
+        this.#weatherSymbol.push(element.data.symbol_code ?? 0);
       });
 
       // Update UI with first time point
       const firstSymbol = this.#weatherSymbol[0] || 0;
-      const firstTemp =
-        result.timeSeries[0].parameters.find((p) => p.name === "t")
-          ?.values[0] ?? 0;
+      const firstTemp = result.timeSeries[0].data.air_temperature ?? 0;
       const icon = this.getWeatherIcon(firstSymbol);
       this.updateUI(firstTemp, icon, firstSymbol);
 
-      console.log("SMHI pmp3g data loaded:", result);
+      console.log("SMHI snow1g data loaded:", result);
     } catch (error) {
       console.error(error.message);
     }
