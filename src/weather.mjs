@@ -11,7 +11,7 @@ class Weather {
   #weatherData;
   #weatherType;
   #weatherSymbol;
-  #weatherTemperaure;
+  #weatherTemperature;
 
   constructor(geoLocationData) {
     this.#geoLocationData = geoLocationData;
@@ -34,9 +34,10 @@ class Weather {
         throw new Error(`Error fetching weather data: ${response.status}`);
 
       const result = await response.json();
-      this.#weatherData = result;
+      this.#weatherData = result; // <-- Lägg också tillbaka denna rad som du tog bort!
       this.#weatherType = [];
       this.#weatherSymbol = [];
+      this.#weatherTemperature = [];
 
       // Loop through all timePoints to save precipitation and symbol numbers
       result.timeSeries.forEach((element) => {
@@ -44,7 +45,9 @@ class Weather {
           element.data.predominant_precipitation_type_at_surface ?? 0
         );
         this.#weatherSymbol.push(element.data.symbol_code ?? 0);
+        this.#weatherTemperature.push(element.data.air_temperature ?? 0);
       });
+      console.log("Temperature array:", this.#weatherTemperature);
 
       // Update UI with first time point
       const firstSymbol = this.#weatherSymbol[0] || 0;
