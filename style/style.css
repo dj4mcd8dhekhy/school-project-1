@@ -184,6 +184,14 @@ button:hover {
   font-weight: normal;
 }
 
+/* Fallback message if weather is good */
+.weather-fallback {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 2rem;
+  margin-top: 2rem;
+}
+
 /*Tablet*/
 @media screen and (min-width: 640px) {
   main {
