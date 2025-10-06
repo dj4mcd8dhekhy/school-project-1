@@ -5,13 +5,13 @@ import MovieData from "./movie.mjs";
 import {Movie} from "./movie.mjs";
 
 /* Start weather fallback logic */
-
 const citySelect = document.getElementById("citySelect");
 const manualLatInput = document.getElementById("manualLat");
 const manualLonInput = document.getElementById("manualLon");
 const setManualBtn = document.getElementById("setManual");
 const locationDisplay = document.querySelector(".location-name");
 const geo = new GeoLocation();
+let weather; // Global variable for weather
 
 /* Clear old cached location for testing remove when finished */
 localStorage.removeItem("cachedLat");
@@ -21,9 +21,7 @@ localStorage.removeItem("cachedLon");
 function displayLocation(lat, lon) {
   lat = Number(lat);
   lon = Number(lon);
-  locationDisplay.textContent = `Latitude: ${Number(lat).toFixed(
-    4
-  )}, Longitude: ${Number(lon).toFixed(4)}`;
+  locationDisplay.textContent = `Latitude: ${lat.toFixed(4)}, Longitude: ${lon.toFixed(4)}`;
 }
 
 /* Save to localStorage */
@@ -32,32 +30,11 @@ function cacheLocation(lat, lon) {
   localStorage.setItem("cachedLon", String(lon));
 }
 
-/* Try geolocation first */
-function fallbackLogic() {
-  /* Check if cached location exists */
-  const cachedLat = parseFloat(localStorage.getItem("cachedLat"));
-  const cachedLon = parseFloat(localStorage.getItem("cachedLon"));
-
-  if (cachedLat && cachedLon) {
-    displayLocation(cachedLat, cachedLon);
-    return;
-  }
-
-  /* Try Geolocation API */
-  geo.getGeoLocation(
-    (lat, lon) => {
-      displayLocation(lat, lon);
-      cacheLocation(lat, lon);
-    },
-    () => {
-      console.log(
-        "Geolocation unsuccessful, please choose a city or use the manual input."
-      );
-      locationDisplay.textContent =
-        "Geolocation unsuccessful, please choose a city or use the manual input.";
-      tryDropdownOrManual();
-    }
-  );
+/* Get fallback coordinates for a city */
+function fallbackCityCoords(cityName) {
+  const coords = getCityCoords(cityName);
+  if (coords) return { latitude: coords.latitude, longitude: coords.longitude };
+  return { latitude: 59.33, longitude: 18.07 }; // default fallback to Stockholm
 }
 
 /* --- Manual input overrides dropdown --- */
@@ -65,25 +42,61 @@ function tryDropdownOrManual() {
   const manualLat = manualLatInput.value;
   const manualLon = manualLonInput.value;
 
-  /* Manual input takes priority */
   if (manualLat && manualLon) {
     displayLocation(manualLat, manualLon);
     cacheLocation(manualLat, manualLon);
+    weather = new Weather({
+      latitude: Number(manualLat),
+      longitude: Number(manualLon)
+    });
     return;
   }
 
-  /* If no manual input, check dropdown */
   const selectedCity = citySelect.value;
   if (selectedCity) {
     const coords = getCityCoords(selectedCity);
     if (coords) {
       displayLocation(coords.latitude, coords.longitude);
       cacheLocation(coords.latitude, coords.longitude);
+      weather = new Weather({
+        latitude: coords.latitude,
+        longitude: coords.longitude
+      });
       return;
     }
   }
 
   locationDisplay.textContent = "Please select a city or enter coordinates.";
+}
+
+/* --- Main fallback logic --- */
+function fallbackLogic() {
+  const cachedLat = parseFloat(localStorage.getItem("cachedLat"));
+  const cachedLon = parseFloat(localStorage.getItem("cachedLon"));
+
+  if (cachedLat && cachedLon) {
+    displayLocation(cachedLat, cachedLon);
+    weather = new Weather({
+      latitude: cachedLat,
+      longitude: cachedLon
+    });
+    return;
+  }
+
+  geo.getGeoLocation(
+    (lat, lon) => {
+      console.log("GeoLocation succeeded");
+      displayLocation(lat, lon);
+      cacheLocation(lat, lon);
+      weather = new Weather({ latitude: lat, longitude: lon });
+    },
+    (errMsg) => {
+      console.warn(errMsg);
+      locationDisplay.textContent =
+        "Geolocation unsuccessful, please choose a city or use the manual input.";
+      tryDropdownOrManual();
+    }
+  );
 }
 
 /* Event listeners */
@@ -95,33 +108,25 @@ fallbackLogic();
 
 /* End weather fallback logic */
 
-/* Actionsuggestion based on weather */
-
-const weather = new Weather({ longitude: 18.0038, latitude: 59.605 });
-
-// Getting the weather and checking if it's bad or not
-let isWeatherBad = false;
+/* Check weather and show appropriate section */
 setTimeout(() => {
-  isWeatherBad = weather.isWeatherBad();
-  console.log("Bad weather", isWeatherBad);
+  if (weather) {
+    const isWeatherBad = weather.isWeatherBad();
+    console.log("Bad weather:", isWeatherBad);
 
-  // Based on weatherresult show moods or good weather suggesstion
-
-  if (isWeatherBad) {
-    // Bad weather suggestion
-    // Moods
-    const weatherContainerElement = document.querySelector(".mood-container");
-    weatherContainerElement.classList.remove("hidden");
-  } else {
-    // Good weather suggestion
-    const weatherFallbackElement = document.querySelector(".weather-fallback");
-    weatherFallbackElement.classList.remove("hidden");
+    if (isWeatherBad) {
+      // Bad weather - show mood selector
+      const moodContainer = document.querySelector(".mood-container");
+      moodContainer.classList.remove("hidden");
+    } else {
+      // Good weather - show go outside message
+      const weatherFallback = document.querySelector(".weather-fallback");
+      weatherFallback.classList.remove("hidden");
+    }
   }
-}, 500);
+}, 1000);
 
-/* End actionsuggestion based on weather */
-
-// Getting the user's mood and finding out corresponding movie genres
+/* --- Mood section --- */
 const mood = new Mood();
 const emojis = document.querySelectorAll(".emoji");
 emojis.forEach((emoji) => {
@@ -207,7 +212,7 @@ const weather = new Weather();
 
 // const icon = weather.getWeatherIcon(symbolNumber);
 // weather.updateUI(18, icon, "Partly cloudy");
-
+*/
 
 
 /* Clear previous movies before rendering new ones */

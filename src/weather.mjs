@@ -4,96 +4,44 @@
 class Weather {
   /**
    * @member {Object} #geoLocationData - Contains coordinate data for longitude and latitude
-   * @property {Number} #geoLocationData.**longitude** - Number indicating position from equator
-   * @property {Number} #geoLocationData.**latitude** - Number indicating position along equator
+   * @property {Number} #geoLocationData.longitude
+   * @property {Number} #geoLocationData.latitude
    */
   #geoLocationData;
-
   /**
-   * @member {JSON} #weatherData
-   * @property {string} createdTime "YYYY-MM-DDTHH:MM:SSZ" - Example: "2025-09-29T14:56:09Z" - Time of creation for forecast; Timezone is UTC
-   * @property {string} referenceTime "YYYY-MM-DDTHH:MM:SSZ" - Example: "2025-09-29T14:56:09Z" - Start time of forecast; Timezone is UTC
-   * @property {Object} geometry - A "GeoJSON Point" that is the nearest grid point to the coordinates provided
-   * @property {string} type - Type of area-selector used; "Point" for 1 pair of longitude and latitude
-   * @property {Array [Number]} coordinates - Contains all the coordinates used
-   * @property {Array [Object]} timeSeries - Example: [ 0: {...}, ... n + 1 ] - Contains data for n+1 hours ahead, where n starts at 0
-   *
-   * ### API parameters used
-   *
-   * - `predominant_precipitation_type_at_surface`
-   * - `symbol_code`
+   * @member {Object} #weatherData - Complete weather data response from SMHI API
    */
   #weatherData;
-
   /**
-   * Array containing type of precipitation, of the timespans fetched.
-   *
-   * ##### Value - Meaning
-   *
-   * - 0 - No precipitation
-   * - 1 - Rain
-   * - 2 - Thunderstorm
-   * - 3 - Freezing rain
-   * - 4 - Mixed/ice
-   * - 5 - Snow
-   * - 6 - Wet snow
-   * - 7 - Mixture of rain and snow
-   * - 8 - Ice pellets
-   * - 9 - Graupel
-   * - 10 - Hall
-   * - 11 - Drizzle
-   * - 12 - Freezing drizzle
+   * @member {Array<Number>} #weatherType - Array of precipitation types for each time point (0-12)
    */
   #weatherType;
-
   /**
-   * Array containing symbol value for degree and kind of precipitation, of the timespans fetched.
-   *
-   * ##### Value - Meaning
-   *
-   * - 1 - Clear sky
-   * - 2 - Nearly clear sky
-   * - 3 - Variable cloudiness
-   * - 4 - Halfclear sky
-   * - 5 - Cloudy sky
-   * - 6 - Overcast
-   * - 7 - Fog
-   * - 8 - Light rain showers
-   * - 9 - Moderate rain showers
-   * - 10 - Heavy rain showers
-   * - 11 - Thunderstorm
-   * - 12 - Light sheet showers
-   * - 13 - Moderate sheet showers
-   * - 14 - Heavy sheet showers
-   * - 15 - Light snow showers
-   * - 16 - Moderate snow showers
-   * - 17 - Heavy snow showers
-   * - 18 - Light rain
-   * - 19 - Moderate rain
-   * - 20 - Heavy rain
-   * - 21 - Thunder
-   * - 22 - Light sheet
-   * - 23 - Moderate sheet
-   * - 24 - Heavy sheet
-   * - 25 - Light snowfall
-   * - 26 - Moderate snowfall
-   * - 27 - Heavy snowfall
+   * @member {Array<Number>} #weatherSymbol - Array of weather symbol codes for each time point (1-27)
    */
   #weatherSymbol;
+  /**
+   * @member {Array<Number>} #weatherTemperature - Array of rounded air temperatures for each time point
+   */
+  #weatherTemperature;
 
   /**
-   * @param {Object} geoLocationData
+   * Creates a Weather instance and fetches initial weather data
+   * @param {Object} geoLocationData - Object containing latitude and longitude
+   * @param {Number} geoLocationData.latitude - Latitude coordinate
+   * @param {Number} geoLocationData.longitude - Longitude coordinate
    */
   constructor(geoLocationData) {
     this.#geoLocationData = geoLocationData;
-    this.set_weatherData();
     this.temperatureElement = document.querySelector(".temperature");
     this.weatherIconElement = document.querySelector(".weather-icon");
     this.descriptionElement = document.querySelector(".weather-description");
+    this.set_weatherData();
   }
 
   /**
-   * @param {Object} newGeoLocationData
+   * Updates geolocation data and refetches weather data
+   * @param {Object} newGeoLocationData - New coordinates object with latitude and longitude
    */
   set_geoLocationData(newGeoLocationData) {
     this.#geoLocationData = newGeoLocationData;
@@ -101,57 +49,82 @@ class Weather {
   }
 
   /**
-   * Retrieves data from SMHI's OpenData API using `fetch()`.
+   * Fetches weather data from SMHI API and populates weather arrays
+   * Uses snow1g API to get 3-hour forecast with precipitation, symbols, and temperature
+   * @async
+   * @returns {Promise<void>}
    */
   async set_weatherData() {
-    const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code`;
-
+    const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code,air_temperature`;
     try {
       const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error(`Error when fetching weather data: ${response.status}`);
-      }
-
+      if (!response.ok)
+        throw new Error(`Error fetching weather data: ${response.status}`);
       const result = await response.json();
-
-      // console.log(JSON.stringify(result)); // Temp - Log result of fetch to console
-
       this.#weatherData = result;
-
       this.#weatherType = [];
       this.#weatherSymbol = [];
+      this.#weatherTemperature = [];
 
-      /**
-       * Extract relevant weather information from fetched data and put into arrays
-       * to make instance of class usable as a data structure.
-       */
+      /* Extract weather data from each time point */
       result.timeSeries.forEach((element) => {
         this.#weatherType.push(
-          element.data.predominant_precipitation_type_at_surface
+          element.data.predominant_precipitation_type_at_surface ?? 0
         );
-        this.#weatherSymbol.push(element.data.symbol_code);
+        this.#weatherSymbol.push(element.data.symbol_code ?? 0);
+        this.#weatherTemperature.push(
+          Math.round(element.data.air_temperature ?? 0)
+        );
       });
+
+      /* Update UI with first time point */
+      const firstSymbol = this.#weatherSymbol[0] || 0;
+      const firstTemp = Math.round(
+        result.timeSeries[0].data.air_temperature ?? 0
+      );
+      const icon = this.getWeatherIcon(firstSymbol);
+      this.updateUI(firstTemp, icon, firstSymbol);
+
+      console.log("SMHI snow1g data loaded:", result);
     } catch (error) {
       console.error(error.message);
     }
   }
 
+  /**
+   * Returns all weather data arrays
+   * @returns {Array} Array containing [weatherData, weatherType, weatherSymbol]
+   */
   get_weatherData() {
     return [this.#weatherData, this.#weatherType, this.#weatherSymbol];
   }
 
-  /** Return true if any hour's value is bad */
+  /**
+   * Checks if weather is bad based on symbol codes
+   * @returns {Boolean} True if any hour has bad weather (symbol > 7)
+   */
   isWeatherBad() {
-      // change the 7 to 1 if you need bad weather.
+    // change the 7 to 1 if you need bad weather for testing
     return this.#weatherSymbol.some((symbol) => symbol > 7);
   }
 
-  updateUI(temperature, icon, description) {
+  /**
+   * Updates weather UI elements with current weather data
+   * @param {Number} temperature - Temperature in Celsius
+   * @param {String} icon - Emoji icon representing weather condition
+   * @param {Number} symbolNumber - SMHI weather symbol code
+   */
+  updateUI(temperature, icon, symbolNumber) {
     this.temperatureElement.textContent = `${temperature}°C`;
     this.weatherIconElement.textContent = icon;
-    this.descriptionElement.textContent = description;
+    this.descriptionElement.textContent = "";
   }
 
+  /**
+   * Maps SMHI weather symbol numbers to emoji icons
+   * @param {Number} symbolNumber - SMHI weather symbol code (1-27)
+   * @returns {String} Emoji icon representing the weather condition
+   */
   getWeatherIcon(symbolNumber) {
     const icons = {
       1: "☀️",
