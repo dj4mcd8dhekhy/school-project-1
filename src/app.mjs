@@ -298,7 +298,7 @@ function populateMovieCards(movieInfoObjectsArray) {
 // Button to remove all renderd movies and show mood container again
 
 getNewMoviesBtn.addEventListener("click", () => {
-  const moviesContainer = document.getElementById("movies-container");
+  const moviesContainer = document.querySelector(".movies-container");
   moviesContainer.innerHTML = ""; // Clear previous movies
   moviesContainer.classList.add("hidden");
   const moodContainer = document.querySelector(".mood-container");
