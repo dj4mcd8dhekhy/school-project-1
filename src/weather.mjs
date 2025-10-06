@@ -142,6 +142,7 @@ class Weather {
 
   /** Return true if any hour's value is bad */
   isWeatherBad() {
+      // change the 7 to 1 if you need bad weather.
     return this.#weatherSymbol.some((symbol) => symbol > 7);
   }
 
