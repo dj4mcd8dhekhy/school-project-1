@@ -10,7 +10,7 @@ const manualLonInput = document.getElementById("manualLon");
 const setManualBtn = document.getElementById("setManual");
 const locationDisplay = document.querySelector(".location-name");
 const geo = new GeoLocation();
-let weatherInstance; // Global variable for weather
+let weather; // Global variable for weather
 
 /* Function to display location */
 function displayLocation(lat, lon) {
@@ -40,7 +40,7 @@ function tryDropdownOrManual() {
   if (manualLat && manualLon) {
     displayLocation(manualLat, manualLon);
     cacheLocation(manualLat, manualLon);
-    weatherInstance = new Weather({
+    weather = new Weather({
       latitude: Number(manualLat),
       longitude: Number(manualLon)
     });
@@ -53,7 +53,7 @@ function tryDropdownOrManual() {
     if (coords) {
       displayLocation(coords.latitude, coords.longitude);
       cacheLocation(coords.latitude, coords.longitude);
-      weatherInstance = new Weather({
+      weather = new Weather({
         latitude: coords.latitude,
         longitude: coords.longitude
       });
@@ -71,7 +71,7 @@ function fallbackLogic() {
 
   if (cachedLat && cachedLon) {
     displayLocation(cachedLat, cachedLon);
-    weatherInstance = new Weather({
+    weather = new Weather({
       latitude: cachedLat,
       longitude: cachedLon
     });
@@ -83,7 +83,7 @@ function fallbackLogic() {
       console.log("GeoLocation succeeded");
       displayLocation(lat, lon);
       cacheLocation(lat, lon);
-      weatherInstance = new Weather({ latitude: lat, longitude: lon });
+      weather = new Weather({ latitude: lat, longitude: lon });
     },
     (errMsg) => {
       console.warn(errMsg);
