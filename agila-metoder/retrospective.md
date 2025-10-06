@@ -30,9 +30,9 @@ Risker:
 - Gitkonflikter i app.mjs
 
 Det som saktade ner oss:
-- [ ] Mamma besök
-- [ ] Vänta på logik
-- [ ] Inga output parametrar i JavaScript
+- Mamma besök
+- Vänta på logik
+- Inga output parametrar i JavaScript
 
 Det vi kom fram till:
 
