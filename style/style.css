@@ -30,7 +30,7 @@ h1 {
   
   /* Weather-themed gradient border */
   --bg-color: black; /* background behind title */
-  --colors: #1e90ff, #ffffff, #ff4500, #0c83fa; /* blue sky → white cloud → orange sunset → back to blue */
+  --colors: #1e90ff, #ffffff, #ff4500, #1e90ff; /* blue sky → white cloud → orange sunset → back to blue */
   --start-angle: -90deg;
   
   border: 6px solid transparent;
