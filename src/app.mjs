@@ -1,8 +1,7 @@
-import { GeoLocation, getCityCoords } from "./geo-location.mjs";
+import {GeoLocation, getCityCoords} from "./geo-location.mjs";
 import Weather from "./weather.mjs";
 import Mood from "./mood.mjs";
-import MovieData from "./movie.mjs";
-import {Movie} from "./movie.mjs";
+import MovieData, {Movie} from "./movie.mjs";
 
 /* Start weather fallback logic */
 
@@ -195,6 +194,39 @@ console.groupEnd();
 const FALLBACK_IMAGE = "https://placehold.co/400x600.png";
 
 /* End test MovieData and Movie */
+
+
+const yourMood = "happy";
+const movie1 = await getMovie(yourMood);
+const movie2 = await getMovie(yourMood);
+
+console.log("Function test, movie 1: ", movie1);
+console.log("Function test, movie 2: ", movie2);
+
+async function getMovie(mood) {
+    let genres = testMood.getGenresFromMood(mood);
+    return await movieData.waitForData().then(() => {
+        let randomMovie = getRandomizedMovie(genres);
+        while (randomMovie === null) {
+            genres = testMood.getGenresFromMood(mood);
+            randomMovie = getRandomizedMovie(genres);
+        }
+        console.log("Random movie:", randomMovie);
+        return new Movie(
+            randomMovie.title,
+            randomMovie.year,
+            randomMovie.runtime,
+            randomMovie.genre,
+            randomMovie.poster,
+            randomMovie.plot,
+            randomMovie.imdbRating
+        );
+    });
+}
+
+function getRandomizedMovie(genres) {
+    return movieData.getRandomizedMovie(genres[Math.floor(Math.random() * genres.length)]);
+}
 
 
 /* Dummy test-data
