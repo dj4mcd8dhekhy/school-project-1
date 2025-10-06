@@ -133,19 +133,6 @@ emojis.forEach((emoji) => {
   });
 });
 
-// Button to remove all renderd movies and show mood container again
-const getMoviesBtn = document.getElementById("get-movies-btn");
-const moviesContainer = document.getElementById("movies-container");
-
-getMoviesBtn.addEventListener("click", () => {
-  moviesContainer.innerHTML = ""; // Clear previous movies
-  moviesContainer.classList.add("hidden");
-  const moodContainer = document.querySelector(".mood-container");
-  moodContainer.classList.remove("hidden");
-  console.log("Reset completed, mood container shown");
-  getMoviesBtn.classList.add("hidden");
-});
-
 /* Test MovieData and Movie */
 
 // Only instantiate the MovieData class once, it's a singleton class. (not sure how to specifically declare a singleton in vanilla JS)
@@ -279,6 +266,9 @@ function resetMovieCardInfo() {
  * @property {string} movieInfoObject.rating
  * @property {string} movieInfoObject.genre
  *   */
+// Connecting button to fetch and display new movies
+const getNewMoviesBtn = document.getElementById("get-movies-btn");
+
 function populateMovieCards(movieInfoObjectsArray) {
   /** Get each pair of info element */
   const titleElements = document.querySelectorAll(".movie-title");
@@ -303,4 +293,16 @@ function populateMovieCards(movieInfoObjectsArray) {
   genreElements.forEach((element) => {
     element.textContent = movieInfoObjectsArray[index].genre;
   });
+  getNewMoviesBtn.classList.remove("hidden");
 }
+// Button to remove all renderd movies and show mood container again
+
+getNewMoviesBtn.addEventListener("click", () => {
+  const moviesContainer = document.getElementById("movies-container");
+  moviesContainer.innerHTML = ""; // Clear previous movies
+  moviesContainer.classList.add("hidden");
+  const moodContainer = document.querySelector(".mood-container");
+  moodContainer.classList.remove("hidden");
+  console.log("Reset completed, mood container shown");
+  getNewMoviesBtn.classList.add("hidden");
+});
