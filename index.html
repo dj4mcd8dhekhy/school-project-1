@@ -12,8 +12,20 @@
         <h1>Mockbuster</h1>
       </section>
 
-      <section class="geolocation-container">
-        <div class="geolocation-fallback">
+      <!-- Weather and Location Section -->
+      <section class="weather-card">
+        <!-- Displays current weather -->
+        <div class="weather-info">
+          <h2>Weather</h2>
+          <!--  Emoji will update through API   -->
+          <span class="weather-icon">🌤️</span>
+          <p class="temperature">Temperature</p>
+          <p class="weather-description">Weather information</p>
+        </div>
+
+        <!-- Location selection, select or enter manually -->
+        <div class="location-info">
+          <h2>Location</h2>
           <label for="citySelect">Select a city:</label>
           <select id="citySelect">
             <option value="">-- Select a city --</option>
@@ -29,21 +41,12 @@
             <option value="Norrkoping">Norrköping</option>
           </select>
 
-          <div>
-            <input type="number" id="manualLat" placeholder="Latitude" />
-            <input type="number" id="manualLon" placeholder="Longitude" />
-            <button id="setManual">Set manual location</button>
-          </div>
-        </div>
-        <h2>Location</h2>
-        <p class="location-name">Geolocation</p>
-      </section>
+          <input type="number" id="manualLat" placeholder="Latitude" />
+          <input type="number" id="manualLon" placeholder="Longitude" />
+          <button id="setManual">Set manual location</button>
 
-      <section class="weather-container">
-        <img src="" alt="Weather icon" class="weather-icon" />
-        <span class="weather-icon">🌤️</span>
-        <p class="temperature">Temperature</p>
-        <p class="weather-description">Weather information</p>
+          <p class="location-name">Latitude: 0, Longitude: 0</p>
+        </div>
       </section>
 
       <!-- Good weather - When the user should go outside -->
@@ -68,19 +71,19 @@
       </section>
       <section class="movies-container">
         <div class="movie-card">
-          <h2 class="movie-title">Movie Title</h2>
+          <h2>Title: <span class="movie-title"></span></h2>
           <img src="" alt="Movie Poster" class="movie-poster" />
-          <p class="movie-year">Year: 2023</p>
-          <p class="movie-rating">Rating: 8.5</p>
-          <p class="movie-genre">Genre: Action, Adventure</p>
+          <p>Year: <span class="movie-year"></span></p>
+          <p>Rating: <span class="movie-rating"></span></p>
+          <p>Genre: <span class="movie-genre"></span></p>
         </div>
 
         <div class="movie-card">
-          <h2 class="movie-title">Movie Title</h2>
+          <h2 class="movie-title">Title: <span></span></h2>
           <img src="" alt="Movie Poster" class="movie-poster" />
-          <p class="movie-year">Year: 2023</p>
-          <p class="movie-rating">Rating: 8.5</p>
-          <p class="movie-genre">Genre: Action, Adventure</p>
+          <p class="movie-year">Year: <span></span></p>
+          <p class="movie-rating">Rating: <span></span></p>
+          <p class="movie-genre">Genre: <span></span></p>
         </div>
       </section>
 

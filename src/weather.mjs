@@ -104,11 +104,7 @@ class Weather {
    * Retrieves data from SMHI's OpenData API using `fetch()`.
    */
   async set_weatherData() {
-    const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${
-      this.#geoLocationData.longitude
-    }/lat/${
-      this.#geoLocationData.latitude
-    }/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code`;
+    const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code`;
 
     try {
       const response = await fetch(url);
@@ -161,13 +157,28 @@ class Weather {
       2: "🌤️",
       3: "🌤️",
       4: "⛅",
-      5: "⛅",
+      5: "☁️",
       6: "☁️",
-      7: "☁️",
-      8: "🌫️",
+      7: "🌫️",
+      9: "🌦️",
+      10: "🌧️",
+      11: "⛈️",
+      12: "🌨️",
+      13: "🌨️",
+      14: "🌨️",
+      15: "❄️",
+      16: "❄️",
+      17: "❄️",
       18: "🌧️",
       19: "🌧️",
-      20: "⛈️",
+      20: "🌧️",
+      21: "⛈️",
+      22: "🌨️",
+      23: "🌨️",
+      24: "🌨️",
+      25: "❄️",
+      26: "❄️",
+      27: "❄️"
     };
     return icons[symbolNumber] || "🌥️";
   }
