@@ -103,6 +103,24 @@ fallbackLogic();
 
 /* End weather fallback logic */
 
+/* Check weather and show appropriate section */
+setTimeout(() => {
+  if (weather) {
+    const isWeatherBad = weather.isWeatherBad();
+    console.log("Bad weather:", isWeatherBad);
+
+    if (isWeatherBad) {
+      // Bad weather - show mood selector
+      const moodContainer = document.querySelector(".mood-container");
+      moodContainer.classList.remove("hidden");
+    } else {
+      // Good weather - show go outside message
+      const weatherFallback = document.querySelector(".weather-fallback");
+      weatherFallback.classList.remove("hidden");
+    }
+  }
+}, 1000);
+
 /* --- Mood section --- */
 const mood = new Mood();
 const emojis = document.querySelectorAll(".emoji");
