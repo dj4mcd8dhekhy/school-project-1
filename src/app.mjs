@@ -133,82 +133,28 @@ emojis.forEach((emoji) => {
 });
 
 
-/* Test MovieData and Movie */
+/* MovieData and Movie */
 
 // Only instantiate the MovieData class once, it's a singleton class. (not sure how to specifically declare a singleton in vanilla JS)
 const movieData = new MovieData();
-// create an instance of the Mood class to get the genres
-const testMood = new Mood();
-// declare your mood variable.
-let myMood = "happy";
-// get the genres from the mood
-let genres = testMood.getGenresFromMood(myMood);
-// create an instance of the Movie class to use it later
-let movieSuggestion1;
-console.log("Available genres: ", genres);
 
-// example of how to use the MovieData and Movie classes
-await movieData.waitForData().then(() => {
-    let randomMovie = movieData.getRandomizedMovie(genres[Math.floor(Math.random() * genres.length)]);  // this will return null if it can't find movies with the genre.
-    // this is the fallback logic if the randomized movie is null, it will try again with a different genre, until it finds a movie with the genre
-    while (randomMovie === null) {
-        genres = testMood.getGenresFromMood(myMood);
-        randomMovie = movieData.getRandomizedMovie(genres[Math.floor(Math.random() * genres.length)]);
-    }
-    console.log("Random movie:", randomMovie);
-    // create a new Movie object from the random movie data, the constructor takes the same arguments as the MovieData class returns
-    movieSuggestion1 = new Movie(
-        randomMovie.title,
-        randomMovie.year,
-        randomMovie.runtime,
-        randomMovie.genre,
-        randomMovie.poster,
-        randomMovie.plot,
-        randomMovie.imdbRating);
-    console.log("Movie suggestion 1: ", movieSuggestion1.title);
-}).catch(error => {
-    console.error("Error fetching movie data:", error);
-});
-
-// DEBUG: test if the movie suggestion is null or not outside the async function
-if (movieSuggestion1 === null) {
-    console.log("Outside async function scope: \nNo movie suggestions found.");
-} else {
-    console.log("Outside async function scope: \nMovie suggestion 1: ", movieSuggestion1.title);
-}
-
-console.group("Test movieSuggestion1 object, show all properties");
-console.log("Title: ", movieSuggestion1.title);
-console.log("Year: ", movieSuggestion1.year);
-console.log("Runtime: ", movieSuggestion1.runtime);
-console.log("Genre: ", movieSuggestion1.genre);
-console.log("Poster: ", movieSuggestion1.poster);
-console.log("Plot: ", movieSuggestion1.plot);
-console.log("IMDB Rating: ", movieSuggestion1.imdbRating);
-console.groupEnd();
-
-// NOTE: you can use the movieSuggestion1 object to display the movie suggestion on the page.
-//       Create a second movie suggestion if you want a second suggestion to be displayed on the page.
-
-// Placeholder poster image URL, use this if the movie suggestion has no working image url.
-const FALLBACK_IMAGE = "https://placehold.co/400x600.png";
-
-/* End test MovieData and Movie */
-
-
-const yourMood = "happy";
-const movie1 = await getMovie(yourMood);
-const movie2 = await getMovie(yourMood);
+const userMood = new Mood("happy");         // insert the input from the user here
+const movie1 = await getMovie(userMood);    // First movie for output to the HTML
+const movie2 = await getMovie(userMood);    // Second movie for output to the HTML
 
 console.log("Function test, movie 1: ", movie1);
 console.log("Function test, movie 2: ", movie2);
 
+/** Get a random movie based on the user's mood. Set a movie class instance with this function.
+ * @param {Mood} mood - Instance of the Mood class as input
+ * @returns {Movie} - Instance of the Movie class
+ */
 async function getMovie(mood) {
-    let genres = testMood.getGenresFromMood(mood);
+    let genres = mood.getGenresFromMood(mood);
     return await movieData.waitForData().then(() => {
         let randomMovie = getRandomizedMovie(genres);
         while (randomMovie === null) {
-            genres = testMood.getGenresFromMood(mood);
+            genres = mood.getGenresFromMood(mood);
             randomMovie = getRandomizedMovie(genres);
         }
         console.log("Random movie:", randomMovie);
@@ -227,6 +173,13 @@ async function getMovie(mood) {
 function getRandomizedMovie(genres) {
     return movieData.getRandomizedMovie(genres[Math.floor(Math.random() * genres.length)]);
 }
+
+/* End MovieData and Movie */
+
+// Placeholder poster image URL, use this if the movie suggestion has no working image url.
+const FALLBACK_IMAGE = "https://placehold.co/400x600.png";
+console.log("Fallback image URL:", FALLBACK_IMAGE);
+
 
 
 /* Dummy test-data
