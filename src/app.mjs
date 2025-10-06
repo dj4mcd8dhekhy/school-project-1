@@ -242,17 +242,11 @@ function newMovies() {
  *  First it goes through all ´span´ elements, and then the posters/images.
  */
 function resetMovieCardInfo() {
-  const movieCardInfoElements = document.querySelectorAll(
-    ".movie-card span:not(:empty)"
-  );
-  movieCardInfoElements.forEach((element) => {
-    element.textContent = "-";
-  });
+  const movieCardInfoElements = document.querySelectorAll(".movie-card span:not(:empty)");
+  movieCardInfoElements.forEach((element) => { element.textContent = "-"; });
 
   const moviePosterElements = document.querySelectorAll(".movie-poster");
-  moviePosterElements.forEach((element) => {
-    element.src = "";
-  });
+  moviePosterElements.forEach((element) => { element.src = ""; });
 }
 
 // Connecting button to fetch and display new movies
@@ -261,7 +255,7 @@ const getNewMoviesBtn = document.getElementById("get-movies-btn");
 /**
  * Placeholder data structure. Replace with references to actual movie data.
  *
- * @param {Array} movieInfoObjectsArray - Array with 2 objects
+ * @param {Object[]} movieSuggestions - Array with 2 objects
  *
  * @property {Object} movieInfoObject - Object containing info for a movie
  *
@@ -271,30 +265,26 @@ const getNewMoviesBtn = document.getElementById("get-movies-btn");
  * @property {string} movieInfoObject.rating
  * @property {string} movieInfoObject.genre
  *   */
-function populateMovieCards(movieInfoObjectsArray) {
+function populateMovieCards(movieSuggestions) {
+  
   /** Get each pair of info element */
   const titleElements = document.querySelectorAll(".movie-title");
-  const posterElements = document.querySelectorAll(".movie-poster");
   const yearElements = document.querySelectorAll(".movie-year");
-  const ratingElements = document.querySelectorAll(".movie-rating");
+  const runtimeElements = document.querySelectorAll(".movie-runtime");
   const genreElements = document.querySelectorAll(".movie-genre");
+  const posterElements = document.querySelectorAll(".movie-poster");
+  const plotElements = document.querySelectorAll(".movie-plot");
+  const imdbRatingElements = document.querySelectorAll(".movie-rating");
 
   /** Go through each pair of elements and set their content */
-  titleElements.forEach((element, index) => {
-    element.textContent = movieInfoObjectsArray[index].title;
-  });
-  posterElements.forEach((element) => {
-    element.src = movieInfoObjectsArray[index].src;
-  });
-  yearElements.forEach((element) => {
-    element.textContent = movieInfoObjectsArray[index].year;
-  });
-  ratingElements.forEach((element) => {
-    element.textContent = movieInfoObjectsArray[index].rating;
-  });
-  genreElements.forEach((element) => {
-    element.textContent = movieInfoObjectsArray[index].genre;
-  });
+  titleElements.forEach((element, index) => { element.textContent = movieSuggestions[index].title; });
+  yearElements.forEach((element, index) => { element.textContent = movieSuggestions[index].year; });
+  runtimeElements.forEach((element, index) => { element.textContent = movieSuggestions[index].runtime; });
+  genreElements.forEach((element, index) => { element.textContent = movieSuggestions[index].genre; });
+  posterElements.forEach((element, index) => { element.src = movieSuggestions[index].poster; });
+  plotElements.forEach((element, index) => { element.textContent = movieSuggestions[index].plot; });
+  imdbRatingElements.forEach((element, index) => { element.textContent = movieSuggestions[index].imdbRating; });
+
   getNewMoviesBtn.classList.remove("hidden");
 }
 // Button to remove all renderd movies and show mood container again
