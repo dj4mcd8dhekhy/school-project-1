@@ -25,7 +25,17 @@ main {
 }
 
 h1 {
-  font-size: 3rem;
+  font-family: "Impact", "Anton", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: clamp(3rem, 10vw, 7rem);
+  color: #b30000;
+  text-shadow:
+    2px 2px 4px #000,
+    0 0 10px #400000;
+  text-align: center;
+  margin: 1rem 0 1rem;
 }
 
 .movies-container {
@@ -110,7 +120,7 @@ button:hover {
 
 /* Left side of container : Weather info */
 .weather-info {
-  flex: 1.4;
+  flex: 1.2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -138,7 +148,7 @@ button:hover {
 
 /* Right side of card : Location info */
 .location-info {
-  flex: 0.8;
+  flex: 2;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -152,6 +162,7 @@ button:hover {
   border-radius: 0.5rem;
   padding: 0.5rem 1rem;
   font-size: 1rem;
+  max-width: 18rem;
 }
 /* Manual location button */
 .location-info button {
@@ -161,6 +172,7 @@ button:hover {
   border-radius: 0.5rem;
   padding: 0.45rem 0.75rem;
   margin-top: 0.4rem;
+  max-width: 18rem;
   font-size: 1rem;
   font-weight: 600;
   transition: background .3s;
@@ -180,7 +192,7 @@ button:hover {
 .location-info p {
   font-size: 1.1rem;
   margin-top: 0.5rem;
-  text-align: center;
+  text-align: left;
   font-weight: normal;
 }
 
@@ -221,7 +233,7 @@ button:hover {
   .weather-card {  /* Weather and location side by side on larger screen */
     flex-direction: row;  
     justify-content: space-between;
-    gap: 2rem;
+    gap: 6rem;
   }
 }
 
