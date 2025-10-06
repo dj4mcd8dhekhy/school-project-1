@@ -137,10 +137,21 @@ emojis.forEach((emoji) => {
 
 // Only instantiate the MovieData class once, it's a singleton class. (not sure how to specifically declare a singleton in vanilla JS)
 const movieData = new MovieData();
+const minimumMovieDataLength = 30;      // 30 movies seems to be a good number for the best variety of movies. Without impacting performance.
 
-const userMood = new Mood("happy");         // insert the input from the user here
-const movie1 = await getMovie(userMood);    // First movie for output to the HTML
-const movie2 = await getMovie(userMood);    // Second movie for output to the HTML
+await movieData.waitForData();
+
+while (movieData.getMovieDataLength() < minimumMovieDataLength) {
+    console.log(`Current movie count: ${movieData.getMovieDataLength()}, fetching more...`);
+    await movieData.fetchMovies();
+    await movieData.waitForData();
+}
+
+console.log(`Movie data loaded successfully. Total movies: ${movieData.getMovieDataLength()}`);
+
+const userMood = new Mood("confused");
+const movie1 = await getMovie(userMood);
+const movie2 = await getMovie(userMood);
 
 console.log("Function test, movie 1: ", movie1);
 console.log("Function test, movie 2: ", movie2);

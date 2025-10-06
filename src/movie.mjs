@@ -96,6 +96,10 @@ class MovieData {
         await this.#dataReady;
     }
 
+    getMovieDataLength() {
+        return Object.keys(this.#movieData).length;
+    }
+
     /** Returns a random movie from the #movieData object collection. It filters the movies based on the genre if provided.
      *  Then it randomly selects a movie from the filtered list.
      * @public
@@ -104,6 +108,7 @@ class MovieData {
     getRandomizedMovie(genre) {
         // Store the object values of #movieData in filteredMovies.
         let filteredMovies = Object.values(this.#movieData);
+        console.log("Chosen genre: ", genre);
 
         // Filter the movies based on the genre, if genre is provided.
         if (genre) {
