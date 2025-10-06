@@ -42,3 +42,4 @@ lerna-debug.log*
 
 # TypeScript
 *.tsbuildinfo
+src/api-keys.mjs

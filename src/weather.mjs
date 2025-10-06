@@ -98,13 +98,16 @@ class Weather {
   get_weatherData() {
     return [this.#weatherData, this.#weatherType, this.#weatherSymbol];
   }
+
   /**
    * Checks if weather is bad based on symbol codes
    * @returns {Boolean} True if any hour has bad weather (symbol > 7)
    */
   isWeatherBad() {
+    // change the 7 to 1 if you need bad weather for testing
     return this.#weatherSymbol.some((symbol) => symbol > 7);
   }
+
   /**
    * Updates weather UI elements with current weather data
    * @param {Number} temperature - Temperature in Celsius
