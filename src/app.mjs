@@ -299,7 +299,6 @@ function populateMovieCards(movieInfoObjectsArray) {
 
 getNewMoviesBtn.addEventListener("click", () => {
   const moviesContainer = document.querySelector(".movies-container");
-  moviesContainer.innerHTML = ""; // Clear previous movies
   moviesContainer.classList.add("hidden");
   const moodContainer = document.querySelector(".mood-container");
   moodContainer.classList.remove("hidden");
