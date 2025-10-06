@@ -1,17 +1,16 @@
-import { GeoLocation, getCityCoords } from "./geo-location.mjs";
+import {GeoLocation, getCityCoords} from "./geo-location.mjs";
 import Weather from "./weather.mjs";
 import Mood from "./mood.mjs";
-import MovieData from "./movie.mjs";
-import { Movie } from "./movie.mjs";
+import MovieData, {Movie} from "./movie.mjs";
 
 /* Start weather fallback logic */
-
 const citySelect = document.getElementById("citySelect");
 const manualLatInput = document.getElementById("manualLat");
 const manualLonInput = document.getElementById("manualLon");
 const setManualBtn = document.getElementById("setManual");
 const locationDisplay = document.querySelector(".location-name");
 const geo = new GeoLocation();
+let weather; // Global variable for weather
 
 /* Clear old cached location for testing remove when finished */
 localStorage.removeItem("cachedLat");
@@ -21,9 +20,7 @@ localStorage.removeItem("cachedLon");
 function displayLocation(lat, lon) {
   lat = Number(lat);
   lon = Number(lon);
-  locationDisplay.textContent = `Latitude: ${Number(lat).toFixed(
-    4
-  )}, Longitude: ${Number(lon).toFixed(4)}`;
+  locationDisplay.textContent = `Latitude: ${lat.toFixed(4)}, Longitude: ${lon.toFixed(4)}`;
 }
 
 /* Save to localStorage */
@@ -32,32 +29,11 @@ function cacheLocation(lat, lon) {
   localStorage.setItem("cachedLon", String(lon));
 }
 
-/* Try geolocation first */
-function fallbackLogic() {
-  /* Check if cached location exists */
-  const cachedLat = parseFloat(localStorage.getItem("cachedLat"));
-  const cachedLon = parseFloat(localStorage.getItem("cachedLon"));
-
-  if (cachedLat && cachedLon) {
-    displayLocation(cachedLat, cachedLon);
-    return;
-  }
-
-  /* Try Geolocation API */
-  geo.getGeoLocation(
-    (lat, lon) => {
-      displayLocation(lat, lon);
-      cacheLocation(lat, lon);
-    },
-    () => {
-      console.log(
-        "Geolocation unsuccessful, please choose a city or use the manual input."
-      );
-      locationDisplay.textContent =
-        "Geolocation unsuccessful, please choose a city or use the manual input.";
-      tryDropdownOrManual();
-    }
-  );
+/* Get fallback coordinates for a city */
+function fallbackCityCoords(cityName) {
+  const coords = getCityCoords(cityName);
+  if (coords) return { latitude: coords.latitude, longitude: coords.longitude };
+  return { latitude: 59.33, longitude: 18.07 }; // default fallback to Stockholm
 }
 
 /* --- Manual input overrides dropdown --- */
@@ -65,25 +41,61 @@ function tryDropdownOrManual() {
   const manualLat = manualLatInput.value;
   const manualLon = manualLonInput.value;
 
-  /* Manual input takes priority */
   if (manualLat && manualLon) {
     displayLocation(manualLat, manualLon);
     cacheLocation(manualLat, manualLon);
+    weather = new Weather({
+      latitude: Number(manualLat),
+      longitude: Number(manualLon)
+    });
     return;
   }
 
-  /* If no manual input, check dropdown */
   const selectedCity = citySelect.value;
   if (selectedCity) {
     const coords = getCityCoords(selectedCity);
     if (coords) {
       displayLocation(coords.latitude, coords.longitude);
       cacheLocation(coords.latitude, coords.longitude);
+      weather = new Weather({
+        latitude: coords.latitude,
+        longitude: coords.longitude
+      });
       return;
     }
   }
 
   locationDisplay.textContent = "Please select a city or enter coordinates.";
+}
+
+/* --- Main fallback logic --- */
+function fallbackLogic() {
+  const cachedLat = parseFloat(localStorage.getItem("cachedLat"));
+  const cachedLon = parseFloat(localStorage.getItem("cachedLon"));
+
+  if (cachedLat && cachedLon) {
+    displayLocation(cachedLat, cachedLon);
+    weather = new Weather({
+      latitude: cachedLat,
+      longitude: cachedLon
+    });
+    return;
+  }
+
+  geo.getGeoLocation(
+    (lat, lon) => {
+      console.log("GeoLocation succeeded");
+      displayLocation(lat, lon);
+      cacheLocation(lat, lon);
+      weather = new Weather({ latitude: lat, longitude: lon });
+    },
+    (errMsg) => {
+      console.warn(errMsg);
+      locationDisplay.textContent =
+        "Geolocation unsuccessful, please choose a city or use the manual input.";
+      tryDropdownOrManual();
+    }
+  );
 }
 
 /* Event listeners */
@@ -95,33 +107,25 @@ fallbackLogic();
 
 /* End weather fallback logic */
 
-/* Actionsuggestion based on weather */
-
-const weather = new Weather({ longitude: 18.0038, latitude: 59.605 });
-
-// Getting the weather and checking if it's bad or not
-let isWeatherBad = false;
+/* Check weather and show appropriate section */
 setTimeout(() => {
-  isWeatherBad = weather.isWeatherBad();
-  console.log("Bad weather", isWeatherBad);
+  if (weather) {
+    const isWeatherBad = weather.isWeatherBad();
+    console.log("Bad weather:", isWeatherBad);
 
-  // Based on weatherresult show moods or good weather suggesstion
-
-  if (isWeatherBad) {
-    // Bad weather suggestion
-    // Moods
-    const weatherContainerElement = document.querySelector(".mood-container");
-    weatherContainerElement.classList.remove("hidden");
-  } else {
-    // Good weather suggestion
-    const weatherFallbackElement = document.querySelector(".weather-fallback");
-    weatherFallbackElement.classList.remove("hidden");
+    if (isWeatherBad) {
+      // Bad weather - show mood selector
+      const moodContainer = document.querySelector(".mood-container");
+      moodContainer.classList.remove("hidden");
+    } else {
+      // Good weather - show go outside message
+      const weatherFallback = document.querySelector(".weather-fallback");
+      weatherFallback.classList.remove("hidden");
+    }
   }
-}, 500);
+}, 1000);
 
-/* End actionsuggestion based on weather */
-
-// Getting the user's mood and finding out corresponding movie genres
+/* --- Mood section --- */
 const mood = new Mood();
 const emojis = document.querySelectorAll(".emoji");
 emojis.forEach((emoji) => {
@@ -133,78 +137,71 @@ emojis.forEach((emoji) => {
   });
 });
 
-/* Test MovieData and Movie */
+
+/* MovieData and Movie */
 
 // Only instantiate the MovieData class once, it's a singleton class. (not sure how to specifically declare a singleton in vanilla JS)
 const movieData = new MovieData();
-// create an instance of the Mood class to get the genres
-const testMood = new Mood();
-// declare your mood variable.
-let myMood = "happy";
-// get the genres from the mood
-let genres = testMood.getGenresFromMood(myMood);
-// create an instance of the Movie class to use it later
-let movieSuggestion1;
-console.log("Available genres: ", genres);
+const minimumMovieDataLength = 30;      // 30 movies seems to be a good number for the best variety of movies. Without impacting performance.
 
-// example of how to use the MovieData and Movie classes
-await movieData
-  .waitForData()
-  .then(() => {
-    let randomMovie = movieData.getRandomizedMovie(
-      genres[Math.floor(Math.random() * genres.length)]
-    ); // this will return null if it can't find movies with the genre.
-    // this is the fallback logic if the randomized movie is null, it will try again with a different genre, until it finds a movie with the genre
-    while (randomMovie === null) {
-      genres = testMood.getGenresFromMood(myMood);
-      randomMovie = movieData.getRandomizedMovie(
-        genres[Math.floor(Math.random() * genres.length)]
-      );
-    }
-    console.log("Random movie:", randomMovie);
-    // create a new Movie object from the random movie data, the constructor takes the same arguments as the MovieData class returns
-    movieSuggestion1 = new Movie(
-      randomMovie.title,
-      randomMovie.year,
-      randomMovie.runtime,
-      randomMovie.genre,
-      randomMovie.poster,
-      randomMovie.plot,
-      randomMovie.imdbRating
-    );
-    console.log("Movie suggestion 1: ", movieSuggestion1.title);
-  })
-  .catch((error) => {
-    console.error("Error fetching movie data:", error);
-  });
+// wait for the data to be ready
+await movieData.waitForData();
 
-// DEBUG: test if the movie suggestion is null or not outside the async function
-if (movieSuggestion1 === null) {
-  console.log("Outside async function scope: \nNo movie suggestions found.");
-} else {
-  console.log(
-    "Outside async function scope: \nMovie suggestion 1: ",
-    movieSuggestion1.title
-  );
+// fetch more movies if needed
+while (movieData.getMovieDataLength() < minimumMovieDataLength) {
+    console.log(`Current movie count: ${movieData.getMovieDataLength()}, fetching more...`);
+    await movieData.fetchMovies();
+    await movieData.waitForData();
 }
 
-console.group("Test movieSuggestion1 object, show all properties");
-console.log("Title: ", movieSuggestion1.title);
-console.log("Year: ", movieSuggestion1.year);
-console.log("Runtime: ", movieSuggestion1.runtime);
-console.log("Genre: ", movieSuggestion1.genre);
-console.log("Poster: ", movieSuggestion1.poster);
-console.log("Plot: ", movieSuggestion1.plot);
-console.log("IMDB Rating: ", movieSuggestion1.imdbRating);
-console.groupEnd();
+console.log(`Movie data loaded successfully. Total movies: ${movieData.getMovieDataLength()}`);
 
-// NOTE: you can use the movieSuggestion1 object to display the movie suggestion on the page.
-//       Create a second movie suggestion if you want a second suggestion to be displayed on the page.
+const userMood = new Mood("confused");          // Insert user input for mood here
+const movie1 = await getMovie(userMood);        // First movie suggestion for HTML output
+const movie2 = await getMovie(userMood);        // Second movie suggestion for HTML output
+
+console.log("Function test, movie 1: ", movie1);
+console.log("Function test, movie 2: ", movie2);
+
+/** Get a random movie based on the user's mood. Set a movie class instance with this function.
+ * @param {Mood} mood - Instance of the Mood class as input
+ * @returns {Movie} - Instance of the Movie class
+ */
+async function getMovie(mood) {
+    let genres = mood.getGenresFromMood(mood);
+    return await movieData.waitForData().then(() => {
+        let randomMovie = getRandomizedMovie(genres);
+        while (randomMovie === null) {
+            genres = mood.getGenresFromMood(mood);
+            randomMovie = getRandomizedMovie(genres);
+        }
+        console.log("Random movie:", randomMovie);
+        return new Movie(
+            randomMovie.title,
+            randomMovie.year,
+            randomMovie.runtime,
+            randomMovie.genre,
+            randomMovie.poster,
+            randomMovie.plot,
+            randomMovie.imdbRating
+        );
+    });
+}
+
+/** Get a random movie data based on the user's mood.
+ * @param {Array} genres - Array of genres
+ * @returns {Movie} - Instance of the Movie class
+ */
+function getRandomizedMovie(genres) {
+    return movieData.getRandomizedMovie(genres[Math.floor(Math.random() * genres.length)]);
+}
+
+/* End MovieData and Movie */
 
 // Placeholder poster image URL, use this if the movie suggestion has no working image url.
 const FALLBACK_IMAGE = "https://placehold.co/400x600.png";
+console.log("Fallback image URL:", FALLBACK_IMAGE);
 
-/* End test MovieData and Movie */
 
 /* Dummy test-data
 const weather = new Weather();
@@ -216,7 +213,7 @@ const weather = new Weather();
 
 // const icon = weather.getWeatherIcon(symbolNumber);
 // weather.updateUI(18, icon, "Partly cloudy");
-
+*/
 
 
 /* Clear previous movies before rendering new ones */
