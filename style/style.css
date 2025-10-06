@@ -25,17 +25,29 @@ main {
 }
 
 h1 {
+  /* Responsive size */
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  
+  /* Weather-themed gradient border */
+  --bg-color: black; /* background behind title */
+  --colors: #1e90ff, #ffffff, #ff4500, #0c83fa; /* blue sky → white cloud → orange sunset → back to blue */
+  --start-angle: -90deg;
+  
+  border: 6px solid transparent;
+  border-radius: 12px;
+  padding: 0.5rem clamp(1rem, 5vw, 3rem);
+  background:
+    linear-gradient(var(--bg-color) 0 0) padding-box,
+    conic-gradient(from var(--start-angle), var(--colors)) border-box;
+
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
   font-family: "Impact", "Anton", sans-serif;
   font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: clamp(3rem, 10vw, 7rem);
-  color: #b30000;
-  text-shadow:
-    2px 2px 4px #000,
-    0 0 10px #400000;
-  text-align: center;
-  margin: 1rem 0 1rem;
+  text-shadow: 2px 2px 6px #000;
+  margin: 2rem 0;
 }
 
 .movies-container {
@@ -148,7 +160,7 @@ button:hover {
 
 /* Right side of card : Location info */
 .location-info {
-  flex: 2;
+  flex: 1.8;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -233,7 +245,7 @@ button:hover {
   .weather-card {  /* Weather and location side by side on larger screen */
     flex-direction: row;  
     justify-content: space-between;
-    gap: 6rem;
+    gap: 12rem;
   }
 }
 
