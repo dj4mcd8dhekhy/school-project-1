@@ -13,4 +13,4 @@
 
 ## Vecka 3
 
-![Skärmdump på vår planering](vecka1_planning.jpg "Sprintplanering vecka 3")
+![Skärmdump på vår planering](sprint_2025_10_06.png "Sprintplanering vecka 3")
