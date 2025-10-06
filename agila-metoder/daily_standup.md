@@ -59,15 +59,15 @@
 - John: Har suttit med Kim, fixat issues och därefter jobbat på samma issue tillsammans med Kim. John har ingen issue att jobba på nu, men ska försöka hjälpa Edison då flera issues väntar på att OMDB-API issuen blir klar.
 - Erik: Har jobbat på issue "JS Connect location and weather 2 SP" och har lyckats fetcha temperatur och ikon korrekt, men behöver nu eventuellt använda en annan URL för att fetcha nederbörd.
 
-## (NÄSTA STANDUP ta bort den här parentesen) Måndag, 6 oktober, 8:30
+## Måndag, 6 oktober, 9:00
 
-- Love: 
-- Kim: 
-- Edison: 
-- John: 
-- Erik:
+- Love: Gjorde färdigt css weather.
+- Kim: Granskade Edisons kod, ska jobba vidare med ny film knappen. 
+- Edison: Fixade buggen i OMDB API, John gick igenom koden med honom. Dokumenterade koden innan inlämning.
+- John: Satt med Edison för att försöka felsöka movie.mjs, gjorde några issues för att fixa css och språket på sidan.
+- Erik: Byggde om logiken för att hämta väderdatan, är i stort sett färdig med sin issue.
 
-## (NÄSTA STANDUP ta bort den här parentesen) ###dag, # oktober, #:#
+## (NÄSTA STANDUP) Tisdag, 7 oktober, 08:30
 
 - Love: 
 - Kim: 

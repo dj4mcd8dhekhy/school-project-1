@@ -92,6 +92,109 @@ button:hover {
   transform: scale(1.2);
 }
 
+/* START WEATHER SECTION */
+/* Container for both the weather and location info */
+.weather-card {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  width: 100%;
+  max-width: 850px;
+  color: #fff;
+  gap: 2rem;
+  margin: 3rem auto;
+}
+
+/* Left side of container : Weather info */
+.weather-info {
+  flex: 1.4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Weather heading */
+.weather-info h2 {
+  font-size: 2.4rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Weather emoji */
+.weather-info .weather-icon {
+  font-size: 4rem;
+  margin: 1rem 0;
+}
+
+/* Temperature and description */
+.weather-info .temperature {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.weather-info .weather-description {
+  font-size: 1.1rem;
+  color: #ccc;
+}
+
+/* Right side of card : Location info */
+.location-info {
+  flex: 0.8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+/* Dropdown and coordinate input styling */
+.location-info select,
+.location-info input {
+  background: #222;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+}
+/* Manual location button */
+.location-info button {
+  background: linear-gradient(135deg, #444, #666);
+  color: #fff;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+/* Hover effect for button */
+.location-info button:hover {
+  background: linear-gradient(135deg, #666, #888);
+}
+
+/* Location heading and description */
+.location-info h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Displays latitude and longitude */
+.location-info p {
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-weight: normal;
+}
+
+/* Fallback message if weather is good */
+.weather-fallback {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 2rem;
+  margin-top: 2rem;
+}
+
 /*Tablet*/
 @media screen and (min-width: 640px) {
   main {
@@ -149,10 +252,5 @@ button:hover {
 }
 /* Hide movie cards when no info */
 .movie-card:has(span:empty) {
-  display: none;
-}
-
-/* Special rule */
-.hidden {
   display: none;
 }

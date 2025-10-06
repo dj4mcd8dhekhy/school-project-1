@@ -146,6 +146,7 @@ class Weather {
 
   /** Return true if any hour's value is bad */
   isWeatherBad() {
+    // change the 7 to 1 if you need bad weather.
     return this.#weatherSymbol.some((symbol) => symbol > 7);
   }
 
@@ -175,7 +176,14 @@ class Weather {
       17: "❄️",
       18: "🌧️",
       19: "🌧️",
-      20: "⛈️",
+      20: "🌧️",
+      21: "⛈️",
+      22: "🌨️",
+      23: "🌨️",
+      24: "🌨️",
+      25: "❄️",
+      26: "❄️",
+      27: "❄️",
     };
     return icons[symbolNumber] || "🌥️";
   }
