@@ -139,8 +139,10 @@ emojis.forEach((emoji) => {
 const movieData = new MovieData();
 const minimumMovieDataLength = 30;      // 30 movies seems to be a good number for the best variety of movies. Without impacting performance.
 
+// wait for the data to be ready
 await movieData.waitForData();
 
+// fetch more movies if needed
 while (movieData.getMovieDataLength() < minimumMovieDataLength) {
     console.log(`Current movie count: ${movieData.getMovieDataLength()}, fetching more...`);
     await movieData.fetchMovies();
@@ -149,9 +151,9 @@ while (movieData.getMovieDataLength() < minimumMovieDataLength) {
 
 console.log(`Movie data loaded successfully. Total movies: ${movieData.getMovieDataLength()}`);
 
-const userMood = new Mood("confused");
-const movie1 = await getMovie(userMood);
-const movie2 = await getMovie(userMood);
+const userMood = new Mood("confused");          // Insert user input for mood here
+const movie1 = await getMovie(userMood);        // First movie suggestion for HTML output
+const movie2 = await getMovie(userMood);        // Second movie suggestion for HTML output
 
 console.log("Function test, movie 1: ", movie1);
 console.log("Function test, movie 2: ", movie2);
@@ -181,6 +183,10 @@ async function getMovie(mood) {
     });
 }
 
+/** Get a random movie data based on the user's mood.
+ * @param {Array} genres - Array of genres
+ * @returns {Movie} - Instance of the Movie class
+ */
 function getRandomizedMovie(genres) {
     return movieData.getRandomizedMovie(genres[Math.floor(Math.random() * genres.length)]);
 }

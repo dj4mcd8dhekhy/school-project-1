@@ -47,6 +47,7 @@ class Movie {
  *  @property {constructor} constructor - The constructor function for the MovieData class.
  *  @property {method} fetchMovies - Base function that handles the internal logical flow and structure of the class.
  *  @property {method} waitForData - A function to wait for the data to be ready.
+ *  @property {method} getMovieDataLength - A function to return the number of movies in the movieData object.
  *  @property {method} getRandomizedMovie - A function to return a random movie from the movieData object.
  *  @property {method} #generateRandomSearchQuery - A function to generate a random search query.
  *  @property {method} #getRandomSearchQueryIndex - A function to generate a random index for a word from the most common movie search query words.
@@ -96,6 +97,9 @@ class MovieData {
         await this.#dataReady;
     }
 
+    /** Returns the number of movies in the #movieData object collection. To be used as a condition in a loop or if-statement.
+     * @public
+     * @returns {number} - The number of movies in the #movieData object collection.*/
     getMovieDataLength() {
         return Object.keys(this.#movieData).length;
     }
