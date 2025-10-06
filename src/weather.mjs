@@ -8,11 +8,29 @@ class Weather {
    * @property {Number} #geoLocationData.latitude
    */
   #geoLocationData;
+  /**
+   * @member {Object} #weatherData - Complete weather data response from SMHI API
+   */
   #weatherData;
+  /**
+   * @member {Array<Number>} #weatherType - Array of precipitation types for each time point (0-12)
+   */
   #weatherType;
+  /**
+   * @member {Array<Number>} #weatherSymbol - Array of weather symbol codes for each time point (1-27)
+   */
   #weatherSymbol;
+  /**
+   * @member {Array<Number>} #weatherTemperature - Array of rounded air temperatures for each time point
+   */
   #weatherTemperature;
 
+  /**
+   * Creates a Weather instance and fetches initial weather data
+   * @param {Object} geoLocationData - Object containing latitude and longitude
+   * @param {Number} geoLocationData.latitude - Latitude coordinate
+   * @param {Number} geoLocationData.longitude - Longitude coordinate
+   */
   constructor(geoLocationData) {
     this.#geoLocationData = geoLocationData;
     this.temperatureElement = document.querySelector(".temperature");
@@ -21,19 +39,27 @@ class Weather {
     this.set_weatherData();
   }
 
+  /**
+   * Updates geolocation data and refetches weather data
+   * @param {Object} newGeoLocationData - New coordinates object with latitude and longitude
+   */
   set_geoLocationData(newGeoLocationData) {
     this.#geoLocationData = newGeoLocationData;
     this.set_weatherData();
   }
 
-  /* Fetches weather data from SMHI API and populates weather arrays */
+  /**
+   * Fetches weather data from SMHI API and populates weather arrays
+   * Uses snow1g API to get 3-hour forecast with precipitation, symbols, and temperature
+   * @async
+   * @returns {Promise<void>}
+   */
   async set_weatherData() {
     const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code,air_temperature`;
     try {
       const response = await fetch(url);
       if (!response.ok)
         throw new Error(`Error fetching weather data: ${response.status}`);
-
       const result = await response.json();
       this.#weatherData = result;
       this.#weatherType = [];
@@ -65,18 +91,31 @@ class Weather {
     }
   }
 
+  /**
+   * Returns all weather data arrays
+   * @returns {Array} Array containing [weatherData, weatherType, weatherSymbol]
+   */
   get_weatherData() {
     return [this.#weatherData, this.#weatherType, this.#weatherSymbol];
   }
 
-  /* Updates weather UI elements */
+  /**
+   * Updates weather UI elements with current weather data
+   * @param {Number} temperature - Temperature in Celsius
+   * @param {String} icon - Emoji icon representing weather condition
+   * @param {Number} symbolNumber - SMHI weather symbol code
+   */
   updateUI(temperature, icon, symbolNumber) {
     this.temperatureElement.textContent = `${temperature}°C`;
     this.weatherIconElement.textContent = icon;
     this.descriptionElement.textContent = "";
   }
 
-  /* Maps SMHI weather symbol numbers to emoji icons */
+  /**
+   * Maps SMHI weather symbol numbers to emoji icons
+   * @param {Number} symbolNumber - SMHI weather symbol code (1-27)
+   * @returns {String} Emoji icon representing the weather condition
+   */
   getWeatherIcon(symbolNumber) {
     const icons = {
       1: "☀️",
