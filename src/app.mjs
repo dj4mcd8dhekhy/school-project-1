@@ -106,12 +106,17 @@ emojis.forEach((emoji) => {
   });
 });
 
+// Button to remove all renderd movies and show mood container again
 const getMoviesBtn = document.getElementById("get-movies-btn");
 const moviesContainer = document.getElementById("movies-container");
 
 getMoviesBtn.addEventListener("click", () => {
   moviesContainer.innerHTML = ""; // Clear previous movies
-  console.log("Removed old movies, ready for new ones");
+  moviesContainer.classList.add("hidden");
+  const moodContainer = document.querySelector(".mood-container");
+  moodContainer.classList.remove("hidden");
+  console.log("Reset completed, mood container shown");
+  getMoviesBtn.classList.add("hidden");
 });
 
 /* Dummy test-data
