@@ -12,8 +12,12 @@ class Mood {
       SAD,
       SCARED,
       COOL,
-      CONFUSED,
+      CONFUSED
     });
+
+    this.selectionTimer = null;
+    this.TIMEOUT_MS = 30000; // 30 seconds
+    this.timeOutCallBack = null;
   }
   // Method to get movie genres based on mood
   getGenresFromMood(mood) {
@@ -37,6 +41,38 @@ class Mood {
     }
     // Randomly select two genres from the list
     return genres.sort(() => 0.5 - Math.random()).slice(0, 2);
+  }
+
+  // Method for starting mood-selection timer
+  startSelectionTimer(onTimeOutCallBack) {
+    this.timeOutCallBack = onTimeOutCallBack;
+
+    this.selectionTimer = setTimeout(() => {
+      console.log(
+        "⏱️ Mood selection timeout - ingen emoji vald inom",
+        this.TIMEOUT_MS / 1000,
+        "sekunder"
+      );
+
+      // Anropa callback-funktionen om den finns
+      if (this.timeOutCallBack) {
+        this.timeOutCallBack();
+      }
+    }, this.TIMEOUT_MS);
+
+    console.log(
+      "⏱️ Timer startad - användaren har",
+      this.TIMEOUT_MS / 1000,
+      "sekunder att välja"
+    );
+  }
+  // Method for stopping timer (when user clicks on emoji-icon)
+  stopSelectionTimer() {
+    if (this.selectionTimer) {
+      clearTimeout(this.selectionTimer);
+      this.selectionTimer = null;
+      console.log("⏱️ Timer stoppad - användaren valde emoji i tid");
+    }
   }
 }
 export default Mood;

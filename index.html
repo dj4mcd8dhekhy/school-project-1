@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="sv">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="style/style.css" />
   <title>Mockbuster</title>
 </head>
+
 <body>
   <main>
     <section class="header-section">
@@ -55,46 +57,47 @@
       <!-- Placeholder -->
       <p>Gå ut!</p>
     </section>
-  
-      <!-- Bad weather - User chooses mood and gets movie suggestions -->
-  
-      <!-- Mood Section -->
-      <section class="mood-container hidden">
-        <h2>Välj ditt humör</h2>
-        <div id="emoji-container">
-          <button class="emoji" data-mood="HAPPY">😂</button>
-          <button class="emoji" data-mood="SAD">😢</button>
-          <button class="emoji" data-mood="SCARED">😱</button>
-          <button class="emoji" data-mood="COOL">😎</button>
-          <button class="emoji" data-mood="CONFUSED">🤔</button>
-        </div>
-      </section>
 
-      <!-- Movie Section -->
-      <section class="movies-container">
-        <div class="movie-card">
-          <h2>Titel: <span class="movie-title"></span></h2>
-          <img src="" alt="Filmaffisch" class="movie-poster" />
-          <p>År: <span class="movie-year"></span></p>
-          <p>Betyg: <span class="movie-rating"></span></p>
-          <p>Genre: <span class="movie-genre"></span></p>
-          <p>Runtime: <span class="movie-runtime"></span></p>
-          <p>Plot: <span class="movie-plot"></span></p>
-        </div>
+    <!-- Bad weather - User chooses mood and gets movie suggestions -->
 
-        <div class="movie-card">
-          <h2>Titel: <span class="movie-title"></span></h2>
-          <img src="" alt="Filmaffisch" class="movie-poster" />
-          <p>År: <span class="movie-year"></span></p>
-          <p>Betyg: <span class="movie-rating"></span></p>
-          <p>Genre: <span class="movie-genre"></span></p>
-          <p>Runtime: <span class="movie-runtime"></span></p>
-          <p>Plot: <span class="movie-plot"></span></p>
-        </div>
-      </section>
+    <!-- Mood Section -->
+    <section class="mood-container hidden">–
+      <h2>Välj ditt humör</h2>
+      <div id="emoji-container">
+        <button class="emoji" data-mood="HAPPY">😂</button>
+        <button class="emoji" data-mood="SAD">😢</button>
+        <button class="emoji" data-mood="SCARED">😱</button>
+        <button class="emoji" data-mood="COOL">😎</button>
+        <button class="emoji" data-mood="CONFUSED">🤔</button>
+      </div>
+    </section>
 
-      <button class="get-movies-btn">Ge mig två nya förslag</button>
-    </main>
-    <script type="module" src="src/app.mjs"></script>
-  </body>
+    <!-- Movie Section -->
+    <section class="movies-container">
+      <div class="movie-card">
+        <h2>Titel: <span class="movie-title"></span></h2>
+        <img src="" alt="Filmaffisch" class="movie-poster" />
+        <p>År: <span class="movie-year"></span></p>
+        <p>Betyg: <span class="movie-rating"></span></p>
+        <p>Genre: <span class="movie-genre"></span></p>
+        <p>Runtime: <span class="movie-runtime"></span></p>
+        <p>Plot: <span class="movie-plot"></span></p>
+      </div>
+
+      <div class="movie-card">
+        <h2>Titel: <span class="movie-title"></span></h2>
+        <img src="" alt="Filmaffisch" class="movie-poster" />
+        <p>År: <span class="movie-year"></span></p>
+        <p>Betyg: <span class="movie-rating"></span></p>
+        <p>Genre: <span class="movie-genre"></span></p>
+        <p>Runtime: <span class="movie-runtime"></span></p>
+        <p>Plot: <span class="movie-plot"></span></p>
+      </div>
+    </section>
+
+    <button class="get-movies-btn">Ge mig två nya förslag</button>
+  </main>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+
 </html>
