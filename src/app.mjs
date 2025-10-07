@@ -300,7 +300,10 @@ function populateMovieCards(movieSuggestions) {
   yearElements.forEach((element, index) => { element.textContent = movieSuggestions[index].year; });
   runtimeElements.forEach((element, index) => { element.textContent = movieSuggestions[index].runtime; });
   genreElements.forEach((element, index) => { element.textContent = movieSuggestions[index].genre; });
-  posterElements.forEach((element, index) => { element.src = movieSuggestions[index].poster; });
+  posterElements.forEach((element, index) => {
+      element.src = movieSuggestions[index].poster;
+      element.onerror = () => { element.src = FALLBACK_IMAGE; };
+  });
   plotElements.forEach((element, index) => { element.textContent = movieSuggestions[index].plot; });
   imdbRatingElements.forEach((element, index) => { element.textContent = movieSuggestions[index].imdbRating; });
 
