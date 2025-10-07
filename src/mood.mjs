@@ -74,5 +74,15 @@ class Mood {
       console.log("⏱️ Timer stoppad - användaren valde emoji i tid");
     }
   }
+  // Method to get random movies
+  getRandomGenre() {
+    const allMoods = ["HAPPY", "SAD", "SCARED", "COOL"];
+    const randomMood = allMoods[Math.floor(Math.random() * allMoods.length)];
+
+    console.log("🎲 Random mood vald:", randomMood);
+
+    // Use randomMood as parameter
+    return this.getGenresFromMood(randomMood);
+  }
 }
 export default Mood;
