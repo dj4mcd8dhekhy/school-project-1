@@ -222,14 +222,12 @@ const weather = new Weather();
 */
 
 /* Clear previous movies before rendering new ones */
-function newMovies() {
+function newMovies(movies) {
   resetMovieCardInfo();
 
-  const movieInfoObjectsArray = fetchMovieData(); // Placeholder
-
-  // Placeholder - If movie data was successfully fetched
-  if (movieInfoObjectsArray) {
-    populateMovieCards(movieInfoObjectsArray);
+  // 
+  if (movies) {
+    populateMovieCards(movies);
   }
 }
 
@@ -249,24 +247,12 @@ function resetMovieCardInfo() {
   moviePosterElements.forEach((element) => { element.src = ""; });
 }
 
-// Connecting button to fetch and display new movies
-const getNewMoviesBtn = document.getElementById("get-movies-btn");
 
-/**
- * Placeholder data structure. Replace with references to actual movie data.
- *
+/** Populates movie cards with info from an array with two objects
  * @param {Object[]} movieSuggestions - Array with 2 objects
- *
- * @property {Object} movieInfoObject - Object containing info for a movie
- *
- * @property {string} movieInfoObject.title
- * @property {string} movieInfoObject.src - URL-path to picture
- * @property {string} movieInfoObject.year
- * @property {string} movieInfoObject.rating
- * @property {string} movieInfoObject.genre
  *   */
 function populateMovieCards(movieSuggestions) {
-  
+
   /** Get each pair of info element */
   const titleElements = document.querySelectorAll(".movie-title");
   const yearElements = document.querySelectorAll(".movie-year");
@@ -285,16 +271,20 @@ function populateMovieCards(movieSuggestions) {
   plotElements.forEach((element, index) => { element.textContent = movieSuggestions[index].plot; });
   imdbRatingElements.forEach((element, index) => { element.textContent = movieSuggestions[index].imdbRating; });
 
-  getNewMoviesBtn.classList.remove("hidden");
+  const getMoviesBtn = document.querySelector(".get-movies-btn");
+  getMoviesBtn.classList.remove("hidden");
 }
 // Button to remove all renderd movies and show mood container again
 
-getNewMoviesBtn.addEventListener("click", () => {
+// Connecting button to fetch and display new movies
+const getMoviesBtn = document.querySelector(".get-movies-btn");
+
+getMoviesBtn.addEventListener("click", () => {
   const moviesContainer = document.querySelector(".movies-container");
   moviesContainer.innerHTML = "";
   moviesContainer.classList.add("hidden");
   const moodContainer = document.querySelector(".mood-container");
   moodContainer.classList.remove("hidden");
   console.log("Reset completed, mood container shown");
-  getNewMoviesBtn.classList.add("hidden");
+  getMoviesBtn.classList.add("hidden");
 });
