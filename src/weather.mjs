@@ -1,6 +1,11 @@
 /**
- * Data is taken from SMHI's OpenData API (Swedish Meteorological and Hydrological Institute).
+ * Data is collected from SMHI:s (Swedish Meteorological and Hydrological Institute) open data (https://www.smhi.se/data/).
+ * Source: SMHI – according to license CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.sv)
+ *
+ * SMHI is not responsible for how the information is used or interpreted.
+ *
  */
+
 class Weather {
   /**
    * @member {Object} #geoLocationData - Contains coordinate data for longitude and latitude
@@ -55,6 +60,11 @@ class Weather {
    * @returns {Promise<void>}
    */
   async set_weatherData() {
+    const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${
+      this.#geoLocationData.longitude
+    }/lat/${
+      this.#geoLocationData.latitude
+    }/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code,air_temperature`;
     // if you want to test the random weather generator, comment the first line and uncomment the second.
     const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code,air_temperature`;
     //const url = "https://wrong-url.com";
@@ -87,6 +97,10 @@ class Weather {
       const icon = this.getWeatherIcon(firstSymbol);
       this.updateUI(firstTemp, icon, firstSymbol);
 
+      /* Update forecast timestamp in UI */
+      const formattedTime = this.#getForecastTimestamp(result);
+      this.#updateForecastTimestampUI(formattedTime);
+
       console.log("SMHI snow1g data loaded:", result);
     } catch (error) {
       console.error(error.message);
@@ -96,6 +110,28 @@ class Weather {
     }
   }
 
+  // Extracts and formats the forecast timestamp from the API result
+  #getForecastTimestamp(result) {
+    const apiTime =
+      result.timeSeries?.[0]?.validTime || new Date().toISOString();
+    const updatedTime = new Date(apiTime);
+    return updatedTime.toLocaleString("sv-SE", {
+      timeZone: "Europe/Stockholm",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
+  // Updates the forecast timestamp in the UI
+  #updateForecastTimestampUI(formattedTime) {
+    const updatedElement = document.querySelector(".weather-updated");
+    if (updatedElement) {
+      updatedElement.textContent = `Prognosen gäller från: ${formattedTime}`;
+    }
+  }
     /**
      * Generates random weather data when API fails
      * Creates mock data for weatherType, weatherSymbol, and weatherTemperature arrays
