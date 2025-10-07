@@ -2,6 +2,7 @@
     api-keys.mjs instead. The api-keys.mjs file is on .gitignore, so it won't be pushed to GitHub.
     Add your own API key to the file. */
 import {OMDB_API_KEY} from "./api-keys.mjs";
+import backupMovies from "./data/backup-movies.mjs";
 
 /** This class represents a movie. It has properties for the title, year, runtime, genre, poster, plot, and IMDB rating.
  * MovieData is the "backend" part, Movie is the "frontend" part. Use this class for the output to the HTML page.
@@ -87,7 +88,10 @@ class MovieData {
             if (this.#filmIdList.length > 0) {
                 return this.#fetchMovieDataFromArray();
             }
-        })
+        }).catch(async (error) => {
+            console.error("Error fetching from API, loading backup data:", error);
+            return this.#getMovieDataFromFile();
+        });
     }
 
     /** Waits for the data to be ready.
@@ -122,6 +126,39 @@ class MovieData {
         console.log("Filtered movies: ", filteredMovies);
         // Return a random movie from the filtered list.
         return filteredMovies[Math.floor(Math.random() * filteredMovies.length)] || null;
+    }
+
+    // Extra function to write the movie data to a JSON file. Only to generate a list of backup movies in case the API is down.
+    // This will be used only once so we can have some backup movie data instead of manually having to write it all down.
+    writeToFile() {
+        const data = JSON.stringify(this.#movieData, null, 2);
+        const fileContent = `${data}`;
+
+        const blob = new Blob([fileContent], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "backup-movies.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+
+    /** Fetches movie data from a JSON file. Used to load backup movie data in case the API is down or internet is down.
+     * @public
+     * @returns {Promise<Object>} - A promise that resolves to the movie data object. */
+    async #getMovieDataFromFile() {
+        try {
+            console.log("Loading backup data from file...");
+            this.#movieData = backupMovies;
+            console.log("Backup data loaded successfully.", this.#movieData);
+            return this.#movieData;
+        } catch (error) {
+            throw new Error("Failed to load backup movie data")
+        }
     }
 
     /** Generates a random search query from the most common movie search query words. The search query is used to generate a search URL.

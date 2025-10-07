@@ -32,9 +32,7 @@ await movieData.waitForData();
 
 // fetch more movies if needed
 while (movieData.getMovieDataLength() < minimumMovieDataLength) {
-    console.log(
-        `Current movie count: ${movieData.getMovieDataLength()}, fetching more...`
-    );
+    console.log(`Current movie count: ${movieData.getMovieDataLength()}, fetching more...`);
     await movieData.fetchMovies();
     await movieData.waitForData();
 }
@@ -55,6 +53,9 @@ let movie2 = await getMovie(mood); // Second movie suggestion for HTML output
 while (movie1.title === movie2.title) {
     movie2 = await getMovie(mood);        // EDGE CASE: If the first movie is the same as the second, get a new movie.
 }
+
+// Uncomment to write movie data to file
+//movieData.writeToFile();
 
 /* Function to display location */
 function displayLocation(lat, lon) {
