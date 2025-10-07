@@ -4,8 +4,12 @@ import Mood from "./mood.mjs";
 import MovieData, { Movie } from "./movie.mjs";
 
 
+/** Initialization *************************************/
+
 // Placeholder poster image URL, use this if the movie suggestion has no working image url.
 const FALLBACK_IMAGE = "https://placehold.co/400x600.png";
+
+/** Geolocation setup */
 
 /* Start weather fallback logic */
 const citySelect = document.getElementById("citySelect");
@@ -16,12 +20,42 @@ const locationDisplay = document.querySelector(".location-name");
 const geo = new GeoLocation();
 let weather; // Global variable for weather
 
+/* Event listeners */
+citySelect.addEventListener("change", tryDropdownOrManual);
+setManualBtn.addEventListener("click", tryDropdownOrManual);
+
 /* Clear old cached location for testing remove when finished */
 localStorage.removeItem("cachedLat");
 localStorage.removeItem("cachedLon");
 
 /* Run fallback logic on page load */
 fallbackLogic();
+
+/** Geolocation setup END */
+
+/** Weather setup */
+
+/* Check weather and show appropriate section */
+setTimeout(() => {
+  if (weather) {
+    const isWeatherBad = weather.isWeatherBad();
+    console.log("Bad weather:", isWeatherBad);
+
+    if (isWeatherBad) {
+      // Bad weather - show mood selector
+      const moodContainer = document.querySelector(".mood-container");
+      moodContainer.classList.remove("hidden");
+    } else {
+      // Good weather - show go outside message
+      const weatherFallback = document.querySelector(".weather-fallback");
+      weatherFallback.classList.remove("hidden");
+    }
+  }
+}, 1000);
+
+/** Weather setup END */
+
+/** Initial movie data setup */
 
 // Only instantiate the MovieData class once, it's a singleton class. (not sure how to specifically declare a singleton in vanilla JS)
 const movieData = new MovieData();
@@ -39,6 +73,10 @@ while (movieData.getMovieDataLength() < minimumMovieDataLength) {
     await movieData.waitForData();
 }
 
+/** Initial movie data setup END */
+
+/** Mood/emoji setup */
+
 const mood = new Mood();
 const emojis = document.querySelectorAll(".emoji");
 emojis.forEach((emoji) => {
@@ -50,8 +88,50 @@ emojis.forEach((emoji) => {
     });
 });
 
+/** Mood/emoji setup END */
+
+/** Get movies button setup */
+
+// Button to remove all renderd movies and show mood container again
+
+// Connecting button to fetch and display new movies
+const getMoviesBtn = document.querySelector(".get-movies-btn");
+
+getMoviesBtn.addEventListener("click", () => {
+  const moviesContainer = document.querySelector(".movies-container");
+  moviesContainer.innerHTML = "";
+  moviesContainer.classList.add("hidden");
+  const moodContainer = document.querySelector(".mood-container");
+  moodContainer.classList.remove("hidden");
+  console.log("Reset completed, mood container shown");
+  getMoviesBtn.classList.add("hidden");
+});
+
+/** Get movies button setup END */
+
+/** Initialization END *********************************/
+
+/** Running application */
+
+/** First two movie suggestions */
+
 let movie1 = await getMovie(mood); // First movie suggestion for HTML output
 let movie2 = await getMovie(mood); // Second movie suggestion for HTML output
+
+const movieSuggestions = [];
+movieSuggestions.push(movie1, movie2);
+
+/* Clear previous movies before rendering new ones */
+function newMovies(movies) {
+  resetMovieCardInfo();
+
+  // 
+  if (movies) {
+      populateMovieCards(movies);
+  }
+}
+
+/** Functions ******************************************/
 
 /* Function to display location */
 function displayLocation(lat, lon) {
@@ -137,30 +217,10 @@ function fallbackLogic() {
   );
 }
 
-/* Event listeners */
-citySelect.addEventListener("change", tryDropdownOrManual);
-setManualBtn.addEventListener("click", tryDropdownOrManual);
-
 
 /* End weather fallback logic */
 
-/* Check weather and show appropriate section */
-setTimeout(() => {
-  if (weather) {
-    const isWeatherBad = weather.isWeatherBad();
-    console.log("Bad weather:", isWeatherBad);
 
-    if (isWeatherBad) {
-      // Bad weather - show mood selector
-      const moodContainer = document.querySelector(".mood-container");
-      moodContainer.classList.remove("hidden");
-    } else {
-      // Good weather - show go outside message
-      const weatherFallback = document.querySelector(".weather-fallback");
-      weatherFallback.classList.remove("hidden");
-    }
-  }
-}, 1000);
 
 
 
@@ -203,15 +263,6 @@ function getRandomizedMovie(genres) {
 
 /* End MovieData and Movie */
 
-/* Clear previous movies before rendering new ones */
-function newMovies(movies) {
-  resetMovieCardInfo();
-
-  // 
-  if (movies) {
-    populateMovieCards(movies);
-  }
-}
 
 /** Clears movie card info by replacing with a dash (-).
  *
@@ -256,17 +307,3 @@ function populateMovieCards(movieSuggestions) {
   const getMoviesBtn = document.querySelector(".get-movies-btn");
   getMoviesBtn.classList.remove("hidden");
 }
-// Button to remove all renderd movies and show mood container again
-
-// Connecting button to fetch and display new movies
-const getMoviesBtn = document.querySelector(".get-movies-btn");
-
-getMoviesBtn.addEventListener("click", () => {
-  const moviesContainer = document.querySelector(".movies-container");
-  moviesContainer.innerHTML = "";
-  moviesContainer.classList.add("hidden");
-  const moodContainer = document.querySelector(".mood-container");
-  moodContainer.classList.remove("hidden");
-  console.log("Reset completed, mood container shown");
-  getMoviesBtn.classList.add("hidden");
-});
