@@ -250,7 +250,3 @@ button:hover {
 .hidden {
   display: none;
 }
-/* Hide movie cards when no info */
-.movie-card:has(span:empty) {
-  display: none;
-}
