@@ -3,6 +3,10 @@ import Weather from "./weather.mjs";
 import Mood from "./mood.mjs";
 import MovieData, { Movie } from "./movie.mjs";
 
+
+// Placeholder poster image URL, use this if the movie suggestion has no working image url.
+const FALLBACK_IMAGE = "https://placehold.co/400x600.png";
+
 /* Start weather fallback logic */
 const citySelect = document.getElementById("citySelect");
 const manualLatInput = document.getElementById("manualLat");
@@ -15,6 +19,39 @@ let weather; // Global variable for weather
 /* Clear old cached location for testing remove when finished */
 localStorage.removeItem("cachedLat");
 localStorage.removeItem("cachedLon");
+
+/* Run fallback logic on page load */
+fallbackLogic();
+
+// Only instantiate the MovieData class once, it's a singleton class. (not sure how to specifically declare a singleton in vanilla JS)
+const movieData = new MovieData();
+const minimumMovieDataLength = 30; // 30 movies seems to be a good number for the best variety of movies. Without impacting performance.
+
+// wait for the data to be ready
+await movieData.waitForData();
+
+// fetch more movies if needed
+while (movieData.getMovieDataLength() < minimumMovieDataLength) {
+    console.log(
+        `Current movie count: ${movieData.getMovieDataLength()}, fetching more...`
+    );
+    await movieData.fetchMovies();
+    await movieData.waitForData();
+}
+
+const mood = new Mood();
+const emojis = document.querySelectorAll(".emoji");
+emojis.forEach((emoji) => {
+    emoji.addEventListener("click", (event) => {
+        const selectedMood = event.target.getAttribute("data-mood");
+        console.log("Selected mood:", selectedMood);
+        const genres = mood.getGenresFromMood(selectedMood);
+        console.log("Genres for mood:", genres);
+    });
+});
+
+let movie1 = await getMovie(mood); // First movie suggestion for HTML output
+let movie2 = await getMovie(mood); // Second movie suggestion for HTML output
 
 /* Function to display location */
 function displayLocation(lat, lon) {
@@ -104,8 +141,6 @@ function fallbackLogic() {
 citySelect.addEventListener("change", tryDropdownOrManual);
 setManualBtn.addEventListener("click", tryDropdownOrManual);
 
-/* Run fallback logic on page load */
-fallbackLogic();
 
 /* End weather fallback logic */
 
@@ -127,46 +162,9 @@ setTimeout(() => {
   }
 }, 1000);
 
-/* --- Mood section --- */
-const mood = new Mood();
-const emojis = document.querySelectorAll(".emoji");
-emojis.forEach((emoji) => {
-  emoji.addEventListener("click", (event) => {
-    const selectedMood = event.target.getAttribute("data-mood");
-    console.log("Selected mood:", selectedMood);
-    const genres = mood.getGenresFromMood(selectedMood);
-    console.log("Genres for mood:", genres);
-  });
-});
+
 
 /* MovieData and Movie */
-
-// Only instantiate the MovieData class once, it's a singleton class. (not sure how to specifically declare a singleton in vanilla JS)
-const movieData = new MovieData();
-const minimumMovieDataLength = 30; // 30 movies seems to be a good number for the best variety of movies. Without impacting performance.
-
-// wait for the data to be ready
-await movieData.waitForData();
-
-// fetch more movies if needed
-while (movieData.getMovieDataLength() < minimumMovieDataLength) {
-  console.log(
-    `Current movie count: ${movieData.getMovieDataLength()}, fetching more...`
-  );
-  await movieData.fetchMovies();
-  await movieData.waitForData();
-}
-
-console.log(
-  `Movie data loaded successfully. Total movies: ${movieData.getMovieDataLength()}`
-);
-
-const userMood = new Mood("confused"); // Insert user input for mood here
-const movie1 = await getMovie(userMood); // First movie suggestion for HTML output
-const movie2 = await getMovie(userMood); // Second movie suggestion for HTML output
-
-console.log("Function test, movie 1: ", movie1);
-console.log("Function test, movie 2: ", movie2);
 
 /** Get a random movie based on the user's mood. Set a movie class instance with this function.
  * @param {Mood} mood - Instance of the Mood class as input
@@ -204,22 +202,6 @@ function getRandomizedMovie(genres) {
 }
 
 /* End MovieData and Movie */
-
-// Placeholder poster image URL, use this if the movie suggestion has no working image url.
-const FALLBACK_IMAGE = "https://placehold.co/400x600.png";
-console.log("Fallback image URL:", FALLBACK_IMAGE);
-
-/* Dummy test-data
-const weather = new Weather();
-
-// Dummy test-data
-// const weather = new Weather();
-
-// const symbolNumber = 2;
-
-// const icon = weather.getWeatherIcon(symbolNumber);
-// weather.updateUI(18, icon, "Partly cloudy");
-*/
 
 /* Clear previous movies before rendering new ones */
 function newMovies() {
