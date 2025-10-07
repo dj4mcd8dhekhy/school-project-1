@@ -92,6 +92,23 @@ button:hover {
   transform: scale(1.2);
 }
 
+.emoji-fallback {
+  display: none;
+  color: white;
+  font-weight: bold;
+}
+
+/* if emoji-icon not supported, show text instead */
+@supports not (font-family: "Apple Color Emoji") {
+  .emoji-icon {
+    display: none;
+  }
+  .emoji-fallback {
+    display: inline;
+    color: white;
+  }
+}
+
 /* START WEATHER SECTION */
 /* Container for both the weather and location info */
 .weather-card {
