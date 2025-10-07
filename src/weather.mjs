@@ -66,7 +66,6 @@ class Weather {
       this.#geoLocationData.latitude
     }/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code,air_temperature`;
     // if you want to test the random weather generator, comment the first line and uncomment the second.
-    const url = `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${this.#geoLocationData.longitude}/lat/${this.#geoLocationData.latitude}/data.json?timeseries=3&parameters=predominant_precipitation_type_at_surface,symbol_code,air_temperature`;
     //const url = "https://wrong-url.com";
     try {
       const response = await fetch(url);
@@ -106,7 +105,7 @@ class Weather {
       console.error(error.message);
       console.log("SMHI data failed to load");
       // Show a random weather as fallback
-        this.#generateRandomWeather();
+      this.#generateRandomWeather();
     }
   }
 
@@ -121,7 +120,7 @@ class Weather {
       month: "2-digit",
       day: "2-digit",
       hour: "2-digit",
-      minute: "2-digit",
+      minute: "2-digit"
     });
   }
 
@@ -132,34 +131,43 @@ class Weather {
       updatedElement.textContent = `Prognosen gäller från: ${formattedTime}`;
     }
   }
-    /**
-     * Generates random weather data when API fails
-     * Creates mock data for weatherType, weatherSymbol, and weatherTemperature arrays
-     */
-    #generateRandomWeather() {
-        console.log("Generating random weather data...");
+  /**
+   * Generates random weather data when API fails
+   * Creates mock data for weatherType, weatherSymbol, and weatherTemperature arrays
+   */
+  #generateRandomWeather() {
+    console.log("Generating random weather data...");
 
-        const TIME_SERIES_COUNT = 3;
-        const PRECIPITATION_COUNT = 13;
-        const SYMBOL_COUNT = 27;
-        const TEMPERATURE_RANGE = [-10, 41]; // -10 to 30°C
+    const TIME_SERIES_COUNT = 3;
+    const PRECIPITATION_COUNT = 13;
+    const SYMBOL_COUNT = 27;
+    const TEMPERATURE_RANGE = [-10, 41]; // -10 to 30°C
 
-        // Generate random arrays with 3 time points (matching the API call)
-        this.#weatherType = Array.from({ length: TIME_SERIES_COUNT }, () => Math.floor(Math.random() * PRECIPITATION_COUNT));
-        this.#weatherSymbol = Array.from({ length: TIME_SERIES_COUNT }, () => Math.floor(Math.random() * SYMBOL_COUNT) + 1);
-        this.#weatherTemperature = Array.from({ length: TIME_SERIES_COUNT }, () => Math.floor(Math.random() * TEMPERATURE_RANGE[1]) - TEMPERATURE_RANGE[0]);
+    // Generate random arrays with 3 time points (matching the API call)
+    this.#weatherType = Array.from({ length: TIME_SERIES_COUNT }, () =>
+      Math.floor(Math.random() * PRECIPITATION_COUNT)
+    );
+    this.#weatherSymbol = Array.from(
+      { length: TIME_SERIES_COUNT },
+      () => Math.floor(Math.random() * SYMBOL_COUNT) + 1
+    );
+    this.#weatherTemperature = Array.from(
+      { length: TIME_SERIES_COUNT },
+      () =>
+        Math.floor(Math.random() * TEMPERATURE_RANGE[1]) - TEMPERATURE_RANGE[0]
+    );
 
-        // Update UI with first time point
-        const firstSymbol = this.#weatherSymbol[0];
-        const firstTemp = this.#weatherTemperature[0];
-        const icon = this.getWeatherIcon(firstSymbol);
-        this.updateUI(firstTemp, icon, firstSymbol);
+    // Update UI with first time point
+    const firstSymbol = this.#weatherSymbol[0];
+    const firstTemp = this.#weatherTemperature[0];
+    const icon = this.getWeatherIcon(firstSymbol);
+    this.updateUI(firstTemp, icon, firstSymbol);
 
-        console.log("Random weather generated:", {
-            symbols: this.#weatherSymbol,
-            temperatures: this.#weatherTemperature
-        });
-    }
+    console.log("Random weather generated:", {
+      symbols: this.#weatherSymbol,
+      temperatures: this.#weatherTemperature
+    });
+  }
 
   /**
    * Returns all weather data arrays
@@ -222,7 +230,7 @@ class Weather {
       24: "🌨️",
       25: "❄️",
       26: "❄️",
-      27: "❄️",
+      27: "❄️"
     };
     return icons[symbolNumber] || "🌥️";
   }
