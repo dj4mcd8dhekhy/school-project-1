@@ -90,6 +90,16 @@ emojis.forEach((emoji) => {
 
 /** Mood/emoji setup END */
 
+/** First two movie suggestions */
+
+let movie1 = await getMovie(mood); // First movie suggestion for HTML output
+let movie2 = await getMovie(mood); // Second movie suggestion for HTML output
+
+const movieSuggestions = []; // Stores suggestions
+movieSuggestions.push(movie1, movie2);
+
+/** First two movie suggestions end */
+
 /** Get movies button setup */
 
 // Button to remove all renderd movies and show mood container again
@@ -97,10 +107,12 @@ emojis.forEach((emoji) => {
 // Connecting button to fetch and display new movies
 const getMoviesBtn = document.querySelector(".get-movies-btn");
 
-getMoviesBtn.addEventListener("click", () => {
-  const moviesContainer = document.querySelector(".movies-container");
-  moviesContainer.innerHTML = "";
-  moviesContainer.classList.add("hidden");
+getMoviesBtn.addEventListener("click", async () => {
+  movie1 = await getMovie(mood);
+  movie2 = await getMovie(mood);
+  movieSuggestions.splice(0, 2, movie1, movie2);
+  resetMovieCardInfo();
+  populateMovieCards(movieSuggestions);
   const moodContainer = document.querySelector(".mood-container");
   moodContainer.classList.remove("hidden");
   console.log("Reset completed, mood container shown");
@@ -113,23 +125,7 @@ getMoviesBtn.addEventListener("click", () => {
 
 /** Running application */
 
-/** First two movie suggestions */
-
-let movie1 = await getMovie(mood); // First movie suggestion for HTML output
-let movie2 = await getMovie(mood); // Second movie suggestion for HTML output
-
-const movieSuggestions = [];
-movieSuggestions.push(movie1, movie2);
-
-/* Clear previous movies before rendering new ones */
-function newMovies(movies) {
-  resetMovieCardInfo();
-
-  // 
-  if (movies) {
-      populateMovieCards(movies);
-  }
-}
+// Nothin here for now, this section might not be needed
 
 /** Functions ******************************************/
 
