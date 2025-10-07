@@ -139,6 +139,18 @@ button:hover {
   color: #ccc;
 }
 
+.data-source,
+.weather-updated,
+.disclaimer {
+  font-size: 0.8rem;
+  color: #666;
+  text-align: center;
+}
+.data-source a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* Right side of card : Location info */
 .location-info {
   flex: 0.8;
