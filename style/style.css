@@ -20,7 +20,7 @@ main {
 .header-section,
 .mood-container,
 .movies-container,
-#get-movies-btn {
+.get-movies-btn {
   grid-column: 1 / -1;
 }
 
