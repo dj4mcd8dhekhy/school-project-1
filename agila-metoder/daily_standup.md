@@ -67,15 +67,15 @@
 - John: Satt med Edison för att försöka felsöka movie.mjs, gjorde några issues för att fixa css och språket på sidan.
 - Erik: Byggde om logiken för att hämta väderdatan, är i stort sett färdig med sin issue.
 
-## (NÄSTA STANDUP) Tisdag, 7 oktober, 08:30
+## Tisdag, 7 oktober, 08:30
 
-- Love: 
-- Kim: 
-- Edison: 
-- John: 
-- Erik: 
+- Love: Gjorde klart header title. Ska göra accessibility och semantics
+- Kim: Arbetade med movie button. Hade problem med att uppdatera main. Är klar med uppgiften. Ska fixa SMHI-licensen.
+- Edison: Kopplade mood till movie. Satte även in logik som såg till att det alltid finns minst 30 filmer att välja mellan. Ska göra fallback logic
+- John: Håller på med Fill Movie Cards. Problem: krockade med vad andra höll på med. Men håller på löser det.
+- Erik: Kopplade movie med location. Gjorde klart language from English to Swedish. klar med alla uppgifter. Ska fixa offline mode.
 
-## (NÄSTA STANDUP ta bort den här parentesen) ###dag, # oktober, #:#
+## (NÄSTA STANDUP) onsdag, 8 oktober, 08:30
 
 - Love: 
 - Kim: 

@@ -92,7 +92,6 @@ button:hover {
   transform: scale(1.2);
 }
 
-
 /* START WEATHER SECTION */
 /* Container for both the weather and location info */
 .weather-card {
@@ -119,22 +118,26 @@ button:hover {
 
 /* Weather heading */
 .weather-info h2 {
-   font-size: 2.4rem; margin-bottom: 0.75rem; 
-  }
+  font-size: 2.4rem;
+  margin-bottom: 0.75rem;
+}
 
-  /* Weather emoji */
+/* Weather emoji */
 .weather-info .weather-icon {
-   font-size: 4rem; margin: 1rem 0; 
-  }
+  font-size: 4rem;
+  margin: 1rem 0;
+}
 
-  /* Temperature and description */
+/* Temperature and description */
 .weather-info .temperature {
-   font-size: 1.8rem; font-weight: bold; 
-  }
+  font-size: 1.8rem;
+  font-weight: bold;
+}
 
 .weather-info .weather-description {
-   font-size: 1.1rem; color: #ccc; 
-  }
+  font-size: 1.1rem;
+  color: #ccc;
+}
 
 /* Right side of card : Location info */
 .location-info {
@@ -163,7 +166,7 @@ button:hover {
   margin-top: 0.4rem;
   font-size: 1rem;
   font-weight: 600;
-  transition: background .3s;
+  transition: background 0.3s;
 }
 /* Hover effect for button */
 .location-info button:hover {
@@ -218,14 +221,13 @@ button:hover {
     max-width: 100%;
   }
 
-  .weather-card {  /* Weather and location side by side on larger screen */
-    flex-direction: row;  
+  .weather-card {
+    /* Weather and location side by side on larger screen */
+    flex-direction: row;
     justify-content: space-between;
     gap: 2rem;
   }
 }
-
-
 
 /*Desktop*/
 @media screen and (min-width: 1024px) {
@@ -243,9 +245,6 @@ button:hover {
     position: relative;
   }
 }
-
-
-
 
 /* Special rule */
 .hidden {

@@ -152,7 +152,7 @@ class Weather {
       24: "🌨️",
       25: "❄️",
       26: "❄️",
-      27: "❄️"
+      27: "❄️",
     };
     return icons[symbolNumber] || "🌥️";
   }
