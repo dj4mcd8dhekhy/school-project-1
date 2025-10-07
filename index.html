@@ -1,101 +1,93 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style/style.css" />
-    <title>Mockbuster</title>
-  </head>
-  <body>
-    <main>
-      <section class="header-section">
-        <h1>Mockbuster</h1>
-      </section>
+<!doctype html>
+<html lang="sv">
 
-      <!-- Weather and Location Section -->
-      <section class="weather-card">
-        <!-- Displays current weather -->
-        <div class="weather-info">
-          <h2>Weather</h2>
-          <!--  Emoji will update through API   -->
-          <span class="weather-icon">🌤️</span>
-          <p class="temperature">Temperature</p>
-          <p class="weather-description">Weather information</p>
-          <p class="weather-updated">Senast uppdaterad: --</p>
-          <p class="data-source">
-            Källa: <a href="https://www.smhi.se" target="_blank">SMHI</a> (CC BY
-            4.0)
-          </p>
-          <p class="disclaimer">
-            Väderdata hämtas från SMHI:s öppna data (CC BY 4.0). SMHI ansvarar
-            inte för hur informationen används eller tolkas.
-          </p>
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style/style.css" />
+  <title>Mockbuster</title>
+</head>
 
-        <!-- Location selection, select or enter manually -->
-        <div class="location-info">
-          <h2>Location</h2>
-          <label for="citySelect">Select a city:</label>
-          <select id="citySelect">
-            <option value="">-- Select a city --</option>
-            <option value="Stockholm">Stockholm</option>
-            <option value="Goteborg">Göteborg</option>
-            <option value="Malmo">Malmö</option>
-            <option value="Uppsala">Uppsala</option>
-            <option value="Vasteras">Västerås</option>
-            <option value="Orebro">Örebro</option>
-            <option value="Linkoping">Linköping</option>
-            <option value="Helsingborg">Helsingborg</option>
-            <option value="Jonkoping">Jönköping</option>
-            <option value="Norrkoping">Norrköping</option>
-          </select>
+<body>
+  <main>
+    <section class="header-section">
+      <h1>Mockbuster</h1>
+    </section>
 
-          <input type="number" id="manualLat" placeholder="Latitude" />
-          <input type="number" id="manualLon" placeholder="Longitude" />
-          <button id="setManual">Set manual location</button>
+    <!-- Weather and Location Section -->
+    <section class="weather-card">
+      <!-- Displays current weather -->
+      <div class="weather-info">
+        <h2>Väder</h2>
+        <!--  Emoji will update through API   -->
+        <span class="weather-icon">🌤️</span>
+        <p class="temperature">Temperatur</p>
+        <p class="weather-description">Väderinformation</p>
+      </div>
 
-          <p class="location-name">Latitude: 0, Longitude: 0</p>
-        </div>
-      </section>
+      <!-- Location selection, select or enter manually -->
+      <div class="location-info">
+        <h2>Plats</h2>
+        <label for="citySelect">Välj en stad:</label>
+        <select id="citySelect">
+          <option value="">-- Välj en stad --</option>
+          <option value="Stockholm">Stockholm</option>
+          <option value="Goteborg">Göteborg</option>
+          <option value="Malmo">Malmö</option>
+          <option value="Uppsala">Uppsala</option>
+          <option value="Vasteras">Västerås</option>
+          <option value="Orebro">Örebro</option>
+          <option value="Linkoping">Linköping</option>
+          <option value="Helsingborg">Helsingborg</option>
+          <option value="Jonkoping">Jönköping</option>
+          <option value="Norrkoping">Norrköping</option>
+        </select>
 
-      <!-- Good weather - When the user should go outside -->
+        <input type="number" id="manualLat" placeholder="Latitud" />
+        <input type="number" id="manualLon" placeholder="Longitud" />
+        <button id="setManual">Ange plats manuellt</button>
 
-      <section class="weather-fallback hidden">
-        <!-- Placeholder -->
-        <p>Go outside!</p>
-      </section>
+        <p class="location-name">Latitud: 0, Longitud: 0</p>
+      </div>
+    </section>
 
-      <!-- Bad weather - User chooses mood and gets movie suggestions -->
+    <!-- Good weather - When the user should go outside -->
 
-      <!-- Mood Section -->
-      <section class="mood-container hidden">
-        <h2>Välj ditt humör</h2>
-        <div id="emoji-container">
-          <button class="emoji" data-mood="HAPPY">😂</button>
-          <button class="emoji" data-mood="SAD">😢</button>
-          <button class="emoji" data-mood="SCARED">😱</button>
-          <button class="emoji" data-mood="COOL">😎</button>
-          <button class="emoji" data-mood="CONFUSED">🤔</button>
-        </div>
-      </section>
-      <section class="movies-container">
-        <div class="movie-card">
-          <h2>Title: <span class="movie-title"></span></h2>
-          <img src="" alt="Movie Poster" class="movie-poster" />
-          <p>Year: <span class="movie-year"></span></p>
-          <p>Rating: <span class="movie-rating"></span></p>
-          <p>Genre: <span class="movie-genre"></span></p>
-        </div>
+    <section class="weather-fallback hidden">
+      <!-- Placeholder -->
+      <p>Gå ut!</p>
+    </section>
 
-        <div class="movie-card">
-          <h2 class="movie-title">Title: <span></span></h2>
-          <img src="" alt="Movie Poster" class="movie-poster" />
-          <p class="movie-year">Year: <span></span></p>
-          <p class="movie-rating">Rating: <span></span></p>
-          <p class="movie-genre">Genre: <span></span></p>
-        </div>
-      </section>
+    <!-- Bad weather - User chooses mood and gets movie suggestions -->
 
+    <!-- Mood Section -->
+    <section class="mood-container hidden">
+      <h2>Välj ditt humör</h2>
+      <div id="emoji-container">
+        <button class="emoji" data-mood="HAPPY">😂</button>
+        <button class="emoji" data-mood="SAD">😢</button>
+        <button class="emoji" data-mood="SCARED">😱</button>
+        <button class="emoji" data-mood="COOL">😎</button>
+        <button class="emoji" data-mood="CONFUSED">🤔</button>
+      </div>
+    </section>
+    <section class="movies-container">
+      <div class="movie-card">
+        <h2>Titel: <span class="movie-title"></span></h2>
+        <img src="" alt="Filmaffisch" class="movie-poster" />
+        <p>År: <span class="movie-year"></span></p>
+        <p>Betyg: <span class="movie-rating"></span></p>
+        <p>Genre: <span class="movie-genre"></span></p>
+      </div>
+
+      <div class="movie-card">
+        <h2 class="movie-title">Titel: <span></span></h2>
+        <img src="" alt="Filmaffisch" class="movie-poster" />
+        <p class="movie-year">År: <span></span></p>
+        <p class="movie-rating">Betyg: <span></span></p>
+        <p class="movie-genre">Genre: <span></span></p>
+      </div>
+    </section>
       <button id="get-movies-btn" class="hidden">Ge mig två nya förslag</button>
     </main>
     <script type="module" src="src/app.mjs"></script>
