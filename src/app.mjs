@@ -108,6 +108,7 @@ movieSuggestions.push(movie1, movie2);
 const getMoviesBtn = document.querySelector(".get-movies-btn");
 
 getMoviesBtn.addEventListener("click", async () => {
+  getMoviesBtn.classList.add("hidden");
   movie1 = await getMovie(mood);
   movie2 = await getMovie(mood);
   movieSuggestions.splice(0, 2, movie1, movie2);
@@ -116,7 +117,6 @@ getMoviesBtn.addEventListener("click", async () => {
   const moodContainer = document.querySelector(".mood-container");
   moodContainer.classList.remove("hidden");
   console.log("Reset completed, mood container shown");
-  getMoviesBtn.classList.add("hidden");
 });
 
 /** Get movies button setup END */
