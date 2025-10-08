@@ -1,8 +1,7 @@
 import { GeoLocation, getCityCoords } from "./geo-location.mjs";
 import Weather from "./weather.mjs";
 import Mood from "./mood.mjs";
-import MovieData, { Movie } from "./movie.mjs";
-
+import MovieData from "./movie.mjs";
 
 /** Initialization *************************************/
 
@@ -33,28 +32,6 @@ fallbackLogic();
 
 /** Geolocation setup END */
 
-/** Weather setup */
-
-/* Check weather and show appropriate section */
-setTimeout(() => {
-  if (weather) {
-    const isWeatherBad = weather.isWeatherBad();
-    console.log("Bad weather:", isWeatherBad);
-
-    if (isWeatherBad) {
-      // Bad weather - show mood selector
-      const moodContainer = document.querySelector(".mood-container");
-      moodContainer.classList.remove("hidden");
-    } else {
-      // Good weather - show go outside message
-      const weatherFallback = document.querySelector(".weather-fallback");
-      weatherFallback.classList.remove("hidden");
-    }
-  }
-}, 1000);
-
-/** Weather setup END */
-
 /** Initial movie data setup */
 
 // Only instantiate the MovieData class once, it's a singleton class. (not sure how to specifically declare a singleton in vanilla JS)
@@ -66,9 +43,60 @@ await movieData.waitForData();
 
 // fetch more movies if needed
 while (movieData.getMovieDataLength() < minimumMovieDataLength) {
-    console.log(`Current movie count: ${movieData.getMovieDataLength()}, fetching more...`);
-    await movieData.fetchMovies();
-    await movieData.waitForData();
+  console.log(
+    `Current movie count: ${movieData.getMovieDataLength()}, fetching more...`
+  );
+  await movieData.fetchMovies();
+  await movieData.waitForData();
+}
+
+/** Initial movie data setup END */
+
+/** Mood setup */
+
+const mood = new Mood(movieData); // Skicka movieData till Mood-konstruktorn
+const moodContainer = document.querySelector(".mood-container");
+const weatherFallback = document.querySelector(".weather-fallback");
+const emojis = document.querySelectorAll(".emoji");
+
+let movieSuggestions = []; // Stores suggestions
+
+/** Mood setup END */
+
+/** Weather setup */
+/* Check weather and show appropriate section */
+setTimeout(() => {
+  if (weather) {
+    const isWeatherBad = weather.isWeatherBad();
+    console.log("Bad weather:", isWeatherBad);
+
+    if (isWeatherBad) {
+      // Bad weather - show mood selector
+      moodContainer.classList.remove("hidden");
+      // Starta timern när mood-container visas
+      mood.startSelectionTimer(handleTimeout);
+    } else {
+      // Good weather - show go outside message
+      weatherFallback.classList.remove("hidden");
+    }
+  }
+}, 1000);
+
+/** Weather setup END */
+
+/** Timeout handler - körs om ingen emoji väljs inom 30 sekunder */
+async function handleTimeout() {
+  console.log("🎬 Timeout - genererar slumpmässiga filmer...");
+
+  // Generera slumpmässiga filmer via Mood-klassen
+  movieSuggestions = await mood.generateRandomMovies();
+
+  // Visa filmerna
+  resetMovieCardInfo();
+  populateMovieCards(movieSuggestions);
+
+  // Dölj mood container
+  moodContainer.classList.add("hidden");
 }
 
 /** Initial movie data setup END */
@@ -91,7 +119,8 @@ emojis.forEach((emoji) => {
 
 /** Mood/emoji setup END */
 
-/** First two movie suggestions */
+    const selectedMood = event.target.getAttribute("data-mood");
+    console.log("Selected mood:", selectedMood);
 
 let movie1 = await getMovie(userMood); // First movie suggestion for HTML output
 let movie2 = await getMovie(userMood); // Second movie suggestion for HTML output
@@ -99,17 +128,20 @@ while (movie1.title === movie2.title) {
     movie2 = await getMovie(userMood);        // EDGE CASE: If the first movie is the same as the second, get a new movie.
 }
 
-// Uncomment to write movie data to file
-//movieData.writeToFile();
+    // Visa filmerna
+    resetMovieCardInfo();
+    populateMovieCards(movieSuggestions);
 
-const movieSuggestions = []; // Stores suggestions
-movieSuggestions.push(movie1, movie2);
+    // Dölj mood container
+    moodContainer.classList.add("hidden");
+  });
+});
 
-/** First two movie suggestions end */
+/** Mood/emoji setup END */
 
 /** Get movies button setup */
 
-// Button to remove all renderd movies and show mood container again
+// Button to remove all rendered movies and show mood container again
 
 // Connecting button to fetch and display new movies
 const getMoviesBtn = document.querySelector(".get-movies-btn");
@@ -121,18 +153,18 @@ getMoviesBtn.addEventListener("click", async () => {
   movieSuggestions.splice(0, 2, movie1, movie2);
   resetMovieCardInfo();
   populateMovieCards(movieSuggestions);
-  const moodContainer = document.querySelector(".mood-container");
+
   moodContainer.classList.remove("hidden");
+
+  // Starta timern igen när mood-container visas
+  mood.startSelectionTimer(handleTimeout);
+
   console.log("Reset completed, mood container shown");
 });
 
 /** Get movies button setup END */
 
 /** Initialization END *********************************/
-
-/** Running application */
-
-// Nothin here for now, this section might not be needed
 
 /** Functions ******************************************/
 
@@ -162,7 +194,7 @@ function tryDropdownOrManual() {
     cacheLocation(manualLat, manualLon);
     weather = new Weather({
       latitude: Number(manualLat),
-      longitude: Number(manualLon),
+      longitude: Number(manualLon)
     });
     return;
   }
@@ -175,7 +207,7 @@ function tryDropdownOrManual() {
       cacheLocation(coords.latitude, coords.longitude);
       weather = new Weather({
         latitude: coords.latitude,
-        longitude: coords.longitude,
+        longitude: coords.longitude
       });
       return;
     }
@@ -193,7 +225,7 @@ function fallbackLogic() {
     displayLocation(cachedLat, cachedLon);
     weather = new Weather({
       latitude: cachedLat,
-      longitude: cachedLon,
+      longitude: cachedLon
     });
     return;
   }
@@ -213,7 +245,6 @@ function fallbackLogic() {
     }
   );
 }
-
 
 /* End weather fallback logic */
 
@@ -270,19 +301,21 @@ function getRandomizedMovie(genres) {
  *  First it goes through all ´span´ elements, and then the posters/images.
  */
 function resetMovieCardInfo() {
-  const movieCardInfoElements = document.querySelectorAll(".movie-card span:not(:empty)");
-  movieCardInfoElements.forEach((element) => { element.textContent = "-"; });
+  const movieCardInfoElements = document.querySelectorAll(
+    ".movie-card span:not(:empty)"
+  );
+  movieCardInfoElements.forEach((element) => {
+    element.textContent = "-";
+  });
 
   const moviePosterElements = document.querySelectorAll(".movie-poster");
   moviePosterElements.forEach((element) => { element.src = FALLBACK_IMAGE; });
 }
 
-
 /** Populates movie cards with info from an array with two objects
  * @param {Object[]} movieSuggestions - Array with 2 objects
  *   */
 function populateMovieCards(movieSuggestions) {
-
   /** Get each pair of info element */
   const titleElements = document.querySelectorAll(".movie-title");
   const yearElements = document.querySelectorAll(".movie-year");
@@ -293,16 +326,30 @@ function populateMovieCards(movieSuggestions) {
   const imdbRatingElements = document.querySelectorAll(".movie-rating");
 
   /** Go through each pair of elements and set their content */
-  titleElements.forEach((element, index) => { element.textContent = movieSuggestions[index].title; });
-  yearElements.forEach((element, index) => { element.textContent = movieSuggestions[index].year; });
-  runtimeElements.forEach((element, index) => { element.textContent = movieSuggestions[index].runtime; });
-  genreElements.forEach((element, index) => { element.textContent = movieSuggestions[index].genre; });
-  posterElements.forEach((element, index) => {
-      element.src = movieSuggestions[index].poster;
-      element.onerror = () => { element.src = FALLBACK_IMAGE; };
+  titleElements.forEach((element, index) => {
+    element.textContent = movieSuggestions[index].title;
   });
-  plotElements.forEach((element, index) => { element.textContent = movieSuggestions[index].plot; });
-  imdbRatingElements.forEach((element, index) => { element.textContent = movieSuggestions[index].imdbRating; });
+  yearElements.forEach((element, index) => {
+    element.textContent = movieSuggestions[index].year;
+  });
+  runtimeElements.forEach((element, index) => {
+    element.textContent = movieSuggestions[index].runtime;
+  });
+  genreElements.forEach((element, index) => {
+    element.textContent = movieSuggestions[index].genre;
+  });
+  posterElements.forEach((element, index) => {
+    element.src = movieSuggestions[index].poster;
+    element.onerror = () => {
+      element.src = FALLBACK_IMAGE;
+    };
+  });
+  plotElements.forEach((element, index) => {
+    element.textContent = movieSuggestions[index].plot;
+  });
+  imdbRatingElements.forEach((element, index) => {
+    element.textContent = movieSuggestions[index].imdbRating;
+  });
 
   const getMoviesBtn = document.querySelector(".get-movies-btn");
   getMoviesBtn.classList.remove("hidden");
