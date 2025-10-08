@@ -26,7 +26,7 @@ class Mood {
 
     this.movieData = movieData;
     this.selectionTimer = null;
-    this.TIMEOUT_MS = 60000; // 30 seconds
+    this.TIMEOUT_MS = 60000; // 60 seconds (note: comments say 30 seconds)
     this.timeOutCallBack = null;
   }
 
@@ -38,6 +38,7 @@ class Mood {
    */
   getGenresFromMood(mood) {
     let genres = [];
+
     switch (mood) {
       case "HAPPY":
         genres = this.MoodGenres.HAPPY;
@@ -52,10 +53,12 @@ class Mood {
         genres = this.MoodGenres.COOL;
         break;
       case "CONFUSED":
-      default:
         genres = this.MoodGenres.CONFUSED;
         break;
+      default:
+        genres = this.MoodGenres.CONFUSED;
     }
+
     // Randomly select two genres from the list
     return genres.sort(() => 0.5 - Math.random()).slice(0, 2);
   }
@@ -68,14 +71,12 @@ class Mood {
    */
   startSelectionTimer(onTimeOutCallBack) {
     this.timeOutCallBack = onTimeOutCallBack;
-
     this.selectionTimer = setTimeout(() => {
       console.log(
         "⏱️ Mood selection timeout - ingen emoji vald inom",
         this.TIMEOUT_MS / 1000,
         "sekunder"
       );
-
       if (this.timeOutCallBack) {
         this.timeOutCallBack();
       }
@@ -108,7 +109,6 @@ class Mood {
   getRandomGenre() {
     const allMoods = ["HAPPY", "SAD", "SCARED", "COOL"];
     const randomMood = allMoods[Math.floor(Math.random() * allMoods.length)];
-
     console.log("🎲 Random mood vald:", randomMood);
 
     // Use randomMood as parameter
@@ -136,10 +136,10 @@ class Mood {
    */
   async getMovieByMood(moodString) {
     const genres = this.getGenresFromMood(moodString);
-
     await this.movieData.waitForData();
 
     let randomMovie = this.getRandomizedMovie(genres);
+
     while (randomMovie === null) {
       const newGenres = this.getGenresFromMood(moodString);
       randomMovie = this.getRandomizedMovie(newGenres);
@@ -180,27 +180,4 @@ class Mood {
 
     return [movie1, movie2];
   }
-
-  /**
-   * Generates 2 movies based on user's selected mood.
-   * Called when user clicks on an emoji before timer expires.
-   * Ensures the two movies are different.
-   * @param {string} selectedMood - The mood selected by user (HAPPY, SAD, SCARED, COOL)
-   * @returns {Promise<Movie[]>} Promise resolving to array of 2 different Movie instances
-   */
-  async generateMoviesByMood(selectedMood) {
-    console.log("🎬 Genererar filmer baserat på mood:", selectedMood);
-
-    const movie1 = await this.getMovieByMood(selectedMood);
-    let movie2 = await this.getMovieByMood(selectedMood);
-
-    // Make sure movies are not the same
-    while (movie1.title === movie2.title) {
-      movie2 = await this.getMovieByMood(selectedMood);
-    }
-
-    return [movie1, movie2];
-  }
 }
-
-export default Mood;
