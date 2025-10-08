@@ -26,7 +26,7 @@ class Mood {
 
     this.movieData = movieData;
     this.selectionTimer = null;
-    this.TIMEOUT_MS = 30000; // 30 seconds
+    this.TIMEOUT_MS = 60000; // 30 seconds
     this.timeOutCallBack = null;
   }
 
