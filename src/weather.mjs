@@ -154,7 +154,7 @@ class Weather {
     this.#weatherTemperature = Array.from(
       { length: TIME_SERIES_COUNT },
       () =>
-        Math.floor(Math.random() * TEMPERATURE_RANGE[1]) - TEMPERATURE_RANGE[0]
+        Math.floor(Math.random() * TEMPERATURE_RANGE[1]) + TEMPERATURE_RANGE[0]
     );
 
     // Update UI with first time point

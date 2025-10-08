@@ -1,72 +1,87 @@
 <!doctype html>
 <html lang="sv">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style/style.css" />
-  <title>Mockbuster</title>
-</head>
-<body>
-  <main>
-    <section class="header-section">
-      <h1>Mockbuster</h1>
-    </section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style/style.css" />
+    <title>Mockbuster</title>
+  </head>
+  <body>
+    <main>
+      <section class="header-section">
+        <h1>Mockbuster</h1>
+      </section>
 
-    <!-- Weather and Location Section -->
-    <section class="weather-card">
-      <!-- Displays current weather -->
-      <div class="weather-info">
-        <h2>Väder</h2>
-        <!--  Emoji will update through API   -->
-        <span class="weather-icon">🌤️</span>
-        <p class="temperature">Temperatur</p>
-        <p class="weather-description">Väderinformation</p>
-      </div>
+      <!-- Weather and Location Section -->
+      <section class="weather-card">
+        <!-- Displays current weather -->
+        <div class="weather-info">
+          <h2>Väder</h2>
+          <!--  Emoji will update through API   -->
+          <span class="weather-icon">🌤️</span>
+          <p class="temperature">Temperatur</p>
+          <p class="weather-description">Väderinformation</p>
+        </div>
 
-      <!-- Location selection, select or enter manually -->
-      <div class="location-info">
-        <h2>Plats</h2>
-        <label for="citySelect">Välj en stad:</label>
-        <select id="citySelect">
-          <option value="">-- Välj en stad --</option>
-          <option value="Stockholm">Stockholm</option>
-          <option value="Goteborg">Göteborg</option>
-          <option value="Malmo">Malmö</option>
-          <option value="Uppsala">Uppsala</option>
-          <option value="Vasteras">Västerås</option>
-          <option value="Orebro">Örebro</option>
-          <option value="Linkoping">Linköping</option>
-          <option value="Helsingborg">Helsingborg</option>
-          <option value="Jonkoping">Jönköping</option>
-          <option value="Norrkoping">Norrköping</option>
-        </select>
+        <!-- Location selection, select or enter manually -->
+        <div class="location-info">
+          <h2>Plats</h2>
+          <label for="citySelect">Välj en stad:</label>
+          <select id="citySelect">
+            <option value="">-- Välj en stad --</option>
+            <option value="Stockholm">Stockholm</option>
+            <option value="Goteborg">Göteborg</option>
+            <option value="Malmo">Malmö</option>
+            <option value="Uppsala">Uppsala</option>
+            <option value="Vasteras">Västerås</option>
+            <option value="Orebro">Örebro</option>
+            <option value="Linkoping">Linköping</option>
+            <option value="Helsingborg">Helsingborg</option>
+            <option value="Jonkoping">Jönköping</option>
+            <option value="Norrkoping">Norrköping</option>
+          </select>
 
-        <input type="number" id="manualLat" placeholder="Latitud" />
-        <input type="number" id="manualLon" placeholder="Longitud" />
-        <button id="setManual">Ange plats manuellt</button>
+          <input type="number" id="manualLat" placeholder="Latitud" />
+          <input type="number" id="manualLon" placeholder="Longitud" />
+          <button id="setManual">Ange plats manuellt</button>
 
-        <p class="location-name">Latitud: 0, Longitud: 0</p>
-      </div>
-    </section>
+          <p class="location-name">Latitud: 0, Longitud: 0</p>
+        </div>
+      </section>
 
-    <!-- Good weather - When the user should go outside -->
+      <!-- Good weather - When the user should go outside -->
 
-    <section class="weather-fallback hidden">
-      <!-- Placeholder -->
-      <p>Gå ut!</p>
-    </section>
-  
+      <section class="weather-fallback hidden">
+        <!-- Placeholder -->
+        <p>Gå ut!</p>
+      </section>
+
       <!-- Bad weather - User chooses mood and gets movie suggestions -->
-  
+
       <!-- Mood Section -->
       <section class="mood-container hidden">
         <h2>Välj ditt humör</h2>
         <div id="emoji-container">
-          <button class="emoji" data-mood="HAPPY">😂</button>
-          <button class="emoji" data-mood="SAD">😢</button>
-          <button class="emoji" data-mood="SCARED">😱</button>
-          <button class="emoji" data-mood="COOL">😎</button>
-          <button class="emoji" data-mood="CONFUSED">🤔</button>
+          <button class="emoji" data-mood="HAPPY" aria-label="Glad">
+            <span class="emoji-icon">😂</span>
+            <span class="emoji-fallback">Glad</span>
+          </button>
+          <button class="emoji" data-mood="SAD" aria-label="Ledsen">
+            <span class="emoji-icon">😢</span>
+            <span class="emoji-fallback">Ledsen</span>
+          </button>
+          <button class="emoji" data-mood="SCARED" aria-label="Rädd">
+            <span class="emoji-icon">😱</span>
+            <span class="emoji-fallback">Rädd</span>
+          </button>
+          <button class="emoji" data-mood="COOL" aria-label="Cool">
+            <span class="emoji-icon">😎</span>
+            <span class="emoji-fallback">Cool</span>
+          </button>
+          <button class="emoji" data-mood="CONFUSED" aria-label="Förvirrad">
+            <span class="emoji-icon">🤔</span>
+            <span class="emoji-fallback">Förvirrad</span>
+          </button>
         </div>
       </section>
 
