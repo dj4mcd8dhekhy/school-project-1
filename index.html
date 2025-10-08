@@ -60,28 +60,25 @@
 
       <!-- Good weather - When the user should go outside -->
 
-      <section
-        class="weather-fallback hidden"
-        aria-live="polite"
-        aria-hidden="true"
-      >
+      <section class="weather-fallback hidden" aria-live="polite">
         <h2 class="visually-hidden">Väderrekommendation</h2>
         <p>
           Enligt prognosen är det fint väder de närmaste tre timmarna, gå ut och
           njut!
         </p>
-        <button class="get-movies-despite-good-weather">Ge filmförslag ändå</button>
+        <button
+          class="get-movies-despite-good-weather"
+          aria-label="Få filmförslag trots fint väder"
+        >
+          Ge filmförslag ändå
+        </button>
       </section>
 
       <!-- Bad weather - User chooses mood and gets movie suggestions -->
 
       <!-- Mood Section -->
-      <section
-        class="mood-container hidden"
-        aria-labelledby="mood-heading"
-        aria-hidden="true"
-      >
-        <h2 id="mood-heading">Välj ditt humör</h2>
+      <section class="mood-container hidden" aria-labelledby="mood-heading">
+        <h2 id="mood-heading">Välj emoji – få filmer som matchar din vibe</h2>
         <div id="emoji-container" role="group" aria-label="Humörval">
           <button class="emoji" data-mood="HAPPY" aria-label="Glad">
             <span class="emoji-icon">😂</span>
