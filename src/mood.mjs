@@ -24,6 +24,7 @@ class Mood {
         break;
       case "SAD":
         genres = this.MoodGenres.SAD;
+        break;
       case "SCARED":
         genres = this.MoodGenres.SCARED;
         break;

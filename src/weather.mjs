@@ -183,7 +183,7 @@ class Weather {
    */
   isWeatherBad() {
     // change the 7 to 1 if you need bad weather for testing
-    return this.#weatherSymbol.some((symbol) => symbol > 7);
+    return this.#weatherSymbol.some((symbol) => symbol > 1);
   }
 
   /**

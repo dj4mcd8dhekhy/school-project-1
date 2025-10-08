@@ -75,13 +75,16 @@ while (movieData.getMovieDataLength() < minimumMovieDataLength) {
 
 /** Mood/emoji setup */
 
-const mood = new Mood();
+let genres = [];
+const userMood = new Mood();
+let selectedMood;
+
 const emojis = document.querySelectorAll(".emoji");
 emojis.forEach((emoji) => {
     emoji.addEventListener("click", (event) => {
-        const selectedMood = event.target.getAttribute("data-mood");
+        selectedMood = event.currentTarget.getAttribute("data-mood");
         console.log("Selected mood:", selectedMood);
-        const genres = mood.getGenresFromMood(selectedMood);
+        genres = userMood.getGenresFromMood(selectedMood);
         console.log("Genres for mood:", genres);
     });
 });
@@ -90,10 +93,10 @@ emojis.forEach((emoji) => {
 
 /** First two movie suggestions */
 
-let movie1 = await getMovie(mood); // First movie suggestion for HTML output
-let movie2 = await getMovie(mood); // Second movie suggestion for HTML output
+let movie1 = await getMovie(userMood); // First movie suggestion for HTML output
+let movie2 = await getMovie(userMood); // Second movie suggestion for HTML output
 while (movie1.title === movie2.title) {
-    movie2 = await getMovie(mood);        // EDGE CASE: If the first movie is the same as the second, get a new movie.
+    movie2 = await getMovie(userMood);        // EDGE CASE: If the first movie is the same as the second, get a new movie.
 }
 
 // Uncomment to write movie data to file
@@ -113,8 +116,8 @@ const getMoviesBtn = document.querySelector(".get-movies-btn");
 
 getMoviesBtn.addEventListener("click", async () => {
   getMoviesBtn.classList.add("hidden");
-  movie1 = await getMovie(mood);
-  movie2 = await getMovie(mood);
+  movie1 = await getMovie(userMood);
+  movie2 = await getMovie(userMood);
   movieSuggestions.splice(0, 2, movie1, movie2);
   resetMovieCardInfo();
   populateMovieCards(movieSuggestions);
@@ -224,12 +227,12 @@ function fallbackLogic() {
  * @param {Mood} mood - Instance of the Mood class as input
  * @returns {Movie} - Instance of the Movie class
  */
-async function getMovie(mood) {
-  let genres = mood.getGenresFromMood(mood);
+async function getMovie() {
+  genres = userMood.getGenresFromMood(selectedMood);
   return await movieData.waitForData().then(() => {
     let randomMovie = getRandomizedMovie(genres);
     while (randomMovie === null) {
-      genres = mood.getGenresFromMood(mood);
+      genres = userMood.getGenresFromMood(selectedMood);
       randomMovie = getRandomizedMovie(genres);
     }
     console.log("Random movie:", randomMovie);
