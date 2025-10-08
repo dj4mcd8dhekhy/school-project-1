@@ -27,6 +27,7 @@
       <!-- Location selection, select or enter manually -->
       <div class="location-info" aria-labelledby="location-heading">
         <h2 id="location-heading">Plats</h2>
+        
         <label for="citySelect">Välj en stad:</label>
         <select id="citySelect">
           <option value="">-- Välj en stad --</option>
@@ -41,6 +42,7 @@
           <option value="Jonkoping">Jönköping</option>
           <option value="Norrkoping">Norrköping</option>
         </select>
+        
         <label for="manualLat">Latitud:</label>
         <input type="number" id="manualLat" placeholder="Latitud">
 
@@ -49,28 +51,43 @@
 
         <button id="setManual">Ange plats manuellt</button>
 
-        <p class="location-name">Latitud: 0, Longitud: 0</p>
-      </div>
-    </section>
+          <p class="location-name">Latitud: 0, Longitud: 0</p>
+        </div>
+      </section>
 
-    <!-- Good weather - When the user should go outside -->
+      <!-- Good weather - When the user should go outside -->
 
-    <section class="weather-fallback hidden" aria-live="polite" aria-hidden="true">
-      <h2 class="visually-hidden">Väderrekommendation</h2>
-      <p>Gå ut!</p>
-    </section>
-  
+      <section class="weather-fallback hidden" aria-live="polite" aria-hidden="true">
+        <h2 class="visually-hidden">Väderrekommendation</h2>
+        <p>Gå ut!</p>
+      </section>
+
       <!-- Bad weather - User chooses mood and gets movie suggestions -->
-  
+
       <!-- Mood Section -->
       <section class="mood-container hidden" aria-labelledby="mood-heading" aria-hidden="true">
         <h2 id="mood-heading">Välj ditt humör</h2>
         <div id="emoji-container" role="group" aria-label="Humörval">
-          <button class="emoji" data-mood="HAPPY" aria-label="Glad">😂</button>
-          <button class="emoji" data-mood="SAD" aria-label="Ledsen">😢</button>
-          <button class="emoji" data-mood="SCARED" aria-label="Rädd">😱</button>
-          <button class="emoji" data-mood="COOL" aria-label="Cool">😎</button>
-          <button class="emoji" data-mood="CONFUSED" aria-label="Förvirrad">🤔</button>
+          <button class="emoji" data-mood="HAPPY" aria-label="Glad">
+            <span class="emoji-icon">😂</span>
+            <span class="emoji-fallback">Glad</span>
+          </button>
+          <button class="emoji" data-mood="SAD" aria-label="Ledsen">
+            <span class="emoji-icon">😢</span>
+            <span class="emoji-fallback">Ledsen</span>
+          </button>
+          <button class="emoji" data-mood="SCARED" aria-label="Rädd">
+            <span class="emoji-icon">😱</span>
+            <span class="emoji-fallback">Rädd</span>
+          </button>
+          <button class="emoji" data-mood="COOL" aria-label="Cool">
+            <span class="emoji-icon">😎</span>
+            <span class="emoji-fallback">Cool</span>
+          </button>
+          <button class="emoji" data-mood="CONFUSED" aria-label="Förvirrad">
+            <span class="emoji-icon">🤔</span>
+            <span class="emoji-fallback">Förvirrad</span>
+          </button>
         </div>
       </section>
 

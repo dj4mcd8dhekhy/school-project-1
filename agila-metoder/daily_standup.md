@@ -62,7 +62,7 @@
 ## Måndag, 6 oktober, 9:00
 
 - Love: Gjorde färdigt css weather.
-- Kim: Granskade Edisons kod, ska jobba vidare med ny film knappen. 
+- Kim: Granskade Edisons kod, ska jobba vidare med ny film knappen.
 - Edison: Fixade buggen i OMDB API, John gick igenom koden med honom. Dokumenterade koden innan inlämning.
 - John: Satt med Edison för att försöka felsöka movie.mjs, gjorde några issues för att fixa css och språket på sidan.
 - Erik: Byggde om logiken för att hämta väderdatan, är i stort sett färdig med sin issue.
@@ -77,16 +77,10 @@
 
 ## (NÄSTA STANDUP) onsdag, 8 oktober, 08:30
 
-- Love: 
-- Kim: 
-- Edison: 
-- John: 
-- Erik: 
-
 ## (NÄSTA STANDUP ta bort den här parentesen) ###dag, # oktober, #:#
 
-- Love: 
-- Kim: 
-- Edison: 
-- John: 
-- Erik: 
+- Love:
+- Kim:
+- Edison:
+- John:
+- Erik:
