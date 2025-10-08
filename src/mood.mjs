@@ -1,27 +1,18 @@
-/**
- * Mood class handles user mood selection, timer functionality for automatic fallback,
- * and generates movie recommendations based on selected or randomly assigned moods.
- */
 class Mood {
-  /**
-   * Creates a Mood instance with movie genre mappings and timer configuration.
-   * @param {MovieData} movieData - Instance of MovieData class for accessing movie information
-   */
-  constructor(movieData) {
+  constructor() {
     // Defining movie genres associated with different moods
     const HAPPY = ["comedy", "animation", "adventure", "family", "musical"];
     const SAD = ["drama", "romance", "biography", "music"];
     const SCARED = ["horror", "thriller", "mystery", "crime"];
     const COOL = ["action", "sci-fi", "fantasy", "western", "sport"];
     const CONFUSED = [...HAPPY, ...SAD, ...SCARED, ...COOL];
-
     // Freezing the genres to prevent modification
     this.MoodGenres = Object.freeze({
       HAPPY,
       SAD,
       SCARED,
       COOL,
-      CONFUSED
+      CONFUSED,
     });
 
     this.movieData = movieData;
@@ -29,13 +20,7 @@ class Mood {
     this.TIMEOUT_MS = 60000; // 60 seconds
     this.timeOutCallBack = null;
   }
-
-  /**
-   * Gets movie genres associated with a specific mood.
-   * Returns two randomly selected genres from the mood's genre list.
-   * @param {string} mood - The mood string (HAPPY, SAD, SCARED, COOL, or CONFUSED)
-   * @returns {string[]} Array of two randomly selected genre strings
-   */
+  // Method to get movie genres based on mood
   getGenresFromMood(mood) {
     let genres = [];
 
@@ -201,5 +186,4 @@ class Mood {
     return [movie1, movie2];
   }
 }
-
 export default Mood;

@@ -1,7 +1,8 @@
 import { GeoLocation, getCityCoords } from "./geo-location.mjs";
 import Weather from "./weather.mjs";
 import Mood from "./mood.mjs";
-import MovieData from "./movie.mjs";
+import MovieData, { Movie } from "./movie.mjs";
+
 
 /** Initialization *************************************/
 
@@ -60,9 +61,13 @@ setTimeout(() => {
     console.log("Bad weather:", isWeatherBad);
 
     if (isWeatherBad) {
+      // Bad weather - show mood selector
+      moodContainer = document.querySelector(".mood-container");
       moodContainer.classList.remove("hidden");
       mood.startSelectionTimer(handleTimeout);
     } else {
+      // Good weather - show go outside message
+      weatherFallback = document.querySelector(".weather-fallback");
       weatherFallback.classList.remove("hidden");
     }
   }
@@ -119,7 +124,7 @@ getMoviesBtn.addEventListener("click", async () => {
   movieSuggestions.splice(0, 2, movie1, movie2);
   resetMovieCardInfo();
   populateMovieCards(movieSuggestions);
-
+  moodContainer = document.querySelector(".mood-container");
   moodContainer.classList.remove("hidden");
   mood.startSelectionTimer(handleTimeout);
 
@@ -150,7 +155,7 @@ function tryDropdownOrManual() {
     cacheLocation(manualLat, manualLon);
     weather = new Weather({
       latitude: Number(manualLat),
-      longitude: Number(manualLon)
+      longitude: Number(manualLon),
     });
     return;
   }
@@ -163,7 +168,7 @@ function tryDropdownOrManual() {
       cacheLocation(coords.latitude, coords.longitude);
       weather = new Weather({
         latitude: coords.latitude,
-        longitude: coords.longitude
+        longitude: coords.longitude,
       });
       return;
     }
@@ -180,7 +185,7 @@ function fallbackLogic() {
     displayLocation(cachedLat, cachedLon);
     weather = new Weather({
       latitude: cachedLat,
-      longitude: cachedLon
+      longitude: cachedLon,
     });
     return;
   }
@@ -203,12 +208,8 @@ function fallbackLogic() {
 
 /** UI helpers ******************************************/
 function resetMovieCardInfo() {
-  const movieCardInfoElements = document.querySelectorAll(
-    ".movie-card span:not(:empty)"
-  );
-  movieCardInfoElements.forEach((element) => {
-    element.textContent = "-";
-  });
+  const movieCardInfoElements = document.querySelectorAll(".movie-card span:not(:empty)");
+  movieCardInfoElements.forEach((element) => { element.textContent = "-"; });
 
   const moviePosterElements = document.querySelectorAll(".movie-poster");
   moviePosterElements.forEach((element) => {
@@ -238,17 +239,11 @@ function populateMovieCards(movieSuggestions) {
     element.textContent = movieSuggestions[index].genre;
   });
   posterElements.forEach((element, index) => {
-    element.src = movieSuggestions[index].poster;
-    element.onerror = () => {
-      element.src = FALLBACK_IMAGE;
-    };
+      element.src = movieSuggestions[index].poster;
+      element.onerror = () => { element.src = FALLBACK_IMAGE; };
   });
-  plotElements.forEach((element, index) => {
-    element.textContent = movieSuggestions[index].plot;
-  });
-  imdbRatingElements.forEach((element, index) => {
-    element.textContent = movieSuggestions[index].imdbRating;
-  });
+  plotElements.forEach((element, index) => { element.textContent = movieSuggestions[index].plot; });
+  imdbRatingElements.forEach((element, index) => { element.textContent = movieSuggestions[index].imdbRating; });
 
   const getMoviesBtn = document.querySelector(".get-movies-btn");
   getMoviesBtn.classList.remove("hidden");
