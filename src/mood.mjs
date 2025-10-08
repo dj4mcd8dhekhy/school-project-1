@@ -26,7 +26,7 @@ class Mood {
 
     this.movieData = movieData;
     this.selectionTimer = null;
-    this.TIMEOUT_MS = 60000; // 60 seconds (note: comments say 30 seconds)
+    this.TIMEOUT_MS = 60000; // 60 seconds
     this.timeOutCallBack = null;
   }
 
@@ -64,7 +64,7 @@ class Mood {
   }
 
   /**
-   * TIMER/FALLBACK: Starts a 30-second timer for mood selection.
+   * TIMER/FALLBACK: Starts a timer for mood selection.
    * If the user doesn't select an emoji within the timeout period,
    * the callback function is executed to generate random movies automatically.
    * @param {Function} onTimeOutCallBack - Callback function executed when timer expires (generates random movies)
@@ -162,6 +162,26 @@ class Mood {
   }
 
   /**
+   * Generates 2 movies based on the selected mood.
+   * Ensures the two movies are different.
+   * @param {string} selectedMood - The mood string selected by user
+   * @returns {Promise<Movie[]>} Promise resolving to array of 2 different Movie instances
+   */
+  async generateMoviesByMood(selectedMood) {
+    console.log(`🎬 Genererar 2 filmer baserat på humör: ${selectedMood}`);
+
+    const movie1 = await this.getMovieByMood(selectedMood);
+    let movie2 = await this.getMovieByMood(selectedMood);
+
+    // Säkerställ att filmerna inte är identiska
+    while (movie1.title === movie2.title) {
+      movie2 = await this.getMovieByMood(selectedMood);
+    }
+
+    return [movie1, movie2];
+  }
+
+  /**
    * FALLBACK/TIMER: Generates 2 random movies from all available genres.
    * Used when the timer expires without user mood selection.
    * Ensures the two movies are different.
@@ -181,3 +201,5 @@ class Mood {
     return [movie1, movie2];
   }
 }
+
+export default Mood;
