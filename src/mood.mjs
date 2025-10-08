@@ -1,5 +1,5 @@
 class Mood {
-  constructor() {
+  constructor(movieData) {
     // Defining movie genres associated with different moods
     const HAPPY = ["comedy", "animation", "adventure", "family", "musical"];
     const SAD = ["drama", "romance", "biography", "music"];
