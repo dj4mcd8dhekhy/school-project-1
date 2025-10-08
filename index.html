@@ -1,49 +1,55 @@
 <!doctype html>
 <html lang="sv">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style/style.css" />
-    <title>Mockbuster</title>
-  </head>
-  <body>
-    <main>
-      <section class="header-section">
-        <h1>Mockbuster</h1>
-      </section>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style/style.css">
+  <title>Mockbuster</title>
+  <meta name="description" content="Mockbuster – se väder, välj ditt humör och få filmförslag som matchar stämningen. En smart och rolig väderbaserad filmtips-app." />
+</head>
+<body>
+  <main>
+    <header class="header-section" aria-labelledby="page-title">
+      <h1 id="page-title">Mockbuster</h1>
+    </header>
 
-      <!-- Weather and Location Section -->
-      <section class="weather-card">
-        <!-- Displays current weather -->
-        <div class="weather-info">
-          <h2>Väder</h2>
-          <!--  Emoji will update through API   -->
-          <span class="weather-icon">🌤️</span>
-          <p class="temperature">Temperatur</p>
-          <p class="weather-description">Väderinformation</p>
-        </div>
+    <!-- Weather and Location Section -->
+    <section class="weather-card" aria-labelledby="weather-heading">
+      <!-- Displays current weather -->
+      <div class="weather-info">
+        <h2 id="weather-heading">Väder</h2>
+        <!--  Emoji will update through API   -->
+        <span class="weather-icon">🌤️</span>
+        <p class="temperature" aria-live="polite">Temperatur</p>
+        <p class="weather-description" aria-live="polite">Väderinformation</p>
+      </div>
 
-        <!-- Location selection, select or enter manually -->
-        <div class="location-info">
-          <h2>Plats</h2>
-          <label for="citySelect">Välj en stad:</label>
-          <select id="citySelect">
-            <option value="">-- Välj en stad --</option>
-            <option value="Stockholm">Stockholm</option>
-            <option value="Goteborg">Göteborg</option>
-            <option value="Malmo">Malmö</option>
-            <option value="Uppsala">Uppsala</option>
-            <option value="Vasteras">Västerås</option>
-            <option value="Orebro">Örebro</option>
-            <option value="Linkoping">Linköping</option>
-            <option value="Helsingborg">Helsingborg</option>
-            <option value="Jonkoping">Jönköping</option>
-            <option value="Norrkoping">Norrköping</option>
-          </select>
+      <!-- Location selection, select or enter manually -->
+      <div class="location-info" aria-labelledby="location-heading">
+        <h2 id="location-heading">Plats</h2>
+        
+        <label for="citySelect">Välj en stad:</label>
+        <select id="citySelect">
+          <option value="">-- Välj en stad --</option>
+          <option value="Stockholm">Stockholm</option>
+          <option value="Goteborg">Göteborg</option>
+          <option value="Malmo">Malmö</option>
+          <option value="Uppsala">Uppsala</option>
+          <option value="Vasteras">Västerås</option>
+          <option value="Orebro">Örebro</option>
+          <option value="Linkoping">Linköping</option>
+          <option value="Helsingborg">Helsingborg</option>
+          <option value="Jonkoping">Jönköping</option>
+          <option value="Norrkoping">Norrköping</option>
+        </select>
+        
+        <label for="manualLat">Latitud:</label>
+        <input type="number" id="manualLat" placeholder="Latitud">
 
-          <input type="number" id="manualLat" placeholder="Latitud" />
-          <input type="number" id="manualLon" placeholder="Longitud" />
-          <button id="setManual">Ange plats manuellt</button>
+        <label for="manualLon">Longitud:</label>
+        <input type="number" id="manualLon" placeholder="Longitud">
+
+        <button id="setManual">Ange plats manuellt</button>
 
           <p class="location-name">Latitud: 0, Longitud: 0</p>
         </div>
@@ -51,17 +57,17 @@
 
       <!-- Good weather - When the user should go outside -->
 
-      <section class="weather-fallback hidden">
-        <!-- Placeholder -->
+      <section class="weather-fallback hidden" aria-live="polite" aria-hidden="true">
+        <h2 class="visually-hidden">Väderrekommendation</h2>
         <p>Gå ut!</p>
       </section>
 
       <!-- Bad weather - User chooses mood and gets movie suggestions -->
 
       <!-- Mood Section -->
-      <section class="mood-container hidden">
-        <h2>Välj ditt humör</h2>
-        <div id="emoji-container">
+      <section class="mood-container hidden" aria-labelledby="mood-heading" aria-hidden="true">
+        <h2 id="mood-heading">Välj ditt humör</h2>
+        <div id="emoji-container" role="group" aria-label="Humörval">
           <button class="emoji" data-mood="HAPPY" aria-label="Glad">
             <span class="emoji-icon">😂</span>
             <span class="emoji-fallback">Glad</span>
@@ -86,29 +92,32 @@
       </section>
 
       <!-- Movie Section -->
-      <section class="movies-container">
-        <div class="movie-card">
-          <h2>Titel: <span class="movie-title"></span></h2>
-          <img src="" alt="Filmaffisch" class="movie-poster" />
+      <section class="movies-container" id="movie-list" aria-labelledby="movies-heading">
+      <h2 id="movies-heading" class="visually-hidden">Filmer</h2>
+        <article class="movie-card">
+          <h3>Titel: <span class="movie-title"></span></h3>
+          <img src="https://placehold.co/400x600.png" alt="Filmaffisch" class="movie-poster">
           <p>År: <span class="movie-year"></span></p>
           <p>Betyg: <span class="movie-rating"></span></p>
           <p>Genre: <span class="movie-genre"></span></p>
           <p>Runtime: <span class="movie-runtime"></span></p>
           <p>Plot: <span class="movie-plot"></span></p>
-        </div>
+        </article>
 
-        <div class="movie-card">
-          <h2>Titel: <span class="movie-title"></span></h2>
-          <img src="" alt="Filmaffisch" class="movie-poster" />
+        <article class="movie-card">
+          <h3>Titel: <span class="movie-title"></span></h3>
+          <img src="https://placehold.co/400x600.png" alt="Filmaffisch" class="movie-poster">
           <p>År: <span class="movie-year"></span></p>
           <p>Betyg: <span class="movie-rating"></span></p>
           <p>Genre: <span class="movie-genre"></span></p>
           <p>Runtime: <span class="movie-runtime"></span></p>
           <p>Plot: <span class="movie-plot"></span></p>
-        </div>
+        </article>
       </section>
 
-      <button class="get-movies-btn">Ge mig två nya förslag</button>
+      <button class="get-movies-btn" aria-controls="movie-list">
+        Ge mig två nya förslag
+      </button>
     </main>
     <script type="module" src="src/app.mjs"></script>
   </body>
