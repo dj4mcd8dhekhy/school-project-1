@@ -120,7 +120,7 @@ class Weather {
       month: "2-digit",
       day: "2-digit",
       hour: "2-digit",
-      minute: "2-digit"
+      minute: "2-digit",
     });
   }
 
@@ -165,7 +165,7 @@ class Weather {
 
     console.log("Random weather generated:", {
       symbols: this.#weatherSymbol,
-      temperatures: this.#weatherTemperature
+      temperatures: this.#weatherTemperature,
     });
   }
 
@@ -183,7 +183,7 @@ class Weather {
    */
   isWeatherBad() {
     // change the 7 to 1 if you need bad weather for testing
-    return this.#weatherSymbol.some((symbol) => symbol > 1);
+    return this.#weatherSymbol.some((symbol) => symbol > 7);
   }
 
   /**
@@ -230,7 +230,7 @@ class Weather {
       24: "🌨️",
       25: "❄️",
       26: "❄️",
-      27: "❄️"
+      27: "❄️",
     };
     return icons[symbolNumber] || "🌥️";
   }

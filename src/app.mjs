@@ -3,7 +3,6 @@ import Weather from "./weather.mjs";
 import Mood from "./mood.mjs";
 import MovieData, { Movie } from "./movie.mjs";
 
-
 /** Initialization *************************************/
 
 // Placeholder poster image URL
@@ -15,6 +14,12 @@ const manualLatInput = document.getElementById("manualLat");
 const manualLonInput = document.getElementById("manualLon");
 const setManualBtn = document.getElementById("setManual");
 const locationDisplay = document.querySelector(".location-name");
+const moviesContainer = document.querySelector(".movies-container");
+let moodContainer = document.querySelector(".mood-container");
+const weatherFallback = document.querySelector(".weather-fallback");
+const emojis = document.querySelectorAll(".emoji");
+const firstEmoji = moodContainer.querySelector(".emoji");
+let movieSuggestions = [];
 const geo = new GeoLocation();
 let weather; // Global variable for weather
 
@@ -48,10 +53,7 @@ while (movieData.getMovieDataLength() < minimumMovieDataLength) {
 
 /** Mood setup */
 const mood = new Mood(movieData);
-let moodContainer = document.querySelector(".mood-container");
-const weatherFallback = document.querySelector(".weather-fallback");
-const emojis = document.querySelectorAll(".emoji");
-let movieSuggestions = [];
+
 /** Mood setup END */
 
 /** Weather setup */
@@ -62,13 +64,11 @@ setTimeout(() => {
 
     if (isWeatherBad) {
       // Bad weather - show mood selector
-      moodContainer = document.querySelector(".mood-container");
-      moodContainer.classList.remove("hidden");
+      showSection(moodContainer);
       mood.startSelectionTimer(handleTimeout);
     } else {
       // Good weather - show go outside message
-      weatherFallback = document.querySelector(".weather-fallback");
-      weatherFallback.classList.remove("hidden");
+      showSection(weatherFallback);
     }
   }
 }, 1000);
@@ -83,13 +83,13 @@ async function handleTimeout() {
   resetMovieCardInfo();
   populateMovieCards(movieSuggestions);
 
-  moodContainer.classList.add("hidden");
+  hideSection(moodContainer);
 }
 
 /** Emoji click handler */
 emojis.forEach((emoji) => {
   emoji.addEventListener("click", async (event) => {
-    const selectedMood = event.target.getAttribute("data-mood");
+    const selectedMood = event.currentTarget.getAttribute("data-mood");
     console.log("Selected mood:", selectedMood);
 
     // Stoppa timer
@@ -103,32 +103,28 @@ emojis.forEach((emoji) => {
     populateMovieCards(movieSuggestions);
 
     // Dölj mood container
-    moodContainer.classList.add("hidden");
+    hideSection(moodContainer);
   });
 });
 /** Mood/emoji setup END */
 
+// Uncomment to write movie data to file
+//movieData.writeToFile();
+
+/** First two movie suggestions end */
+
 /** Get movies button setup */
-const getMoviesBtn = document.querySelector(".get-movies-btn");
+const getNewMoviesBtn = document.querySelector(".get-movies-btn");
 
-getMoviesBtn.addEventListener("click", async () => {
-  getMoviesBtn.classList.add("hidden");
-
-  const movie1 = await mood.getMovieByMood("CONFUSED");
-  let movie2 = await mood.getMovieByMood("CONFUSED");
-
-  while (movie1.title === movie2.title) {
-    movie2 = await mood.getMovieByMood("CONFUSED");
-  }
-
-  movieSuggestions.splice(0, 2, movie1, movie2);
-  resetMovieCardInfo();
-  populateMovieCards(movieSuggestions);
-  moodContainer = document.querySelector(".mood-container");
-  moodContainer.classList.remove("hidden");
+getNewMoviesBtn.addEventListener("click", async () => {
+  hideSection(getNewMoviesBtn);
+  hideSection(moviesContainer);
+  showSection(moodContainer, firstEmoji);
   mood.startSelectionTimer(handleTimeout);
 
-  console.log("Reset completed, mood container shown");
+  console.log(
+    "Movie cards and get new movies button are hidden, mood container shown"
+  );
 });
 /** Get movies button setup END */
 
@@ -207,9 +203,53 @@ function fallbackLogic() {
 }
 
 /** UI helpers ******************************************/
+/** UI visibility helpers ******************************************/
+
+/**
+ * Hides a given section safely, preventing focus and assistive tech warnings.
+ * @param {HTMLElement} element - The section element to hide.
+ */
+function hideSection(element) {
+  if (!element) return;
+
+  element.classList.add("hidden");
+  element.setAttribute("aria-hidden", "true");
+  element.inert = true; // gör den otillgänglig för fokus och skärmläsare
+
+  // Om något inuti hade fokus → flytta bort det
+  if (element.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
+
+  console.log(`🔒 Hid section: ${element.className}`);
+}
+
+/**
+ * Shows a given section and optionally moves focus to a child element.
+ * @param {HTMLElement} element - The section element to show.
+ * @param {HTMLElement} [focusTarget] - Optional element to focus when shown.
+ */
+function showSection(element, focusTarget) {
+  if (!element) return;
+
+  element.classList.remove("hidden");
+  element.removeAttribute("aria-hidden");
+  element.inert = false; // makes it active again
+
+  if (focusTarget) {
+    focusTarget.focus();
+  }
+
+  console.log(`👁️ Shown section: ${element.className}`);
+}
+
 function resetMovieCardInfo() {
-  const movieCardInfoElements = document.querySelectorAll(".movie-card span:not(:empty)");
-  movieCardInfoElements.forEach((element) => { element.textContent = "-"; });
+  const movieCardInfoElements = document.querySelectorAll(
+    ".movie-card span:not(:empty)"
+  );
+  movieCardInfoElements.forEach((element) => {
+    element.textContent = "-";
+  });
 
   const moviePosterElements = document.querySelectorAll(".movie-poster");
   moviePosterElements.forEach((element) => {
@@ -239,12 +279,28 @@ function populateMovieCards(movieSuggestions) {
     element.textContent = movieSuggestions[index].genre;
   });
   posterElements.forEach((element, index) => {
-      element.src = movieSuggestions[index].poster;
-      element.onerror = () => { element.src = FALLBACK_IMAGE; };
+    element.src = movieSuggestions[index].poster;
+    element.onerror = () => {
+      element.src = FALLBACK_IMAGE;
+    };
   });
-  plotElements.forEach((element, index) => { element.textContent = movieSuggestions[index].plot; });
-  imdbRatingElements.forEach((element, index) => { element.textContent = movieSuggestions[index].imdbRating; });
-
-  const getMoviesBtn = document.querySelector(".get-movies-btn");
-  getMoviesBtn.classList.remove("hidden");
+  plotElements.forEach((element, index) => {
+    element.textContent = movieSuggestions[index].plot;
+  });
+  imdbRatingElements.forEach((element, index) => {
+    element.textContent = movieSuggestions[index].imdbRating;
+  });
+  showSection(moviesContainer);
+  showSection(getNewMoviesBtn);
+  hideSection(moodContainer);
 }
+
+const getMoviesDespiteGoodWeatherBtn = document.querySelector(
+  ".get-movies-despite-good-weather"
+);
+getMoviesDespiteGoodWeatherBtn.addEventListener("click", async () => {
+  firstEmoji.focus();
+  hideSection(weatherFallback);
+  showSection(moodContainer, firstEmoji);
+  mood.startSelectionTimer(handleTimeout);
+});

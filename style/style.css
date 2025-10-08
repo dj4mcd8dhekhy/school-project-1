@@ -37,24 +37,24 @@ main {
   white-space: nowrap;
 }
 
-img[src="https://placehold.co/400x600.png"] {
+img[src="https://placehold.co/400x600.png"]
+{
   display: none;
 }
 
 h1 {
   /* Responsive size */
   font-size: clamp(2.5rem, 8vw, 6rem);
-  
+
   /* Weather-themed gradient border */
   --bg-color: black; /* background behind title */
   --colors: #1e90ff, #ffffff, #ff4500, #1e90ff; /* blue sky → white cloud → orange sunset → back to blue */
   --start-angle: -90deg;
-  
+
   border: 6px solid transparent;
   border-radius: 12px;
   padding: 0.5rem clamp(1rem, 5vw, 3rem);
-  background:
-    linear-gradient(var(--bg-color) 0 0) padding-box,
+  background: linear-gradient(var(--bg-color) 0 0) padding-box,
     conic-gradient(from var(--start-angle), var(--colors)) border-box;
 
   color: #fff;
@@ -78,7 +78,6 @@ h1 {
   border-radius: 0.75rem;
   box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.5);
   padding: 1rem;
-
 }
 
 .movie-card h3,
@@ -96,9 +95,8 @@ h1 {
 }
 
 .mood-container h2 {
-    font-size: 3rem;
+  font-size: 3rem;
 }
-
 
 #emoji-container {
   display: flex;
@@ -281,6 +279,8 @@ button:focus-visible {
 .weather-fallback {
   grid-column: 1 / -1;
   text-align: center;
+  display: grid;
+  justify-items: center;
   font-size: 2rem;
   margin-top: 2rem;
 }
