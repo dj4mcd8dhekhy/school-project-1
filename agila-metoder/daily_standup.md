@@ -77,12 +77,6 @@
 
 ## (NÄSTA STANDUP) onsdag, 8 oktober, 08:30
 
-- Love: Höll på med accessibility och access, inte mycket kvar. Tar en ny issue och jobbar på idag.
-- Kim: Gjorde färdigt SMHI-licensen och sitter och fixar ihop en snygg readme-filen.
-- Edison: Satt med fallback-logiken och upptäckte att mycket av Eriks uppgift (offline mode) löstes med samma logik som Edison implementerat. Han stötte på ett bugg med en infinite loop men löste det efter en stund.
-- John: Gjorde fill-movie cards och kopplade ihop logik samt ändrade CSS för texten i movie-cards. Han stötte på ett problem med logiken för att fylla movie cards men löste det efter en stund.
-- Erik: Gjorde klart connect weather and location. Började senare på dagen jobba med offline mode och kom en bit innan Edison hörde av sig och berättade att mycket i offline-mode redan är löst via hans uppgift. Erik tog över resterande uppgifter i "Fallback logic 3" och delade upp i mindre issues. Jobbar nu på "JS timer if user does not choose emoji".
-
 ## (NÄSTA STANDUP ta bort den här parentesen) ###dag, # oktober, #:#
 
 - Love:
