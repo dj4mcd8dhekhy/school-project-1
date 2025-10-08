@@ -48,7 +48,7 @@ while (movieData.getMovieDataLength() < minimumMovieDataLength) {
 
 /** Mood setup */
 const mood = new Mood(movieData);
-const moodContainer = document.querySelector(".mood-container");
+let moodContainer = document.querySelector(".mood-container");
 const weatherFallback = document.querySelector(".weather-fallback");
 const emojis = document.querySelectorAll(".emoji");
 let movieSuggestions = [];
