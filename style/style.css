@@ -6,9 +6,10 @@
 
 body {
   background-color: #000000;
-  font-size: 3rem;
+  font-size: 1rem;
   color: rgb(255, 255, 255);
   margin: 3rem;
+  line-height: 1.5;
 }
 main {
   display: grid;
@@ -22,6 +23,22 @@ main {
 .movies-container,
 .get-movies-btn {
   grid-column: 1 / -1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+img[src="https://placehold.co/400x600.png"] {
+  display: none;
 }
 
 h1 {
@@ -59,25 +76,29 @@ h1 {
   width: 25rem;
   background-color: gray;
   border-radius: 0.75rem;
-  box-shadow: 0.25rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.5);
   padding: 1rem;
 
-  h2, img, p {
-    font-size: clamp(1rem, 4vw, 2rem);
-    
-    /* Plot element */
-    &:is(p):has(.movie-plot) {
-      font-size: clamp(1rem, 3vw, 2rem);
-    }
-  }
+}
+
+.movie-card h3,
+.movie-card img,
+.movie-card p {
+  font-size: clamp(1rem, 4vw, 2rem);
+}
+
+.movie-card p.movie-plot {
+  font-size: clamp(1rem, 3vw, 2rem);
 }
 
 .mood-container {
   text-align: center;
-  h2 {
-    font-size: 3rem;
-  }
 }
+
+.mood-container h2 {
+    font-size: 3rem;
+}
+
 
 #emoji-container {
   display: flex;
@@ -119,7 +140,14 @@ button {
   margin-top: 2rem;
 }
 
-button:hover {
+button:focus-visible,
+.emoji:focus-visible {
+  outline: 3px solid #1e90ff;
+  outline-offset: 3px;
+}
+
+button:hover,
+button:focus-visible {
   transform: scale(1.2);
 }
 

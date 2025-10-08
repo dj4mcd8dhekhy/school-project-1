@@ -148,12 +148,6 @@ function cacheLocation(lat, lon) {
   localStorage.setItem("cachedLon", String(lon));
 }
 
-/* Get fallback coordinates for a city */
-function fallbackCityCoords(cityName) {
-  const coords = getCityCoords(cityName);
-  if (coords) return { latitude: coords.latitude, longitude: coords.longitude };
-  return { latitude: 59.33, longitude: 18.07 }; // default fallback to Stockholm
-}
 
 /* --- Manual input overrides dropdown --- */
 function tryDropdownOrManual() {
@@ -277,7 +271,7 @@ function resetMovieCardInfo() {
   movieCardInfoElements.forEach((element) => { element.textContent = "-"; });
 
   const moviePosterElements = document.querySelectorAll(".movie-poster");
-  moviePosterElements.forEach((element) => { element.src = ""; });
+  moviePosterElements.forEach((element) => { element.src = FALLBACK_IMAGE; });
 }
 
 
