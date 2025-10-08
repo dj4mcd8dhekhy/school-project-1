@@ -99,17 +99,34 @@ async function handleTimeout() {
   moodContainer.classList.add("hidden");
 }
 
-/** Emoji click handlers */
+/** Initial movie data setup END */
+
+/** Mood/emoji setup */
+
+let genres = [];
+const userMood = new Mood();
+let selectedMood;
+
+const emojis = document.querySelectorAll(".emoji");
 emojis.forEach((emoji) => {
-  emoji.addEventListener("click", async (event) => {
-    // Stoppa timern när användaren klickar på en emoji
-    mood.stopSelectionTimer();
+    emoji.addEventListener("click", (event) => {
+        selectedMood = event.currentTarget.getAttribute("data-mood");
+        console.log("Selected mood:", selectedMood);
+        genres = userMood.getGenresFromMood(selectedMood);
+        console.log("Genres for mood:", genres);
+    });
+});
+
+/** Mood/emoji setup END */
 
     const selectedMood = event.target.getAttribute("data-mood");
     console.log("Selected mood:", selectedMood);
 
-    // Generera filmer baserat på vald mood via Mood-klassen
-    movieSuggestions = await mood.generateMoviesByMood(selectedMood);
+let movie1 = await getMovie(userMood); // First movie suggestion for HTML output
+let movie2 = await getMovie(userMood); // Second movie suggestion for HTML output
+while (movie1.title === movie2.title) {
+    movie2 = await getMovie(userMood);        // EDGE CASE: If the first movie is the same as the second, get a new movie.
+}
 
     // Visa filmerna
     resetMovieCardInfo();
@@ -131,10 +148,9 @@ const getMoviesBtn = document.querySelector(".get-movies-btn");
 
 getMoviesBtn.addEventListener("click", async () => {
   getMoviesBtn.classList.add("hidden");
-
-  // Generera nya slumpmässiga filmer
-  movieSuggestions = await mood.generateRandomMovies();
-
+  movie1 = await getMovie(userMood);
+  movie2 = await getMovie(userMood);
+  movieSuggestions.splice(0, 2, movie1, movie2);
   resetMovieCardInfo();
   populateMovieCards(movieSuggestions);
 
@@ -167,12 +183,6 @@ function cacheLocation(lat, lon) {
   localStorage.setItem("cachedLon", String(lon));
 }
 
-/* Get fallback coordinates for a city */
-function fallbackCityCoords(cityName) {
-  const coords = getCityCoords(cityName);
-  if (coords) return { latitude: coords.latitude, longitude: coords.longitude };
-  return { latitude: 59.33, longitude: 18.07 }; // default fallback to Stockholm
-}
 
 /* --- Manual input overrides dropdown --- */
 function tryDropdownOrManual() {
@@ -238,6 +248,50 @@ function fallbackLogic() {
 
 /* End weather fallback logic */
 
+
+
+
+
+/* MovieData and Movie */
+
+/** Get a random movie based on the user's mood. Set a movie class instance with this function.
+ * @param {Mood} mood - Instance of the Mood class as input
+ * @returns {Movie} - Instance of the Movie class
+ */
+async function getMovie() {
+  genres = userMood.getGenresFromMood(selectedMood);
+  return await movieData.waitForData().then(() => {
+    let randomMovie = getRandomizedMovie(genres);
+    while (randomMovie === null) {
+      genres = userMood.getGenresFromMood(selectedMood);
+      randomMovie = getRandomizedMovie(genres);
+    }
+    console.log("Random movie:", randomMovie);
+    return new Movie(
+      randomMovie.title,
+      randomMovie.year,
+      randomMovie.runtime,
+      randomMovie.genre,
+      randomMovie.poster,
+      randomMovie.plot,
+      randomMovie.imdbRating
+    );
+  });
+}
+
+/** Get a random movie data based on the user's mood.
+ * @param {Array} genres - Array of genres
+ * @returns {Movie} - Instance of the Movie class
+ */
+function getRandomizedMovie(genres) {
+  return movieData.getRandomizedMovie(
+    genres[Math.floor(Math.random() * genres.length)]
+  );
+}
+
+/* End MovieData and Movie */
+
+
 /** Clears movie card info by replacing with a dash (-).
  *
  *  This is to prevent a card from being hidden by CSS,
@@ -255,9 +309,7 @@ function resetMovieCardInfo() {
   });
 
   const moviePosterElements = document.querySelectorAll(".movie-poster");
-  moviePosterElements.forEach((element) => {
-    element.src = "";
-  });
+  moviePosterElements.forEach((element) => { element.src = FALLBACK_IMAGE; });
 }
 
 /** Populates movie cards with info from an array with two objects
