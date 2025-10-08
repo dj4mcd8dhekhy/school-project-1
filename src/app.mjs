@@ -5,67 +5,43 @@ import MovieData, { Movie } from "./movie.mjs";
 
 /** Initialization *************************************/
 
-// Placeholder poster image URL, use this if the movie suggestion has no working image url.
+// Placeholder poster image URL
 const FALLBACK_IMAGE = "https://placehold.co/400x600.png";
 
 /** Geolocation setup */
-
-/* Start weather fallback logic */
 const citySelect = document.getElementById("citySelect");
 const manualLatInput = document.getElementById("manualLat");
 const manualLonInput = document.getElementById("manualLon");
 const setManualBtn = document.getElementById("setManual");
 const locationDisplay = document.querySelector(".location-name");
 const moviesContainer = document.querySelector(".movies-container");
-const movieSuggestions = []; // Stores suggestions
+let moodContainer = document.querySelector(".mood-container");
+const weatherFallback = document.querySelector(".weather-fallback");
+const emojis = document.querySelectorAll(".emoji");
+const firstEmoji = moodContainer.querySelector(".emoji");
+let movieSuggestions = [];
 const geo = new GeoLocation();
 let weather; // Global variable for weather
 
-/* Event listeners */
 citySelect.addEventListener("change", tryDropdownOrManual);
 setManualBtn.addEventListener("click", tryDropdownOrManual);
 
-/* Clear old cached location for testing remove when finished */
+// Clear cached location (for testing)
 localStorage.removeItem("cachedLat");
 localStorage.removeItem("cachedLon");
 
-/* Run fallback logic on page load */
+// Run fallback logic on page load
 fallbackLogic();
-
 /** Geolocation setup END */
 
-/** Weather setup */
-
-/* Check weather and show appropriate section */
-setTimeout(() => {
-  if (weather) {
-    const isWeatherBad = weather.isWeatherBad();
-    console.log("Bad weather:", isWeatherBad);
-
-    if (isWeatherBad) {
-      // Bad weather - show mood selector
-      const moodContainer = document.querySelector(".mood-container");
-      moodContainer.classList.remove("hidden");
-    } else {
-      // Good weather - show go outside message
-      const weatherFallback = document.querySelector(".weather-fallback");
-      weatherFallback.classList.remove("hidden");
-    }
-  }
-}, 1000);
-
-/** Weather setup END */
-
 /** Initial movie data setup */
-
-// Only instantiate the MovieData class once, it's a singleton class. (not sure how to specifically declare a singleton in vanilla JS)
 const movieData = new MovieData();
-const minimumMovieDataLength = 30; // 30 movies seems to be a good number for the best variety of movies. Without impacting performance.
+const minimumMovieDataLength = 30;
 
-// wait for the data to be ready
+// Wait for the data to be ready
 await movieData.waitForData();
 
-// fetch more movies if needed
+// Fetch more movies if needed
 while (movieData.getMovieDataLength() < minimumMovieDataLength) {
   console.log(
     `Current movie count: ${movieData.getMovieDataLength()}, fetching more...`
@@ -73,32 +49,63 @@ while (movieData.getMovieDataLength() < minimumMovieDataLength) {
   await movieData.fetchMovies();
   await movieData.waitForData();
 }
-
 /** Initial movie data setup END */
 
-/** Mood/emoji setup */
+/** Mood setup */
+const mood = new Mood(movieData);
 
-let genres = [];
-const userMood = new Mood();
-let selectedMood;
+/** Mood setup END */
 
-const emojis = document.querySelectorAll(".emoji");
+/** Weather setup */
+setTimeout(() => {
+  if (weather) {
+    const isWeatherBad = weather.isWeatherBad();
+    console.log("Bad weather:", isWeatherBad);
+
+    if (isWeatherBad) {
+      // Bad weather - show mood selector
+      showSection(moodContainer);
+      mood.startSelectionTimer(handleTimeout);
+    } else {
+      // Good weather - show go outside message
+      showSection(weatherFallback);
+    }
+  }
+}, 1000);
+/** Weather setup END */
+
+/** Timeout handler */
+async function handleTimeout() {
+  console.log("🎬 Timeout - genererar slumpmässiga filmer...");
+
+  movieSuggestions = await mood.generateRandomMovies();
+
+  resetMovieCardInfo();
+  populateMovieCards(movieSuggestions);
+
+  hideSection(moodContainer);
+}
+
+/** Emoji click handler */
 emojis.forEach((emoji) => {
   emoji.addEventListener("click", async (event) => {
-    selectedMood = event.currentTarget.getAttribute("data-mood");
+    const selectedMood = event.currentTarget.getAttribute("data-mood");
     console.log("Selected mood:", selectedMood);
-    genres = userMood.getGenresFromMood(selectedMood);
-    console.log("Genres for mood:", genres);
-    const movie1 = await getMovie(userMood); // First movie suggestion for HTML output
-    let movie2 = await getMovie(userMood); // Second movie suggestion for HTML output
-    while (movie1.title === movie2.title) {
-      movie2 = await getMovie(userMood); // EDGE CASE: If the first movie is the same as the second, get a new movie.
-    }
-    movieSuggestions.splice(0, 2, movie1, movie2);
+
+    // Stoppa timer
+    mood.stopSelectionTimer();
+
+    // Hämta filmer baserat på valt humör
+    movieSuggestions = await mood.generateMoviesByMood(selectedMood);
+
+    // Visa filmer
+    resetMovieCardInfo();
     populateMovieCards(movieSuggestions);
+
+    // Dölj mood container
+    hideSection(moodContainer);
   });
 });
-
 /** Mood/emoji setup END */
 
 // Uncomment to write movie data to file
@@ -107,33 +114,21 @@ emojis.forEach((emoji) => {
 /** First two movie suggestions end */
 
 /** Get movies button setup */
+const getNewMoviesBtn = document.querySelector(".get-movies-btn");
 
-// Button to remove all renderd movies and show mood container again
+getNewMoviesBtn.addEventListener("click", async () => {
+  hideSection(getNewMoviesBtn);
+  hideSection(moviesContainer);
+  showSection(moodContainer, firstEmoji);
+  mood.startSelectionTimer(handleTimeout);
 
-// Connecting button to fetch and display new movies
-const getMoviesBtn = document.querySelector(".get-movies-btn");
-
-getMoviesBtn.addEventListener("click", async () => {
-  getMoviesBtn.classList.add("hidden");
-  moviesContainer.classList.add("hidden");
-  resetMovieCardInfo();
-
-  const moodContainer = document.querySelector(".mood-container");
-  moodContainer.classList.remove("hidden");
-  console.log("Reset completed, mood container shown");
+  console.log(
+    "Movie cards and get new movies button are hidden, mood container shown"
+  );
 });
-
 /** Get movies button setup END */
 
-/** Initialization END *********************************/
-
-/** Running application */
-
-// Nothin here for now, this section might not be needed
-
 /** Functions ******************************************/
-
-/* Function to display location */
 function displayLocation(lat, lon) {
   lat = Number(lat);
   lon = Number(lon);
@@ -142,13 +137,11 @@ function displayLocation(lat, lon) {
   )}, Longitude: ${lon.toFixed(4)}`;
 }
 
-/* Save to localStorage */
 function cacheLocation(lat, lon) {
   localStorage.setItem("cachedLat", String(lat));
   localStorage.setItem("cachedLon", String(lon));
 }
 
-/* --- Manual input overrides dropdown --- */
 function tryDropdownOrManual() {
   const manualLat = manualLatInput.value;
   const manualLon = manualLonInput.value;
@@ -180,7 +173,6 @@ function tryDropdownOrManual() {
   locationDisplay.textContent = "Please select a city or enter coordinates.";
 }
 
-/* --- Main fallback logic --- */
 function fallbackLogic() {
   const cachedLat = parseFloat(localStorage.getItem("cachedLat"));
   const cachedLon = parseFloat(localStorage.getItem("cachedLon"));
@@ -210,55 +202,47 @@ function fallbackLogic() {
   );
 }
 
-/* End weather fallback logic */
+/** UI helpers ******************************************/
+/** UI visibility helpers ******************************************/
 
-/* MovieData and Movie */
-
-/** Get a random movie based on the user's mood. Set a movie class instance with this function.
- * @param {Mood} mood - Instance of the Mood class as input
- * @returns {Movie} - Instance of the Movie class
+/**
+ * Hides a given section safely, preventing focus and assistive tech warnings.
+ * @param {HTMLElement} element - The section element to hide.
  */
-async function getMovie() {
-  genres = userMood.getGenresFromMood(selectedMood);
-  return await movieData.waitForData().then(() => {
-    let randomMovie = getRandomizedMovie(genres);
-    while (randomMovie === null) {
-      genres = userMood.getGenresFromMood(selectedMood);
-      randomMovie = getRandomizedMovie(genres);
-    }
-    console.log("Random movie:", randomMovie);
-    return new Movie(
-      randomMovie.title,
-      randomMovie.year,
-      randomMovie.runtime,
-      randomMovie.genre,
-      randomMovie.poster,
-      randomMovie.plot,
-      randomMovie.imdbRating
-    );
-  });
+function hideSection(element) {
+  if (!element) return;
+
+  element.classList.add("hidden");
+  element.setAttribute("aria-hidden", "true");
+  element.inert = true; // gör den otillgänglig för fokus och skärmläsare
+
+  // Om något inuti hade fokus → flytta bort det
+  if (element.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
+
+  console.log(`🔒 Hid section: ${element.className}`);
 }
 
-/** Get a random movie data based on the user's mood.
- * @param {Array} genres - Array of genres
- * @returns {Movie} - Instance of the Movie class
+/**
+ * Shows a given section and optionally moves focus to a child element.
+ * @param {HTMLElement} element - The section element to show.
+ * @param {HTMLElement} [focusTarget] - Optional element to focus when shown.
  */
-function getRandomizedMovie(genres) {
-  return movieData.getRandomizedMovie(
-    genres[Math.floor(Math.random() * genres.length)]
-  );
+function showSection(element, focusTarget) {
+  if (!element) return;
+
+  element.classList.remove("hidden");
+  element.removeAttribute("aria-hidden");
+  element.inert = false; // makes it active again
+
+  if (focusTarget) {
+    focusTarget.focus();
+  }
+
+  console.log(`👁️ Shown section: ${element.className}`);
 }
 
-/* End MovieData and Movie */
-
-/** Clears movie card info by replacing with a dash (-).
- *
- *  This is to prevent a card from being hidden by CSS,
- *  which is the case when the page has loaded and no script to
- *  fetch movie data has been run yet.
- *
- *  First it goes through all ´span´ elements, and then the posters/images.
- */
 function resetMovieCardInfo() {
   const movieCardInfoElements = document.querySelectorAll(
     ".movie-card span:not(:empty)"
@@ -273,11 +257,7 @@ function resetMovieCardInfo() {
   });
 }
 
-/** Populates movie cards with info from an array with two objects
- * @param {Object[]} movieSuggestions - Array with 2 objects
- *   */
 function populateMovieCards(movieSuggestions) {
-  /** Get each pair of info element */
   const titleElements = document.querySelectorAll(".movie-title");
   const yearElements = document.querySelectorAll(".movie-year");
   const runtimeElements = document.querySelectorAll(".movie-runtime");
@@ -286,7 +266,6 @@ function populateMovieCards(movieSuggestions) {
   const plotElements = document.querySelectorAll(".movie-plot");
   const imdbRatingElements = document.querySelectorAll(".movie-rating");
 
-  /** Go through each pair of elements and set their content */
   titleElements.forEach((element, index) => {
     element.textContent = movieSuggestions[index].title;
   });
@@ -311,17 +290,17 @@ function populateMovieCards(movieSuggestions) {
   imdbRatingElements.forEach((element, index) => {
     element.textContent = movieSuggestions[index].imdbRating;
   });
-  moviesContainer.classList.remove("hidden");
-  const getMoviesBtn = document.querySelector(".get-movies-btn");
-  getMoviesBtn.classList.remove("hidden");
+  showSection(moviesContainer);
+  showSection(getNewMoviesBtn);
+  hideSection(moodContainer);
 }
 
 const getMoviesDespiteGoodWeatherBtn = document.querySelector(
   ".get-movies-despite-good-weather"
 );
 getMoviesDespiteGoodWeatherBtn.addEventListener("click", async () => {
-  const moodContainer = document.querySelector(".mood-container");
-  moodContainer.classList.remove("hidden");
-  const weatherFallback = document.querySelector(".weather-fallback");
-  weatherFallback.classList.add("hidden");
+  firstEmoji.focus();
+  hideSection(weatherFallback);
+  showSection(moodContainer, firstEmoji);
+  mood.startSelectionTimer(handleTimeout);
 });

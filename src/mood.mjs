@@ -1,5 +1,5 @@
 class Mood {
-  constructor() {
+  constructor(movieData) {
     // Defining movie genres associated with different moods
     const HAPPY = ["comedy", "animation", "adventure", "family", "musical"];
     const SAD = ["drama", "romance", "biography", "music"];
@@ -14,10 +14,16 @@ class Mood {
       COOL,
       CONFUSED,
     });
+
+    this.movieData = movieData;
+    this.selectionTimer = null;
+    this.TIMEOUT_MS = 60000; // 60 seconds
+    this.timeOutCallBack = null;
   }
   // Method to get movie genres based on mood
   getGenresFromMood(mood) {
     let genres = [];
+
     switch (mood) {
       case "HAPPY":
         genres = this.MoodGenres.HAPPY;
@@ -32,12 +38,152 @@ class Mood {
         genres = this.MoodGenres.COOL;
         break;
       case "CONFUSED":
-      default:
         genres = this.MoodGenres.CONFUSED;
         break;
+      default:
+        genres = this.MoodGenres.CONFUSED;
     }
+
     // Randomly select two genres from the list
     return genres.sort(() => 0.5 - Math.random()).slice(0, 2);
+  }
+
+  /**
+   * TIMER/FALLBACK: Starts a timer for mood selection.
+   * If the user doesn't select an emoji within the timeout period,
+   * the callback function is executed to generate random movies automatically.
+   * @param {Function} onTimeOutCallBack - Callback function executed when timer expires (generates random movies)
+   */
+  startSelectionTimer(onTimeOutCallBack) {
+    this.timeOutCallBack = onTimeOutCallBack;
+    this.selectionTimer = setTimeout(() => {
+      console.log(
+        "⏱️ Mood selection timeout - ingen emoji vald inom",
+        this.TIMEOUT_MS / 1000,
+        "sekunder"
+      );
+      if (this.timeOutCallBack) {
+        this.timeOutCallBack();
+      }
+    }, this.TIMEOUT_MS);
+
+    console.log(
+      "⏱️ Timer startad - användaren har",
+      this.TIMEOUT_MS / 1000,
+      "sekunder att välja"
+    );
+  }
+
+  /**
+   * TIMER: Stops the mood selection timer when user clicks on an emoji icon.
+   * Prevents the automatic fallback to random movies.
+   */
+  stopSelectionTimer() {
+    if (this.selectionTimer) {
+      clearTimeout(this.selectionTimer);
+      this.selectionTimer = null;
+      console.log("⏱️ Timer stoppad - användaren valde emoji i tid");
+    }
+  }
+
+  /**
+   * FALLBACK: Selects a random mood from available options (HAPPY, SAD, SCARED, COOL).
+   * Used as fallback when timer expires without user interaction.
+   * @returns {string[]} Array of two randomly selected genres from the random mood
+   */
+  getRandomGenre() {
+    const allMoods = ["HAPPY", "SAD", "SCARED", "COOL"];
+    const randomMood = allMoods[Math.floor(Math.random() * allMoods.length)];
+    console.log("🎲 Random mood vald:", randomMood);
+
+    // Use randomMood as parameter
+    return this.getGenresFromMood(randomMood);
+  }
+
+  /**
+   * Gets a random movie from the movie data based on provided genres.
+   * @param {string[]} genres - Array of genre strings to select from
+   * @returns {Object} Random movie object matching one of the provided genres
+   * @private
+   */
+  getRandomizedMovie(genres) {
+    return this.movieData.getRandomizedMovie(
+      genres[Math.floor(Math.random() * genres.length)]
+    );
+  }
+
+  /**
+   * Generates a random movie instance based on a specified mood.
+   * Retries if no movie is found for the selected genres.
+   * @param {string} moodString - The mood string (HAPPY, SAD, SCARED, COOL, CONFUSED)
+   * @returns {Promise<Movie>} Promise resolving to a Movie instance
+   * @private
+   */
+  async getMovieByMood(moodString) {
+    const genres = this.getGenresFromMood(moodString);
+    await this.movieData.waitForData();
+
+    let randomMovie = this.getRandomizedMovie(genres);
+
+    while (randomMovie === null) {
+      const newGenres = this.getGenresFromMood(moodString);
+      randomMovie = this.getRandomizedMovie(newGenres);
+    }
+
+    console.log("Random movie:", randomMovie);
+
+    // Dynamic import of movie.mjs
+    const { Movie } = await import("./movie.mjs");
+
+    return new Movie(
+      randomMovie.title,
+      randomMovie.year,
+      randomMovie.runtime,
+      randomMovie.genre,
+      randomMovie.poster,
+      randomMovie.plot,
+      randomMovie.imdbRating
+    );
+  }
+
+  /**
+   * Generates 2 movies based on the selected mood.
+   * Ensures the two movies are different.
+   * @param {string} selectedMood - The mood string selected by user
+   * @returns {Promise<Movie[]>} Promise resolving to array of 2 different Movie instances
+   */
+  async generateMoviesByMood(selectedMood) {
+    console.log(`🎬 Genererar 2 filmer baserat på humör: ${selectedMood}`);
+
+    const movie1 = await this.getMovieByMood(selectedMood);
+    let movie2 = await this.getMovieByMood(selectedMood);
+
+    // Säkerställ att filmerna inte är identiska
+    while (movie1.title === movie2.title) {
+      movie2 = await this.getMovieByMood(selectedMood);
+    }
+
+    return [movie1, movie2];
+  }
+
+  /**
+   * FALLBACK/TIMER: Generates 2 random movies from all available genres.
+   * Used when the timer expires without user mood selection.
+   * Ensures the two movies are different.
+   * @returns {Promise<Movie[]>} Promise resolving to array of 2 different Movie instances
+   */
+  async generateRandomMovies() {
+    console.log("🎬 Genererar 2 slumpmässiga filmer...");
+
+    const movie1 = await this.getMovieByMood("CONFUSED");
+    let movie2 = await this.getMovieByMood("CONFUSED");
+
+    // Säkerställ att filmerna inte är identiska
+    while (movie1.title === movie2.title) {
+      movie2 = await this.getMovieByMood("CONFUSED");
+    }
+
+    return [movie1, movie2];
   }
 }
 export default Mood;
