@@ -71,7 +71,7 @@ All CSS har granskats med W3C CSS Validator. Inga allvarliga fel hittades. W3C C
   <img src="./Misc/W3C_CSS.png" alt="Skärmbild av CSS-validering" width="70%">
 </p>
 
-> 💬 *Felet gäller styling av header border och påverkar inte sidans funktionalitet.*
+> 💬 _Felet gäller styling av header border och påverkar inte sidans funktionalitet._
 
 ---
 
@@ -89,8 +89,9 @@ Lighthouse Resultatet ([Lighthouse_report.pdf](./Misc/Lighthouse_report.pdf))
 ### 🧠 Sammanfattning
 
 Validerings- och tillgänglighetstesterna visar att projektet:
-- Följer HTML5 och CSS-standarder  
-- Uppfyller WCAG 2.1 AA-nivå för tillgänglighet  
+
+- Följer HTML5 och CSS-standarder
+- Uppfyller WCAG 2.1 AA-nivå för tillgänglighet
 - Är användbart för både tangentbords- och skärmläsaranvändare
 
 Projektet uppfyller därmed kraven för **ren kod, god semantik och hög tillgänglighet**.
@@ -98,7 +99,7 @@ Projektet uppfyller därmed kraven för **ren kod, god semantik och hög tillgä
 ## 👩‍💻 Deltagare
 
 | Namn              | Roll       | GitHub                                                 |
-| ----------------- | ---------- |--------------------------------------------------------|
+| ----------------- | ---------- | ------------------------------------------------------ |
 | Kim Säfsten       | Utvecklare | [@kimsafsten](https://github.com/kimsafsten)           |
 | Edison Kardirsson | Utvecklare | [@EddieKardirsson](https://github.com/EddieKardirsson) |
 | Erik Söderberg    | Utvecklare | [@erik-soederberg](https://github.com/erik-soederberg) |
@@ -118,6 +119,7 @@ Under projektets gång lärde vi oss:
 - Hur viktigt det är att planera och strukturera arbetet.
 - Att tänka på **licenser och datakällors användarvillkor** (SMHI CC BY 4.0).
 - Att applicera tidigare kunskaper från andra programmeringsspråk.
+- Hur viktigt det är med extremt detaljerade issues.
 
 ---
 
