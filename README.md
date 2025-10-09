@@ -114,9 +114,8 @@ Under projektets gång lärde vi oss:
 
 - Att använda **GitHub-flöden**: planering via **Issues**, utveckling i **branches**, samt kodgranskning och sammanslagning via **Pull Requests**.
 - Att bygga upp projektet enligt **Single Responsibility Principle** (en funktion – ett ansvar).
-- Hur man kombinerar flera **asynkrona API-anrop** utan att blockera UI.
+- Hur man kombinerar flera **asynkrona API-anrop**.
 - Att använda **LocalStorage** för caching av väder- och filmdata.
-- Hur viktigt det är att planera och strukturera arbetet.
 - Att tänka på **licenser och datakällors användarvillkor** (SMHI CC BY 4.0).
 - Att applicera tidigare kunskaper från andra programmeringsspråk.
 - Hur viktigt det är med extremt detaljerade issues.
