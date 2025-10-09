@@ -23,7 +23,9 @@
 
 ## 🖼️ Skärmdump
 
-![Mockbuster Screenshot](./Misc/mockbuster_screenshot.png)
+<p align="center">
+  <img src="(./Misc/mockbuster_screenshot.png)" alt="Skärmbild av webbsidan" width="70%">
+</p>
 
 ---
 
@@ -48,6 +50,50 @@
 > Gratis API för film- och seriedata baserat på IMDb.
 
 ---
+
+## ✅ Validering och tillgänglighet
+
+### 🧩 HTML- och CSS-validering
+
+För att säkerställa att koden följer webbstandarder har både HTML- och CSS-filer validerats med **W3C:s valideringsverktyg**.
+
+**HTML-validering:**  
+Resultatet visar att sidan uppfyller HTML5-standard utan några kritiska fel. W3C HTML Resultatet ([W3C_HTML.pdf](./Misc/W3C_HTML_report.pdf))
+
+<p align="center">
+  <img src="(./Misc/W3C_HTML.png)" alt="Skärmbild av HTML-validering utan fel" width="70%">
+</p>
+
+**CSS-validering:**  
+All CSS har granskats med W3C CSS Validator. Inga allvarliga fel hittades. W3C CSS Resultatet ([W3C_CSS.pdf](./Misc/W3C_CSS_report.pdf))
+
+<p align="center">
+  <img src="./Misc/W3C_CSS.png" alt="Skärmbild av CSS-validering" width="70%">
+</p>
+
+> 💬 *Felet gäller styling av header border och påverkar inte sidans funktionalitet.*
+
+---
+
+### ♿ Tillgänglighetsgranskning
+
+Sidan har testats med **Lighthouse** för att kontrollera tillgänglighet, kontrast och struktur.
+Lighthouse Resultatet ([Lighthouse_report.pdf](./Misc/Lighthouse_report.pdf))
+
+<p align="center">
+  <img src="./Misc/Lighthouse.png" alt="Skärmbild av Lighthouse accessibility report med hög poäng" width="70%">
+</p>
+
+---
+
+### 🧠 Sammanfattning
+
+Validerings- och tillgänglighetstesterna visar att projektet:
+- Följer HTML5 och CSS-standarder  
+- Uppfyller WCAG 2.1 AA-nivå för tillgänglighet  
+- Är användbart för både tangentbords- och skärmläsaranvändare
+
+Projektet uppfyller därmed kraven för **ren kod, god semantik och hög tillgänglighet**.
 
 ## 👩‍💻 Deltagare
 
@@ -95,22 +141,3 @@ Under projektets gång lärde vi oss:
 
 Ikoner och emojis används i enlighet med Unicode-standard.
 Projektet är utvecklat som en del av utbildningen och licensieras under MIT License.
-
-
-## W3C
-
-W3C HTML Resultatet ([W3C_HTML.pdf](https://github.com/Medieinstitutet/sys25d-html-inl-3-quantum-leapers/blob/main/Misc/W3C_HTML_report.pdf))
-
-![Skärmdump av resultatet](https://github.com/Medieinstitutet/sys25d-html-inl-3-quantum-leapers/raw/main/Misc/W3C_HTML.png)
-
-## W3C CSS
-
-W3C CSS Resultatet ([W3C_CSS.pdf](https://github.com/Medieinstitutet/sys25d-html-inl-3-quantum-leapers/blob/main/Misc/W3C_CSS_report.pdf))
-
-![Skärmdump av resultatet](https://github.com/Medieinstitutet/sys25d-html-inl-3-quantum-leapers/raw/main/Misc/W3C_CSS.png)
-
-## Lighthouse
-
-Lighthouse Resultatet ([Lighthouse_report.pdf](https://github.com/Medieinstitutet/sys25d-html-inl-3-quantum-leapers/blob/main/Misc/Lighthouse_report.pdf))
-
-![Skärmdump av resultatet](https://github.com/Medieinstitutet/sys25d-html-inl-3-quantum-leapers/raw/main/Misc/Lighthouse.png)
