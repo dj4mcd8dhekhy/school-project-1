@@ -14,6 +14,9 @@
     <main>
       <header class="header-section" aria-labelledby="page-title">
         <h1 id="page-title">Mockbuster</h1>
+        <p class="page-description">
+          Väder, känsla, film – tre klick till perfekta filmtips!
+        </p>
       </header>
 
       <!-- Weather and Location Section -->
@@ -30,7 +33,12 @@
         <!-- Location selection, select or enter manually -->
         <div class="location-info" aria-labelledby="location-heading">
           <h2 id="location-heading">Plats</h2>
-
+          <h3 class="users-location" aria-live="polite">Aktuell plats:</h3>
+          <p class="location-name">Latitud: 0, Longitud: 0</p>
+          <p class="location-description">
+            Om din aktuella plats inte visas: Välj en stad från listan eller
+            ange latitud och longitud manuellt.
+          </p>
           <label for="citySelect">Välj en stad:</label>
           <select id="citySelect">
             <option value="">-- Välj en stad --</option>
@@ -53,8 +61,6 @@
           <input type="number" id="manualLon" placeholder="Longitud" />
 
           <button id="setManual">Ange plats manuellt</button>
-
-          <p class="location-name">Latitud: 0, Longitud: 0</p>
         </div>
       </section>
 
@@ -80,23 +86,48 @@
       <section class="mood-container hidden" aria-labelledby="mood-heading">
         <h2 id="mood-heading">Välj emoji – få filmer som matchar din vibe</h2>
         <div id="emoji-container" role="group" aria-label="Humörval">
-          <button class="emoji" data-mood="HAPPY" aria-label="Glad" title="Glad — Komedi, Animation, Äventyr, Familj, Musikal">
+          <button
+            class="emoji"
+            data-mood="HAPPY"
+            aria-label="Glad"
+            title="Glad — Komedi, Animation, Äventyr, Familj, Musikal"
+          >
             <span class="emoji-icon">😂</span>
             <span class="emoji-fallback">Glad</span>
           </button>
-          <button class="emoji" data-mood="SAD" aria-label="Ledsen" title="Ledsen — Drama, Romantik, Biografi, Musik">
+          <button
+            class="emoji"
+            data-mood="SAD"
+            aria-label="Ledsen"
+            title="Ledsen — Drama, Romantik, Biografi, Musik"
+          >
             <span class="emoji-icon">😢</span>
             <span class="emoji-fallback">Ledsen</span>
           </button>
-          <button class="emoji" data-mood="SCARED" aria-label="Rädd" title="Rädd — Skräck, Thriller, Mysterium, Kriminal">
+          <button
+            class="emoji"
+            data-mood="SCARED"
+            aria-label="Rädd"
+            title="Rädd — Skräck, Thriller, Mysterium, Kriminal"
+          >
             <span class="emoji-icon">😱</span>
             <span class="emoji-fallback">Rädd</span>
           </button>
-          <button class="emoji" data-mood="COOL" aria-label="Cool" title="Cool — Action, Sci-fi, Fantasy, Western, Sport">
+          <button
+            class="emoji"
+            data-mood="COOL"
+            aria-label="Cool"
+            title="Cool — Action, Sci-fi, Fantasy, Western, Sport"
+          >
             <span class="emoji-icon">😎</span>
             <span class="emoji-fallback">Cool</span>
           </button>
-          <button class="emoji" data-mood="CONFUSED" aria-label="Förvirrad" title="Förvirrad — Blandade genrer">
+          <button
+            class="emoji"
+            data-mood="CONFUSED"
+            aria-label="Förvirrad"
+            title="Förvirrad — Blandade genrer"
+          >
             <span class="emoji-icon">🤔</span>
             <span class="emoji-fallback">Förvirrad</span>
           </button>
