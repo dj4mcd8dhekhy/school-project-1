@@ -120,6 +120,7 @@ Under projektets gång lärde vi oss:
 - Att tänka på **licenser och datakällors användarvillkor** (SMHI CC BY 4.0).
 - Att applicera tidigare kunskaper från andra programmeringsspråk.
 - Hur viktigt det är med extremt detaljerade issues.
+- Att bra kommunikation i gruppen är viktigt samt hur det fungerar att arbeta med agila metoder som grupp.
 
 ---
 
