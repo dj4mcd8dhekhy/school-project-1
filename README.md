@@ -97,13 +97,13 @@ Projektet uppfyller därmed kraven för **ren kod, god semantik och hög tillgä
 
 ## 👩‍💻 Deltagare
 
-| Namn              | Roll       | GitHub                                                   |
-| ----------------- | ---------- | -------------------------------------------------------- |
-| Kim Säfsten       | Utvecklare | [@kimsafsten](https://github.com/kimsafsten)             |
-| Edison Kardirsson | Utvecklare | [@EdisonKardirsson](https://github.com/EdisonKardirsson) |
-| Erik Söderberg    | Utvecklare | [@erik-soederberg](https://github.com/erik-soederberg)   |
-| John Kjellson     | Utvecklare | [@dj4mcd8dhekhy](https://github.com/dj4mcd8dhekhy)       |
-| Love Brandon      | Utvecklare | [@Ewol](https://github.com/Ewol)                         |
+| Namn              | Roll       | GitHub                                                 |
+| ----------------- | ---------- |--------------------------------------------------------|
+| Kim Säfsten       | Utvecklare | [@kimsafsten](https://github.com/kimsafsten)           |
+| Edison Kardirsson | Utvecklare | [@EddieKardirsson](https://github.com/EddieKardirsson) |
+| Erik Söderberg    | Utvecklare | [@erik-soederberg](https://github.com/erik-soederberg) |
+| John Kjellson     | Utvecklare | [@dj4mcd8dhekhy](https://github.com/dj4mcd8dhekhy)     |
+| Love Brandon      | Utvecklare | [@Ewol](https://github.com/Ewol)                       |
 
 ---
 
@@ -117,6 +117,7 @@ Under projektets gång lärde vi oss:
 - Att använda **LocalStorage** för caching av väder- och filmdata.
 - Hur viktigt det är att planera och strukturera arbetet.
 - Att tänka på **licenser och datakällors användarvillkor** (SMHI CC BY 4.0).
+- Att applicera tidigare kunskaper från andra programmeringsspråk.
 
 ---
 
