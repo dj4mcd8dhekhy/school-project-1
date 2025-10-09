@@ -1,14 +1,101 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/y-rzJd1-)
+# 🎬 Mockbuster
 
-# Gruppuppgift i HTML, CSS och JavaScript på SYS25D
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
+![SMHI API](https://img.shields.io/badge/API-SMHI-blue)
+![OMDb API](https://img.shields.io/badge/API-OMDb-9cf)
+![GitHub](https://img.shields.io/badge/VersionControl-GitHub-black?logo=github)
 
-Se kurswebben för instruktioner.
+---
 
-Det är upp till er om ni kör med eller utan Vite i detta projekt.
+## 📝 Projektbeskrivning
 
-Däremot _ska_ ni fylla i dokumenten för "agila metoder" som finns i mappen `agila-metoder` i detta projekt.
+**Mockbuster** är ett interaktivt webbprojekt som kombinerar väderdata från **SMHI:s öppna data** med filmrekommendationer från **OMDb API**. Beroende på vädret och användarens val av humör visas olika filmförslag.
 
-Dessa instruktioner kan ni radera och sedan göra en proffsig README :)
+💡 Kortfattat:
+
+- Vi hämtar väderdata för användarens aktuella plats
+- Vid **bra väder** → användaren uppmuntras att gå ut.
+- Vid **dåligt väder** → användaren väljer sitt humör och får **två filmrekommendationer** som matchar känslan.
+
+---
+
+## 🖼️ Skärmdump
+
+![Mockbuster Screenshot](./Misc/mockbuster_screenshot.png)
+
+---
+
+## 🛠️ Tekniker
+
+- 💻 **HTML**, **JavaScript** och **CSS** för struktur, logik och design
+- 🌦️ **SMHI:s öppna API (Snow1g)** för att hämta aktuell väderdata
+- 🎬 **OMDb API** för att hämta filmdata baserat på humör och genre
+- 💾 **LocalStorage** för att cacha data lokalt i webbläsaren
+- 🔄 Vi arbetade i korta iterationer där varje uppgift skapades som en **Issue** i **GitHub**, med egna branches för utveckling och **Pull Requests** för granskning.
+
+---
+
+## 🌦️ API:er och licenser
+
+**Väderdata:** [SMHI Open Data API – Snow1g](https://opendata-download-metfcst.smhi.se/)
+
+> Källa: © SMHI (Swedish Meteorological and Hydrological Institute), licensierad under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+**Filmdata:** [OMDb API](https://www.omdbapi.com/)
+
+> Gratis API för film- och seriedata baserat på IMDb.
+
+---
+
+## 👩‍💻 Deltagare
+
+| Namn              | Roll       | GitHub                                                   |
+| ----------------- | ---------- | -------------------------------------------------------- |
+| Kim Säfsten       | Utvecklare | [@kimsafsten](https://github.com/kimsafsten)             |
+| Edison Kardirsson | Utvecklare | [@EdisonKardirsson](https://github.com/EdisonKardirsson) |
+| Erik Söderberg    | Utvecklare | [@erik-soederberg](https://github.com/erik-soederberg)   |
+| John Kjellson     | Utvecklare | [@dj4mcd8dhekhy](https://github.com/dj4mcd8dhekhy)       |
+| Love Brandon      | Utvecklare | [@Ewol](https://github.com/Ewol)                         |
+
+---
+
+## 🧠 Lessons Learned
+
+Under projektets gång lärde vi oss:
+
+- Att använda **GitHub-flöden**: planering via **Issues**, utveckling i **branches**, samt kodgranskning och sammanslagning via **Pull Requests**.
+- Att bygga upp projektet enligt **Single Responsibility Principle** (en funktion – ett ansvar).
+- Hur man kombinerar flera **asynkrona API-anrop** utan att blockera UI.
+- Att använda **LocalStorage** för caching av väder- och filmdata.
+- Hur viktigt det är att planera och strukturera arbetet.
+- Att tänka på **licenser och datakällors användarvillkor** (SMHI CC BY 4.0).
+
+---
+
+## 🚀 Så kör du projektet lokalt
+
+1. Klona repot:
+
+   ```bash
+   git clone https://github.com/Medieinstitutet/sys25d-html-inl-3-quantum-leapers.git
+   ```
+
+1. Skapa en fil src/api-keys.mjs och lägg till din OMDb API-nyckel:
+
+   ```js
+   export const OMDB_API_KEY = "DIN_API_NYCKEL_HÄR";
+   ```
+
+1. Starta en lokal server (t.ex. med VSCode Live Server).
+1. Öppna index.html i webbläsaren.
+
+## 📸 Credits
+
+Ikoner och emojis används i enlighet med Unicode-standard.
+Projektet är utvecklat som en del av utbildningen och licensieras under MIT License.
+
 
 ## W3C
 
