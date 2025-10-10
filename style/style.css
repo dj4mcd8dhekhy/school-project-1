@@ -67,6 +67,21 @@ h1 {
   margin: 2rem 0;
 }
 
+.header-section {
+  text-align: center;
+  margin-top: 2rem;
+  color: #fff;
+}
+
+.page-description {
+  font-size: 2rem;
+  color: #ccc;
+  max-width: 45rem;
+  margin: 0.5rem auto 2rem auto;
+  line-height: 1.5;
+  font-style: italic;
+}
+
 .movies-container {
   display: grid;
   gap: 1.5rem;
@@ -178,7 +193,7 @@ button:focus-visible {
   max-width: 850px;
   color: #fff;
   gap: 2rem;
-  margin: 3rem auto;
+  margin: 1rem auto;
 }
 
 /* Left side of container : Weather info */
@@ -267,12 +282,23 @@ button:focus-visible {
   margin-bottom: 0.5rem;
 }
 
+.location-info h3 {
+  font-size: 1.2rem;
+}
+
 /* Displays latitude and longitude */
 .location-info p {
   font-size: 1.1rem;
   margin-top: 0.5rem;
   text-align: left;
   font-weight: normal;
+}
+
+.location-info .location-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  max-width: 18ch;
+  margin-top: 0rem;
 }
 
 /* Fallback message if weather is good */
