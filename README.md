@@ -24,7 +24,7 @@
 ## 🖼️ Skärmdump
 
 <p align="center">
-  <img src="(./Misc/mockbuster_screenshot.png)" alt="Skärmbild av webbsidan" width="70%">
+  <img src="./Misc/mockbuster_screenshot.png" alt="Skärmbild av webbsidan" width="70%">
 </p>
 
 ---
@@ -61,7 +61,7 @@ För att säkerställa att koden följer webbstandarder har både HTML- och CSS-
 Resultatet visar att sidan uppfyller HTML5-standard utan några kritiska fel. W3C HTML Resultatet ([W3C_HTML.pdf](./Misc/W3C_HTML_report.pdf))
 
 <p align="center">
-  <img src="(./Misc/W3C_HTML.png)" alt="Skärmbild av HTML-validering utan fel" width="70%">
+  <img src="./Misc/W3C_HTML.png" alt="Skärmbild av HTML-validering utan fel" width="70%">
 </p>
 
 **CSS-validering:**  
