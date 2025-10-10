@@ -31,6 +31,7 @@ localStorage.removeItem("cachedLat");
 localStorage.removeItem("cachedLon");
 
 /** Weather setup */
+// Event listener for when weather data is loaded
 document.addEventListener("weather:loaded", (event) => {
   const currentWeather = event.detail.weather;
   const isWeatherBad = currentWeather.isWeatherBad();
