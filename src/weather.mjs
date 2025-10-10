@@ -101,6 +101,11 @@ class Weather {
       this.#updateForecastTimestampUI(formattedTime);
 
       console.log("SMHI snow1g data loaded:", result);
+
+      /* Event dispatch to signal weather data is loaded */
+      document.dispatchEvent(
+        new CustomEvent("weather:loaded", { detail: { weather: this } })
+      );
     } catch (error) {
       console.error(error.message);
       console.log("SMHI data failed to load");
