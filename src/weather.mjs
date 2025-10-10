@@ -40,7 +40,6 @@ class Weather {
     this.#geoLocationData = geoLocationData;
     this.temperatureElement = document.querySelector(".temperature");
     this.weatherIconElement = document.querySelector(".weather-icon");
-    this.descriptionElement = document.querySelector(".weather-description");
     this.set_weatherData();
   }
 
@@ -200,7 +199,6 @@ class Weather {
   updateUI(temperature, icon, symbolNumber) {
     this.temperatureElement.textContent = `${temperature}°C`;
     this.weatherIconElement.textContent = icon;
-    this.descriptionElement.textContent = "";
   }
 
   /**
