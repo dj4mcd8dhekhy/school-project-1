@@ -17,14 +17,23 @@
       </header>
 
       <!-- Weather and Location Section -->
-      <section class="weather-card" aria-labelledby="weather-heading">
+      <section class="weather-card">
         <!-- Displays current weather -->
         <div class="weather-info">
-          <h2 id="weather-heading">Väder</h2>
+          <h2>Weather</h2>
           <!--  Emoji will update through API   -->
           <span class="weather-icon">🌤️</span>
-          <p class="temperature" aria-live="polite">Temperatur</p>
-          <p class="weather-description" aria-live="polite">Väderinformation</p>
+          <p class="temperature">Temperature</p>
+          <p class="weather-description">Weather information</p>
+          <p class="weather-updated">Senast uppdaterad: --</p>
+          <p class="data-source">
+            Källa: <a href="https://www.smhi.se" target="_blank">SMHI</a> (CC BY
+            4.0)
+          </p>
+          <p class="disclaimer">
+            Väderdata hämtas från SMHI:s öppna data (CC BY 4.0). SMHI ansvarar
+            inte för hur informationen används eller tolkas.
+          </p>
         </div>
 
         <!-- Location selection, select or enter manually -->
