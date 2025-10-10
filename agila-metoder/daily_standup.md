@@ -75,12 +75,3 @@
 - John: Håller på med Fill Movie Cards. Problem: krockade med vad andra höll på med. Men håller på löser det.
 - Erik: Kopplade movie med location. Gjorde klart language from English to Swedish. klar med alla uppgifter. Ska fixa offline mode.
 
-## (NÄSTA STANDUP) onsdag, 8 oktober, 08:30
-
-## (NÄSTA STANDUP ta bort den här parentesen) ###dag, # oktober, #:#
-
-- Love:
-- Kim:
-- Edison:
-- John:
-- Erik:
