@@ -30,6 +30,24 @@ setManualBtn.addEventListener("click", tryDropdownOrManual);
 localStorage.removeItem("cachedLat");
 localStorage.removeItem("cachedLon");
 
+/** Weather setup */
+// Event listener for when weather data is loaded
+document.addEventListener("weather:loaded", (event) => {
+  const currentWeather = event.detail.weather;
+  const isWeatherBad = currentWeather.isWeatherBad();
+  console.log("Bad weather:", isWeatherBad);
+
+  if (isWeatherBad) {
+    // Bad weather - show mood selector
+    showSection(moodContainer);
+    mood.startSelectionTimer(handleTimeout);
+  } else {
+    // Good weather - show go outside message
+    showSection(weatherFallback);
+  }
+});
+/** Weather setup END */
+
 // Run fallback logic on page load
 fallbackLogic();
 /** Geolocation setup END */
@@ -55,24 +73,6 @@ while (movieData.getMovieDataLength() < minimumMovieDataLength) {
 const mood = new Mood(movieData);
 
 /** Mood setup END */
-
-/** Weather setup */
-setTimeout(() => {
-  if (weather) {
-    const isWeatherBad = weather.isWeatherBad();
-    console.log("Bad weather:", isWeatherBad);
-
-    if (isWeatherBad) {
-      // Bad weather - show mood selector
-      showSection(moodContainer);
-      mood.startSelectionTimer(handleTimeout);
-    } else {
-      // Good weather - show go outside message
-      showSection(weatherFallback);
-    }
-  }
-}, 1000);
-/** Weather setup END */
 
 /** Timeout handler */
 async function handleTimeout() {
