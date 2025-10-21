@@ -128,7 +128,7 @@ Under projektets gång lärde vi oss:
 1. Klona repot:
 
    ```bash
-   git clone https://github.com/Medieinstitutet/sys25d-html-inl-3-quantum-leapers.git
+   git clone https://github.com/dj4mcd8dhekhy/school-project-1.git
    ```
 
 1. Skapa en fil src/api-keys.mjs och lägg till din OMDb API-nyckel:
